@@ -2,7 +2,6 @@ const BASE_KEY = "codeAcademy_";
 const THEME_KEY = "codeAcademy_theme";
 const PLAYGROUND_KEY = "codeAcademy_playground_";
 
-
 let state = {
   currentUser: null,
   passwordHash: null,
@@ -178,14 +177,14 @@ function handleAvatarUpload(input) {
   const file = input.files && input.files[0];
   input.value = "";
   if (!file) return;
-  if (!file.type.startsWith("image/")) { toast("❌ اختار ملف صورة"); return; }
-  if (file.size > 5 * 1024 * 1024) { toast("❌ الصورة كبيرة جداً (الحد الأقصى 5 ميجا)"); return; }
+  if (!file.type.startsWith("image/")) { toast("💡 اختار ملف صورة"); return; }
+  if (file.size > 5 * 1024 * 1024) { toast("💡 الصورة كبيرة جداً (الحد الأقصى 5 ميجا)"); return; }
   toast("⏳ جاري رفع الصورة...");
   const reader = new FileReader();
-  reader.onerror = () => toast("❌ ما قدرتش أقرأ الصورة، جرّب صورة تانية");
+  reader.onerror = () => toast("💡 ما قدرتش أقرأ الصورة، جرّب صورة تانية");
   reader.onload = function(e) {
     const img = new Image();
-    img.onerror = () => toast("❌ هذه الصورة غير مدعومة، جرّب JPG أو PNG");
+    img.onerror = () => toast("💡 هذه الصورة غير مدعومة، جرّب JPG أو PNG");
     img.onload = function() {
       const canvas = document.createElement("canvas");
       const MAX_SIZE = 200;
@@ -197,7 +196,7 @@ function handleAvatarUpload(input) {
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
       state.avatar = canvas.toDataURL("image/jpeg", 0.8);
       saveState();
-      toast("✅ تم تحديث الصورة بنجاح");
+      toast("✨ تم تحديث الصورة بنجاح");
       closeModal();
       renderHome();
     };
@@ -212,14 +211,18 @@ function openDrawer(){
   wrap.id="drawerOverlay";
   wrap.className="drawer-overlay";
   wrap.innerHTML=`<aside class="drawer" role="dialog" aria-label="القائمة">
-    <div class="drawer-head"><div class="drawer-user">${state.avatar?`<img src="${state.avatar}" alt="">`:`<span>${escapeHTML((state.currentUser||"?").charAt(0))}</span>`}<div><strong>${escapeHTML(state.currentUser||"")}</strong><small>${state.isDev?"🛠️ مطور":"طالب"}</small></div></div><button class="icon-btn" id="drawerClose" aria-label="إغلاق">✕</button></div>
+    <div class="drawer-head"><div class="drawer-user">${state.avatar?`<img src="${escapeAttr(state.avatar)}" alt="">`:`<span>${escapeHTML((state.currentUser||"?").charAt(0))}</span>`}<div><strong>${escapeHTML(state.currentUser||"")}</strong><small>${state.isDev?"🛠️ مطور":"طالب"}</small></div></div><button class="icon-btn" id="drawerClose" aria-label="إغلاق">✕</button></div>
     <nav class="drawer-nav">
       <button data-go="home">🏠 الرئيسية</button>
+      <button data-go="practice">🎲 تدريب عام</button>
+      <button data-go="progress">📊 تقدّمي ونشاطي</button>
+      <button data-go="compete">🏆 المنافسة مع الأصحاب</button>
+      <button data-go="editor">💻 محرر الكود</button>
       <button data-go="notes">📝 ملاحظاتي</button>
       <button data-go="settings">⚙️ الإعدادات</button>
       <button data-go="theme">🌓 تبديل الوضع</button>
     </nav>
-    <button class="drawer-logout" id="drawerLogout">🚪 تسجيل الخروج</button>
+    <button class="drawer-logout" id="drawerLogout">👋 تسجيل الخروج</button>
   </aside>`;
   document.body.appendChild(wrap);
   requestAnimationFrame(()=>wrap.classList.add("open"));
@@ -231,6 +234,10 @@ function openDrawer(){
     const go=b.dataset.go;
     close();
     if(go==="home")renderHome();
+    else if(go==="practice")openPracticePicker();
+    else if(go==="progress")renderProgressPage();
+    else if(go==="compete")renderCompetition();
+    else if(go==="editor")renderEditor();
     else if(go==="notes")renderNotes();
     else if(go==="settings")openSettings();
     else if(go==="theme")toggleTheme();
@@ -265,41 +272,64 @@ function renderNotes(){
   bindTopbar();
 }
 
-function openPasswordPrompt(presetName){
-  openModal(`<div class="modal-title">تسجيل الدخول 🔐</div><p class="section-sub">اكتب كلمة المرور الأول، ثم تأكد من الاسم</p><div class="login-label">كلمة المرور:</div><div class="password-wrap"><input type="password" id="promptPassword" class="login-input" placeholder="كلمة المرور" autocomplete="off"><button type="button" class="pw-toggle" id="promptToggle">👁️</button></div><div class="login-label" style="margin-top:12px;">الاسم:</div><input type="text" id="promptName" class="login-input" placeholder="اكتب اسمك" maxlength="30" autocomplete="off" value="${escapeAttr(presetName)}"><div style="margin-top:14px;display:flex;gap:8px;"><button class="btn-secondary" id="promptCancel" style="flex:1;">إلغاء</button><button class="btn-primary" id="promptOk" style="flex:1;">دخول ←</button></div>`);
+function openPasswordPrompt(name){
+  openModal(`<div class="modal-title">أهلاً ${escapeHTML(name)} 👋</div><p class="section-sub">اكتب كلمة المرور للدخول</p><div class="password-wrap"><input type="password" id="promptPassword" class="login-input" placeholder="كلمة المرور" autocomplete="off"><button type="button" class="pw-toggle" id="promptToggle">👁️</button></div><div style="margin-top:14px;display:flex;gap:8px;"><button class="btn-secondary" id="promptCancel" style="flex:1;">إلغاء</button><button class="btn-primary" id="promptOk" style="flex:1;">دخول ←</button></div>`);
   const pwInput=document.getElementById("promptPassword");
-  const nameInput=document.getElementById("promptName");
   pwInput.focus();
   document.getElementById("promptToggle").addEventListener("click",()=>{pwInput.type=pwInput.type==="password"?"text":"password";});
   document.getElementById("promptCancel").addEventListener("click",closeModal);
   const submit=async()=>{
-    const name=nameInput.value.trim();
     const pw=pwInput.value;
-    if(!name){toast("❌ اكتب اسمك");nameInput.focus();return;}
-    if(!pw){toast("❌ اكتب كلمة المرور");pwInput.focus();return;}
+    if(!pw){toast("💡 اكتب كلمة المرور");pwInput.focus();return;}
     const left=loginLockRemaining();
-    if(left>0){toast("❌ محاولات كثيرة، انتظر "+left+" ثانية");return;}
-    if(!getSavedUsers().includes(name)){toast("❌ هذا الاسم غير مسجل");nameInput.focus();return;}
+    if(left>0){toast("💡 محاولات كثيرة، انتظر "+left+" ثانية");return;}
     const data=loadUserData(name);
-    if(data&&data.passwordHash&&!(await verifyPassword(pw,data.passwordHash))){registerLoginFailure();toast("❌ كلمة المرور غير صحيحة");pwInput.select();return;}
+    if(!data){toast("💡 الحساب ده مش موجود");return;}
+    if(data.passwordHash&&!(await verifyPassword(pw,data.passwordHash))){registerLoginFailure();toast("💡 كلمة المرور غير صحيحة");pwInput.select();return;}
     document.getElementById("loginName").value=name;
     document.getElementById("loginPassword").value=pw;
     closeModal();
     handleLoginClick();
   };
   document.getElementById("promptOk").addEventListener("click",submit);
-  [pwInput,nameInput].forEach(i=>i.addEventListener("keydown",e=>{if(e.key==="Enter")submit();}));
+  pwInput.addEventListener("keydown",e=>{if(e.key==="Enter")submit();});
 }
 
+// حذف حساب من الجهاز (بعد التأكد من كلمة المرور)
+function deleteAccount(name){
+  openModal(`<div class="modal-title">حذف الحساب 🗑️</div><p class="section-sub">هيتمسح حساب <strong>${escapeHTML(name)}</strong> وتقدمه ومشاريعه وملاحظاته نهائياً. اكتب كلمة المرور للتأكيد.</p><div class="password-wrap"><input type="password" id="delPassword" class="login-input" placeholder="كلمة المرور" autocomplete="off"></div><div style="margin-top:14px;display:flex;gap:8px;"><button class="btn-secondary" id="delCancel" style="flex:1;">إلغاء</button><button class="btn-danger" id="delOk" style="flex:1;">حذف نهائي</button></div>`);
+  const input=document.getElementById("delPassword");
+  input.focus();
+  document.getElementById("delCancel").addEventListener("click",closeModal);
+  document.getElementById("delOk").addEventListener("click",async()=>{
+    const left=loginLockRemaining();
+    if(left>0){toast("💡 محاولات كثيرة، انتظر "+left+" ثانية");return;}
+    const data=loadUserData(name);
+    if(!data){closeModal();renderLogin();return;}
+    if(data.passwordHash&&!(await verifyPassword(input.value,data.passwordHash))){registerLoginFailure();toast("💡 كلمة المرور غير صحيحة");input.select();return;}
+    clearLoginFailures();
+    try{
+      localStorage.removeItem(BASE_KEY+"state_"+name);
+      localStorage.removeItem(BASE_KEY+"projects_"+name);
+      localStorage.removeItem(BASE_KEY+"activity_"+name);
+      localStorage.removeItem(BASE_KEY+"friends_"+name);
+    }catch(e){toast("💡 ما قدرتش أمسح الحساب");return;}
+    if(localStorage.getItem(BASE_KEY+"session")===name)localStorage.removeItem(BASE_KEY+"session");
+    if(state.currentUser===name)state.currentUser=null;
+    closeModal();
+    toast("🗑️ تم حذف الحساب");
+    renderLogin();
+  });
+}
 function renderWelcome(){
   state.currentView="welcome";
   const courses=Object.values(COURSES);
   const totalLevels=courses.reduce((a,c)=>a+c.levels.length,0);
   const totalQs=courses.reduce((a,c)=>a+c.levels.reduce((b,l)=>b+l.questions.length,0),0);
   const cards=[
-    {cls:"wl-html",icon:"🌐",name:"HTML",desc:"بنبني هيكل الصفحة: العناوين والقوائم والجداول والنماذج والوسائط.",n:courses[0].levels.length},
-    {cls:"wl-css",icon:"🎨",name:"CSS",desc:"نحوّل الهيكل لتصميم حلو: ألوان وخطوط وتخطيط بـ Flexbox وGrid.",n:courses[1].levels.length},
-    {cls:"wl-js",icon:"⚡",name:"JavaScript",desc:"نجعل الصفحة تتفاعل: متغيرات ودوال ومصفوفات وتعديل الـ DOM.",n:courses[2].levels.length},{cls:"wl-seo",icon:"🔍",name:"SEO تقني",desc:"تحسين الموقع ليظهر أفضل في نتائج البحث ومشاركة الروابط.",n:courses[3].levels.length}
+    {cls:"wl-html",icon:"🌱",name:"HTML",desc:"بنبني هيكل الصفحة: العناوين والقوائم والجداول والنماذج والوسائط.",n:courses[0].levels.length},
+    {cls:"wl-css",icon:"🌷",name:"CSS",desc:"نحوّل الهيكل لتصميم حلو: ألوان وخطوط وتخطيط بـ Flexbox وGrid.",n:courses[1].levels.length},
+    {cls:"wl-js",icon:"🚀",name:"JavaScript",desc:"نجعل الصفحة تتفاعل: متغيرات ودوال ومصفوفات وتعديل الـ DOM.",n:courses[2].levels.length},{cls:"wl-seo",icon:"🔍",name:"SEO تقني",desc:"تحسين الموقع ليظهر أفضل في نتائج البحث ومشاركة الروابط.",n:courses[3].levels.length},{cls:"wl-python",icon:"🐍",name:"Python",desc:"صناعة التطبيقات بلغة Python، من أول متغير لحد أول تطبيق حقيقي.",n:courses[4].levels.length}
   ];
   app.innerHTML=`
     <button class="icon-btn login-theme-btn" id="themeBtn" title="تبديل الوضع" aria-label="تبديل الوضع">${themeIcon()}</button>
@@ -367,61 +397,6 @@ function renderWelcome(){
   document.getElementById("startBtn2").addEventListener("click",renderLogin);
 }
 
-// ضع هنا Client ID من Google Cloud Console (OAuth 2.0 Web Client). لو فاضي، الزر يُعلن أنه يحتاج إلى إعداد.
-const GOOGLE_CLIENT_ID = "";
-
-function getGoogleLinks(){
-  try{return JSON.parse(localStorage.getItem(BASE_KEY+"google_links")||"{}");}catch(e){return {};}
-}
-function setGoogleLinks(m){
-  try{localStorage.setItem(BASE_KEY+"google_links",JSON.stringify(m));}catch(e){}
-}
-function decodeJwtPayload(token){
-  const b=token.split(".")[1].replace(/-/g,"+").replace(/_/g,"/");
-  const json=decodeURIComponent(atob(b).split("").map(c=>"%"+("00"+c.charCodeAt(0).toString(16)).slice(-2)).join(""));
-  return JSON.parse(json);
-}
-function loadGoogleScript(){
-  return new Promise((resolve,reject)=>{
-    if(window.google&&google.accounts&&google.accounts.id)return resolve();
-    const s=document.createElement("script");
-    s.src="https://accounts.google.com/gsi/client";
-    s.async=true;
-    s.onload=()=>resolve();
-    s.onerror=()=>reject(new Error("load failed"));
-    document.head.appendChild(s);
-  });
-}
-async function signInWithGoogle(){
-  if(!GOOGLE_CLIENT_ID){toast("⚙️ تسجيل الدخول بجوجل يحتاج إلى إعداد Client ID في الكود");return;}
-  try{await loadGoogleScript();}
-  catch(e){toast("❌ ما قدرتش أحمّل جوجل، تأكد من الاتصال");return;}
-  google.accounts.id.initialize({client_id:GOOGLE_CLIENT_ID,callback:handleGoogleCredential});
-  google.accounts.id.prompt();
-}
-function handleGoogleCredential(resp){
-  let payload;
-  try{payload=decodeJwtPayload(resp.credential);}
-  catch(e){toast("❌ تسجيل جوجل فشل، حاول مرة أخرى");return;}
-  const links=getGoogleLinks();
-  let name=links[payload.sub];
-  if(!name){
-    // أول مرة بهذا الحساب: ننشئ حساب جديد مربوط بيه
-    const base=((payload.name||payload.email||"طالب").trim()).slice(0,30)||"طالب";
-    name=base;
-    let i=2;
-    while(getSavedUsers().includes(name)){name=base+" "+(i++);}
-    links[payload.sub]=name;
-    setGoogleLinks(links);
-    state.currentUser=name;state.passwordHash=null;state.progress=defaultProgress();state.lastActive=null;state.isDev=false;state.avatar=null;state.notes="";
-    saveState();
-  }
-  const data=loadUserData(name);
-  state.currentUser=name;state.passwordHash=data.passwordHash;state.progress=data.progress;state.lastActive=data.lastActive;state.isDev=data.isDev||false;state.avatar=data.avatar||null;state.notes=data.notes||"";
-  toast("✅ أهلاً "+name);
-  renderHome();
-}
-
 function renderLogin(){
   state.currentView="login";
   const users=getSavedUsers();
@@ -434,8 +409,8 @@ function renderLogin(){
         <p class="login-sub">سجّل دخولك أو أنشئ حساباً جديداً</p>
         ${users.length?`<div class="login-section"><div class="login-label">مستخدمون سابقون:</div><div class="user-list">${users.map(u=>{
           const data = loadUserData(u);
-          const av = data && data.avatar ? `<img src="${data.avatar}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">` : u.charAt(0).toUpperCase();
-          return `<button class="user-chip" data-user="${u}"><span class="user-avatar" style="overflow:hidden;">${av}</span><span>${u}</span></button>`;
+          const av = data && data.avatar ? `<img src="${escapeAttr(data.avatar)}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">` : u.charAt(0).toUpperCase();
+          return `<div class="user-chip-wrap"><button class="user-chip" data-user="${escapeAttr(u)}"><span class="user-avatar" style="overflow:hidden;">${escapeHTML(av)}</span><span>${escapeHTML(u)}</span></button><button class="user-del" data-del="${escapeAttr(u)}" aria-label="حذف الحساب" title="حذف الحساب">🗑️</button></div>`;
         }).join("")}</div></div>`:""}
         <div class="login-section">
           <div class="login-label">الاسم:</div>
@@ -447,17 +422,15 @@ function renderLogin(){
             <div class="password-wrap"><input type="password" id="loginConfirm" class="login-input" placeholder="أعد كتابة كلمة المرور" autocomplete="off"><button type="button" class="pw-toggle" data-target="loginConfirm">👁️</button></div>
           </div>
           <button class="btn-primary" id="loginBtn" style="margin-top:16px;">دخول / إنشاء حساب ←</button>
-        <div class="login-or"><span>أو</span></div>
-        <button class="google-btn" id="googleBtn" type="button"><span class="google-g">G</span>تسجيل الدخول بجوجل</button>
         </div>
       </div>
     </div>`;
   document.getElementById("themeBtn").addEventListener("click",toggleTheme);
   document.querySelectorAll(".user-chip").forEach(c=>c.addEventListener("click",()=>openPasswordPrompt(c.dataset.user)));
+  document.querySelectorAll(".user-del").forEach(b=>b.addEventListener("click",()=>deleteAccount(b.dataset.del)));
   document.querySelectorAll(".pw-toggle").forEach(btn=>btn.addEventListener("click",()=>{const t=document.getElementById(btn.dataset.target);if(t){t.type=t.type==="password"?"text":"password";btn.textContent=t.type==="password"?"👁️":"🙈";}}));
   document.getElementById("loginName").addEventListener("input",updateConfirmVisibility);
-  document.getElementById("loginBtn").addEventListener("click",()=>{handleLoginClick().catch(()=>toast("❌ حدث خطأ، جرّب مرة أخرى"));});
-  document.getElementById("googleBtn").addEventListener("click",signInWithGoogle);
+  document.getElementById("loginBtn").addEventListener("click",()=>{handleLoginClick().catch(()=>toast("💡 حدث خطأ، جرّب مرة أخرى"));});
   ["loginName","loginPassword","loginConfirm"].forEach(id=>{document.getElementById(id)?.addEventListener("keydown",e=>{if(e.key==="Enter")handleLoginClick();});});
   updateConfirmVisibility();
 }
@@ -476,26 +449,26 @@ async function handleLoginClick(){
   const confirm=document.getElementById("loginConfirm").value;
 
   const left=loginLockRemaining();
-  if(left>0){toast("❌ محاولات كثيرة، انتظر "+left+" ثانية");return;}
-  if(name.length<2){toast("❌ اكتب اسم من حرفين على الأقل");return;}
-  if(password.length<8){toast("❌ كلمة المرور 8 أحرف على الأقل");return;}
+  if(left>0){toast("💡 محاولات كثيرة، انتظر "+left+" ثانية");return;}
+  if(name.length<2){toast("💡 اكتب اسم من حرفين على الأقل");return;}
 
   const isExisting=getSavedUsers().includes(name);
   if(isExisting){
     const data=loadUserData(name);
-    if(!data){toast("❌ خطأ في تحميل البيانات");return;}
+    if(!data){toast("💡 خطأ في تحميل البيانات");return;}
     if(!data.passwordHash){
       state.currentUser=name;state.passwordHash=await hashPassword(password);state.progress=data.progress;state.lastActive=data.lastActive;state.isDev=false;state.avatar=data.avatar;state.notes=data.notes||"";saveState();
-      toast("✅ تم تأمين حسابك القديم! أهلاً "+name); renderHome(); return;
+      toast("✨ تم تأمين حسابك القديم! أهلاً "+name); renderHome(); return;
     }
-    if(!(await verifyPassword(password,data.passwordHash))){registerLoginFailure();toast("❌ كلمة المرور غير صحيحة");return;}
+    if(!(await verifyPassword(password,data.passwordHash))){registerLoginFailure();toast("💡 كلمة المرور غير صحيحة");return;}
     clearLoginFailures();
     const modern=isModernHash(data.passwordHash);
     state.currentUser=name;state.passwordHash=modern?data.passwordHash:await hashPassword(password);state.progress=data.progress;state.lastActive=data.lastActive;state.isDev=false;state.avatar=data.avatar||null;state.notes=data.notes||"";
     if(!modern)saveState();
     toast("أهلاً "+name+" 👋"); renderHome();
   }else{
-    if(password!==confirm){toast("❌ كلمتا المرور غير متطابقتين");return;}
+    if(password.length<8){toast("💡 كلمة المرور 8 أحرف على الأقل");return;}
+    if(password!==confirm){toast("💡 كلمتا المرور غير متطابقتين");return;}
     state.currentUser=name;state.passwordHash=await hashPassword(password);state.progress=defaultProgress();state.lastActive=null;state.isDev=false;state.avatar=null;state.notes="";
     saveState(); toast("🎉 تم إنشاء الحساب! أهلاً "+name); renderHome();
   }
@@ -520,7 +493,7 @@ function doLogout(){
 
 function openSettings(){
   const avatarHTML = state.avatar 
-    ? `<img src="${state.avatar}" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid var(--primary);box-shadow:var(--shadow);">` 
+    ? `<img src="${escapeAttr(state.avatar)}" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid var(--primary);box-shadow:var(--shadow);">` 
     : `<div style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg, var(--primary), #7fa1bb);color:#fff;display:grid;place-items:center;font-size:2rem;font-weight:800;box-shadow:var(--shadow);">${state.currentUser.charAt(0).toUpperCase()}</div>`;
 
   openModal(`
@@ -535,7 +508,7 @@ function openSettings(){
 
     <div class="settings-section">
       <span class="settings-label">الاسم الحالي</span>
-      <div class="settings-value">${state.currentUser} ${state.isDev ? "🛠️ (مطور)" : ""}</div>
+      <div class="settings-value">${escapeHTML(state.currentUser)} ${state.isDev ? "🛠️ (مطور)" : ""}</div>
       <button class="btn-secondary" id="changeNameBtn">تغيير الاسم</button>
       <button class="btn-secondary" id="changePwBtn">تغيير كلمة المرور</button>
     </div>
@@ -562,7 +535,7 @@ function openSettings(){
 
 function openChangeName(){
   openModal(`<div class="modal-header"><h3>تغيير الاسم</h3><button class="modal-close" id="closeModalBtn">✕</button></div>
-    <input type="text" id="newNameInput" class="login-input" value="${state.currentUser}" maxlength="30">
+    <input type="text" id="newNameInput" class="login-input" value="${escapeAttr(state.currentUser)}" maxlength="30">
     <button class="btn-primary" id="confirmNameBtn" style="margin-top:12px;">حفظ</button>`);
   const i=document.getElementById("newNameInput");i.focus();i.select();
   document.getElementById("closeModalBtn").onclick=closeModal;
@@ -572,14 +545,14 @@ function openChangeName(){
 
 function changeName(newName){
   newName=newName.trim();
-  if(newName.length<2){toast("❌ اسم قصير");return;}
+  if(newName.length<2){toast("💡 اسم قصير");return;}
   if(newName===state.currentUser){toast("نفس الاسم");return;}
-  if(getSavedUsers().includes(newName)){toast("❌ الاسم مستخدم بالفعل");return;}
+  if(getSavedUsers().includes(newName)){toast("💡 الاسم مستخدم بالفعل");return;}
   const oldKey=getLSKey();
   const oldData=localStorage.getItem(oldKey);
   state.currentUser=newName; saveState();
   if(oldData)localStorage.removeItem(oldKey);
-  toast("✅ تم تغيير الاسم"); closeModal(); renderHome();
+  toast("✨ تم تغيير الاسم"); closeModal(); renderHome();
 }
 
 function openChangePassword(){
@@ -595,11 +568,166 @@ function openChangePassword(){
   document.querySelectorAll(".pw-toggle").forEach(btn=>btn.addEventListener("click",()=>{const t=document.getElementById(btn.dataset.target);if(t){t.type=t.type==="password"?"text":"password";btn.textContent=t.type==="password"?"👁️":"🙈";}}));
   document.getElementById("savePwBtn").onclick=async()=>{
     const o=document.getElementById("oldPw").value,n=document.getElementById("newPw").value,c=document.getElementById("confPw").value;
-    if(!(await verifyPassword(o,state.passwordHash))){toast("❌ الحالية غير صحيحة");return;}
-    if(n.length<8){toast("❌ الجديدة 8 أحرف على الأقل");return;}
-    if(n!==c){toast("❌ الجديدتان غير متطابقتين");return;}
-    state.passwordHash=await hashPassword(n);saveState();closeModal();toast("✅ تم تغيير كلمة المرور");
+    if(!(await verifyPassword(o,state.passwordHash))){toast("💡 الحالية غير صحيحة");return;}
+    if(n.length<8){toast("💡 الجديدة 8 أحرف على الأقل");return;}
+    if(n!==c){toast("💡 الجديدتان غير متطابقتين");return;}
+    state.passwordHash=await hashPassword(n);saveState();closeModal();toast("✨ تم تغيير كلمة المرور");
   };
+}
+
+/* ===== نشاط المستخدم والهدف اليومي ===== */
+const DAILY_GOAL=2;
+function todayKey(d){
+  const x=d||new Date();
+  return x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+}
+function activityKey(){return BASE_KEY+"activity_"+state.currentUser;}
+function loadActivity(){
+  try{const v=JSON.parse(localStorage.getItem(activityKey())||"{}");return (v&&typeof v==="object")?v:{};}catch(e){return {};}
+}
+function saveActivity(a){try{localStorage.setItem(activityKey(),JSON.stringify(a));}catch(e){}}
+function todayEntry(a){
+  const k=todayKey();
+  return a[k]||{minutes:0,actions:0,opened:[]};
+}
+function bumpMinutes(amount){
+  if(!state.currentUser)return;
+  const a=loadActivity(); const day=todayEntry(a);
+  day.minutes=(day.minutes||0)+amount;
+  a[todayKey()]=day;
+  saveActivity(a);
+}
+function recordAction(){
+  if(!state.currentUser)return;
+  const a=loadActivity(); const day=todayEntry(a);
+  day.actions=(day.actions||0)+1;
+  a[todayKey()]=day;
+  saveActivity(a);
+}
+function recordLessonOpen(courseId,level){
+  if(!state.currentUser)return;
+  const a=loadActivity(); const day=todayEntry(a);
+  const key=courseId+":"+level;
+  day.opened=day.opened||[];
+  if(day.opened.indexOf(key)!==-1)return;
+  day.opened.push(key);
+  day.actions=(day.actions||0)+1;
+  a[todayKey()]=day;
+  saveActivity(a);
+}
+function streakDays(a){
+  const hasToday=a[todayKey()]&&a[todayKey()].actions>0;
+  let n=0;
+  for(let i=hasToday?0:1;i<400;i++){
+    const d=new Date(); d.setDate(d.getDate()-i);
+    const v=a[todayKey(d)];
+    if(v&&v.actions>0)n++; else break;
+  }
+  return n;
+}
+function formatMinutes(m){
+  const r=Math.round(m);
+  if(r<60)return r+" دقيقة";
+  return Math.floor(r/60)+" ساعة "+(r%60?(r%60)+" دقيقة":"");
+}
+function activityCardHTML(){
+  const a=loadActivity();
+  const t=todayEntry(a);
+  const actions=t.actions||0;
+  const pct=Math.min(100,Math.round((actions/DAILY_GOAL)*100));
+  const streak=streakDays(a);
+  const days=["أحد","إثنين","ثلاثاء","أربعاء","خميس","جمعة","سبت"];
+  const week=[];
+  for(let i=6;i>=0;i--){
+    const d=new Date(); d.setDate(d.getDate()-i);
+    const v=a[todayKey(d)];
+    week.push({label:days[d.getDay()],min:v?Math.round(v.minutes||0):0});
+  }
+  const max=Math.max(5,...week.map(w=>w.min));
+  const total=Object.values(a).reduce((s,v)=>s+((v&&v.minutes)||0),0);
+  const msg=pct>=100
+    ? "🎉 حققت هدف اليوم! كمّل كده وإنت رايح صح."
+    : (actions>0 ? "قريب! باقي "+(DAILY_GOAL-actions)+" نشاط لهدف اليوم." : "ابدأ أول نشاط النهارده، والخطوة الصغيرة كفاية.");
+  return `<section class="hm-activity">
+    <div class="hm-act-top">
+      <div><strong>هدف اليوم</strong><span class="hm-act-count">${Math.min(actions,DAILY_GOAL)} / ${DAILY_GOAL}</span></div>
+      <div class="hm-streak">🔥 ${streak} ${streak===1?"يوم":"أيام"} متتالية</div>
+    </div>
+    <div class="hm-bar hm-goal"><i style="width:${pct}%"></i></div>
+    <p class="hm-act-msg">${msg}</p>
+    <div class="hm-act-stats">
+      <div><strong>${formatMinutes(t.minutes||0)}</strong><span>وقتك النهارده</span></div>
+      <div><strong>${formatMinutes(total)}</strong><span>إجمالي وقتك</span></div>
+    </div>
+    <div class="hm-week">${week.map(w=>`<div class="hm-col"><div class="hm-col-fill" style="height:${Math.round((w.min/max)*100)}%" title="${w.min} دقيقة"></div><small>${w.label}</small></div>`).join("")}</div>
+  </section>`;
+}
+setInterval(()=>{
+  if(state.currentUser&&document.visibilityState==="visible")bumpMinutes(0.25);
+},15000);
+
+/* ===== رسالة "اشتقنا إليك" لما يرجع المستخدم بعد غياب ===== */
+let welcomeBackShownFor=null;
+function maybeWelcomeBack(){
+  if(!state.currentUser||welcomeBackShownFor===state.currentUser)return;
+  welcomeBackShownFor=state.currentUser;
+  const a=loadActivity();
+  const keys=Object.keys(a).filter(k=>a[k]&&(a[k].actions||0)>0).sort();
+  if(!keys.length)return;
+  const last=keys[keys.length-1];
+  if(last===todayKey())return;
+  const days=Math.round((new Date(todayKey())-new Date(last))/86400000);
+  if(days<3)return;
+  const lastCourse=state.lastActive&&COURSES[state.lastActive.courseId];
+  const where=lastCourse?`<p class="section-sub">آخر مكان وقفت عنده: ${escapeHTML(lastCourse.name)}، المستوى ${state.lastActive.level}.</p>`:"";
+  openModal(`<div class="modal-title">اشتقنا إليك يا ${escapeHTML(state.currentUser)} 💙</div>
+    <p class="section-sub">غبت عنّا ${days} أيام. كل خطوة تتعلمها بتفرق، والرجوع بعد الغياب أسهل مما تتخيل.</p>
+    ${where}
+    <div style="display:flex;gap:8px;margin-top:14px;">
+      <button class="btn-secondary" id="wbLater" style="flex:1;">لاحقاً</button>
+      <button class="btn-primary" id="wbGo" style="flex:1;">${lastCourse?"أكمل من حيث توقفت":"ابدأ مستوى جديد"} ←</button>
+    </div>`);
+  document.getElementById("wbLater").addEventListener("click",closeModal);
+  document.getElementById("wbGo").addEventListener("click",()=>{
+    closeModal();
+    if(lastCourse){state.currentCourse=state.lastActive.courseId;state.currentLevel=state.lastActive.level;renderLesson();}
+    else renderHome();
+  });
+}
+
+/* ===== الشارات والخبرة (بتتحدث حسب تقدمك، ولو فاتت مدة من غير مراجعة بتنبهك) ===== */
+const REVIEW_AFTER_DAYS=30;
+function trackLevels(k){return COURSES[k]?COURSES[k].levels.length:0;}
+function trackPassed(k){const p=state.progress[k];return p?(p.passed||[]).length:0;}
+function tierFor(passed,total){
+  if(!total)return null;
+  if(passed>=total)return {name:"ذهبية",icon:"🥇"};
+  if(passed>=Math.ceil(total*0.5))return {name:"فضية",icon:"🥈"};
+  if(passed>=Math.ceil(total*0.2))return {name:"برونزية",icon:"🥉"};
+  return null;
+}
+function daysBetween(a,b){return Math.round((new Date(b)-new Date(a))/86400000);}
+function trackActivityDates(k){
+  const a=loadActivity(); let first=null,last=null;
+  Object.keys(a).sort().forEach(d=>{
+    const opened=(a[d]&&a[d].opened)||[];
+    if(opened.some(x=>x.indexOf(k+":")===0)){if(!first)first=d;last=d;}
+  });
+  return {first,last};
+}
+function badgesCardHTML(){
+  const keys=Object.keys(COURSES);
+  const rows=keys.map(k=>{
+    const total=trackLevels(k), passed=trackPassed(k), tier=tierFor(passed,total);
+    const dates=trackActivityDates(k);
+    const exp=dates.first?daysBetween(dates.first,todayKey())+1:0;
+    const stale=!!dates.last&&daysBetween(dates.last,todayKey())>REVIEW_AFTER_DAYS;
+    const status=!tier?"ابدأ المسار عشان تكسب أول شارة":(stale?"⚠️ يحتاج مراجعة، آخر نشاط من أكتر من "+REVIEW_AFTER_DAYS+" يوم":"✨ محدّثة");
+    return `<div class="bd-row"><span class="bd-icon">${tier?tier.icon:"⬜"}</span><div class="bd-info"><strong>${escapeHTML(COURSES[k].name)}${tier?" • "+tier.name:""}</strong><small>${passed} من ${total} مستويات • خبرة ${exp} يوم • ${status}</small></div></div>`;
+  }).join("");
+  const master=keys.length&&keys.every(k=>trackPassed(k)>=trackLevels(k))
+    ? `<div class="bd-master">🏅 خبير متكامل: أكملت كل المسارات</div>` : "";
+  return `<section class="bd-card"><h3 class="hm-h3">شاراتك</h3>${master}${rows}</section>`;
 }
 
 function renderHome(){
@@ -614,7 +742,7 @@ function renderHome(){
   const offset=(C*(1-pct/100)).toFixed(1);
   const initial=(state.currentUser||"?").trim().charAt(0);
   const avatar=state.avatar
-    ?`<img class="hm-avatar" src="${state.avatar}" alt="">`
+    ?`<img class="hm-avatar" src="${escapeAttr(state.avatar)}" alt="">`
     :`<div class="hm-avatar hm-avatar-initial">${escapeHTML(initial)}</div>`;
   const devBadge=state.isDev?`<span class="hm-dev">🛠️ مطور</span>`:"";
   const cont=state.lastActive&&state.lastActive.courseId&&COURSES[state.lastActive.courseId]
@@ -654,6 +782,8 @@ function renderHome(){
   }));
   document.getElementById("continueBtn")?.addEventListener("click",()=>{state.currentCourse=state.lastActive.courseId;state.currentLevel=state.lastActive.level;renderLesson();});
   bindTopbar();
+  processPendingFriend();
+  maybeWelcomeBack();
 }
 
 function courseCardHTML(c){
@@ -661,7 +791,7 @@ function courseCardHTML(c){
   const t=c.levels.length;
   const p=m.passed.length;
   const pct=Math.round((p/t)*100);
-  const accent={html:"wl-html",css:"wl-css",js:"wl-js",seo:"wl-seo"}[c.id]||"";
+  const accent={html:"wl-html",css:"wl-css",js:"wl-js",seo:"wl-seo",python:"wl-python"}[c.id]||"";
   const label=p===0?"ابدأ المسار":(p===t?"مكتمل ✓":"أكمل المسار");
   return `<button class="hm-course ${accent}" data-course="${c.id}">
     <div class="hm-course-top"><div class="wl-course-icon">${c.icon}</div><span class="hm-course-pct">${pct}%</span></div>
@@ -677,10 +807,10 @@ function renderCourse(){
   Object.keys(COURSES).forEach(k=>{if(!state.progress[k])state.progress[k]={unlocked:1,passed:[]};});
   const c=COURSES[state.currentCourse];
   const m=state.progress[c.id];
-  app.innerHTML=`${topbarHTML(true)}<h2 class="section-title">${c.name}</h2><p class="section-sub">${c.desc}</p><div class="levels-list">${c.levels.map((l,i)=>levelItemHTML(l,i,m)).join("")}</div><button class="btn-secondary" id="practiceBtn" style="margin-top:18px;">🎲 تدريب عام على كل مستويات ${c.name}</button><p class="section-sub" style="margin-top:8px;text-align:center;">التدريب العام ما بيأثرش على تقدمك</p>`;
+  app.innerHTML=`${topbarHTML(true)}<h2 class="section-title">${c.name}</h2><p class="section-sub">${c.desc}</p><div class="levels-list">${c.levels.map((l,i)=>levelItemHTML(l,i,m)).join("")}</div><button class="btn-secondary" id="practiceBtn" style="margin-top:18px;">${practiceProgress(c.id).unlocked?"🎲 تدريب عام في "+c.name+" (15 سؤال)":"🔒 تدريب عام في "+c.name+" يتفتح بعد كل مستوياته"}</button><p class="section-sub" style="margin-top:8px;text-align:center;">التدريب العام ما بيأثرش على تقدمك</p>`;
   document.querySelector(".back-btn")?.addEventListener("click",renderHome);
   document.querySelectorAll(".level-item.clickable").forEach(it=>it.addEventListener("click",()=>{state.currentLevel=parseInt(it.dataset.level,10);renderLesson();}));
-  document.getElementById("practiceBtn").addEventListener("click",()=>{state.currentLevel=null;startTest(false,true);});
+  document.getElementById("practiceBtn").addEventListener("click",()=>{state.currentLevel=null;startTest(false,c.id);});
   bindTopbar();
 }
 
@@ -688,10 +818,10 @@ function levelItemHTML(l,i,m){
   const n=i+1;
   const p=m.passed.includes(n);
   const u=state.isDev ? true : (n<=m.unlocked); 
-  const cls=p?"done":(u?"clickable":"locked");
-  const st=p?"✅":(u?"▶️":"🔒");
+  const cls=p?"done clickable":(u?"clickable":"locked");
+  const st=p?"🔁":(u?"▶️":"🔒");
   const qc=l.questions.length;
-  return `<div class="level-item ${cls}" data-level="${n}"><div class="level-num">${n}</div><div class="level-info"><div class="level-title">${l.title}</div><div class="level-sub">${p?"مكتمل":(u?"متاح":"مغلق")} • ${qc} سؤال${m.best&&m.best[n]!==undefined?` • أفضل نتيجة ${m.best[n]}%`:""}</div></div><div class="level-status">${st}</div></div>`;
+  return `<div class="level-item ${cls}" data-level="${n}"><div class="level-num">${n}</div><div class="level-info"><div class="level-title">${l.title}</div><div class="level-sub">${p?"مكتمل • اضغط لمراجعته":(u?"متاح":"مغلق")} • ${qc} سؤال${m.best&&m.best[n]!==undefined?` • أفضل نتيجة ${m.best[n]}%`:""}</div></div><div class="level-status">${st}</div></div>`;
 }
 
 function getPGKey(){return PLAYGROUND_KEY+state.currentCourse+"_"+state.currentLevel;}
@@ -706,6 +836,7 @@ function getPGStarter(cid){
 }
 
 function renderPlayground(){
+  if(!["html","css","js"].includes(state.currentCourse))return "";
   const cid=state.currentCourse;
   let code=loadPG();
   if(!code)code=getPGStarter(cid);
@@ -770,7 +901,10 @@ function makeEditor(textarea,lang){
   textarea.classList.add("code-area","code-over");
   textarea.spellcheck=false;
   textarea.setAttribute("dir","ltr");
-  const paint=()=>{hl.innerHTML=highlightCode(textarea.value,lang);hl.scrollTop=textarea.scrollTop;hl.scrollLeft=textarea.scrollLeft;};
+  textarea.style.overflow="hidden";
+  const fit=()=>{textarea.style.height="auto";textarea.style.height=Math.max(textarea.scrollHeight,180)+"px";};
+  window.addEventListener("resize",fit);
+  const paint=()=>{fit();hl.innerHTML=highlightCode(textarea.value,lang);hl.scrollTop=0;hl.scrollLeft=0;};
   textarea.addEventListener("scroll",()=>{hl.scrollTop=textarea.scrollTop;hl.scrollLeft=textarea.scrollLeft;});
   textarea.addEventListener("keydown",e=>{
     if(e.key!=="Tab")return;
@@ -838,7 +972,7 @@ function updatePreview(i,code,lang){
     s=`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">${bs}<style>${code}</style></head><body><h1>عنوان تجريبي</h1><p>فقرة نصية للتجربة.</p><button>زر</button><div class="box">صندوق</div></body></html>`;
   }else if(lang==="js"){
     const esc=code.replace(/<\/script>/gi,"<\\/script>");
-    s=`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">${bs}</head><body><div style="background:#1e1e1e;color:#0f0;padding:12px;border-radius:8px;font-family:monospace;font-size:13px;direction:ltr;text-align:left;min-height:80px;" id="out"></div><script>(function(){const o=document.getElementById('out');console.log=(...a)=>{const d=document.createElement('div');d.style.padding='4px 0';d.style.borderBottom='1px solid #333';d.textContent=a.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(' ');o.appendChild(d);};try{${esc}}catch(e){const d=document.createElement('div');d.style.color='#f88';d.textContent='❌ '+e.message;o.appendChild(d);}})();<\/script></body></html>`;
+    s=`<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8">${bs}</head><body><div style="background:#1e1e1e;color:#0f0;padding:12px;border-radius:8px;font-family:monospace;font-size:13px;direction:ltr;text-align:left;min-height:80px;" id="out"></div><script>(function(){const o=document.getElementById('out');console.log=(...a)=>{const d=document.createElement('div');d.style.padding='4px 0';d.style.borderBottom='1px solid #333';d.textContent=a.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(' ');o.appendChild(d);};try{${esc}}catch(e){const d=document.createElement('div');d.style.color='#f88';d.textContent='💡 '+e.message;o.appendChild(d);}})();<\/script></body></html>`;
   }
   i.srcdoc=s;
 }
@@ -852,6 +986,7 @@ function checkCodeAnswer(code,keywords,starter){
 }
 
 function renderLesson(){
+  recordLessonOpen(state.currentCourse,state.currentLevel);
   state.currentView="lesson";
   state.lastActive={courseId:state.currentCourse,level:state.currentLevel};
   saveState();
@@ -883,16 +1018,33 @@ function shuffleOptions(q){
   return {...q,o:order.map(i=>q.o[i]),a:order.indexOf(q.a)};
 }
 
+const PRACTICE_SIZE=15;
+function practiceProgress(courseId){
+  const total=trackLevels(courseId);
+  const done=Math.min(trackPassed(courseId),total);
+  return {total,done,unlocked:total>0&&done>=total};
+}
+
+function goCourseOrHome(){
+  if(state.currentCourse&&COURSES[state.currentCourse])renderCourse();else renderHome();
+}
+
 function startTest(isRetry,practice){
-  const c=COURSES[state.currentCourse];
+  if(practice){
+    const pr=practiceProgress(practice);
+    if(!pr.unlocked){toast("🔒 التدريب ده بيتفتح لما تخلص كل مستويات "+COURSES[practice].name+" ("+pr.done+" من "+pr.total+")");return;}
+  }
   let src;
   if(practice){
-    src=c.levels.flatMap(l=>[...l.questions,...(l.altQuestions||[])]);
+    // التدريب العام: أسئلة من كل المسارات والمستويات، بدون تكرار
+    src=[...new Set(COURSES[practice].levels.flatMap(l=>[...l.questions,...(l.altQuestions||[])]))];
   }else{
+    const c=COURSES[state.currentCourse];
     const l=c.levels[state.currentLevel-1];
     src=isRetry?l.altQuestions:l.questions;
   }
-  const picked=shuffle(src).slice(0,Math.min(10,src.length)).map(shuffleOptions);
+  const size=practice?PRACTICE_SIZE:10;
+  const picked=shuffle(src).slice(0,Math.min(size,src.length)).map(shuffleOptions);
   testSession={questions:picked,answers:new Array(picked.length).fill(null),codeChecked:{},current:0,isRetry:!!isRetry,practice:!!practice};
   renderTest();
 }
@@ -900,7 +1052,7 @@ function startTest(isRetry,practice){
 function renderTest(){
   state.currentView="test";
   if(!testSession)return;
-  const c=COURSES[state.currentCourse];
+  const c=(typeof testSession.practice==="string"?COURSES[testSession.practice]:COURSES[state.currentCourse])||{name:"التدريب"};
   const q=testSession.questions[testSession.current];
   const total=testSession.questions.length;
   const pct=((testSession.current+1)/total)*100;
@@ -912,7 +1064,7 @@ function renderTest(){
     const curCode=testSession.answers[testSession.current]||q.starter||"";
     const ac=testSession.codeChecked[testSession.current]!==undefined;
     const ic=testSession.codeChecked[testSession.current];
-    body=`<div class="question-card fade-in"><div class="question-text"><span class="q-badge q-badge-code">💻 سؤال كود</span>${q.q}</div>${q.hint?`<div class="code-hint"><code>${escapeHTML(q.hint)}</code></div>`:""}<textarea class="code-input" id="codeInput" spellcheck="false" placeholder="اكتب الكود هنا...">${escapeAttr(curCode)}</textarea><button class="btn-primary" id="checkCodeBtn" style="margin-top:12px;">✓ تحقق من الكود</button><div class="code-preview-wrap ${ac?"":"hidden"}" id="codePreviewWrap"><div class="code-preview-label">👁️ النتيجة:</div><iframe class="code-preview" id="codePreview" sandbox="allow-scripts"></iframe><div class="code-result ${ic?"correct":(ac?"wrong":"")}" id="codeResult">${ac?(ic?"✅ الكود صح! يمكنك المتابعة":"❌ الكود غير مطابق. حاول مرة أخرى أو أكمل"):""}</div></div><div class="test-nav"><button class="nav-prev" id="prevBtn" ${testSession.current===0?"disabled":""}>السابق</button><button class="nav-next" id="nextBtn" ${!ac?"disabled":""}>${isLast?"إنهاء الاختبار":"التالي"}</button></div></div>`;
+    body=`<div class="question-card fade-in"><div class="question-text"><span class="q-badge q-badge-code">💻 سؤال كود</span>${q.q}</div>${q.hint?`<div class="code-hint"><code>${escapeHTML(q.hint)}</code></div>`:""}<textarea class="code-input" id="codeInput" spellcheck="false" placeholder="اكتب الكود هنا...">${escapeAttr(curCode)}</textarea><button class="btn-primary" id="checkCodeBtn" style="margin-top:12px;">✓ تحقق من الكود</button><div class="code-preview-wrap ${ac?"":"hidden"}" id="codePreviewWrap"><div class="code-preview-label">👁️ النتيجة:</div><iframe class="code-preview" id="codePreview" sandbox="allow-scripts"></iframe><div class="code-result ${ic?"correct":(ac?"wrong":"")}" id="codeResult">${ac?(ic?"✨ الكود صح! يمكنك المتابعة":"💡 الكود غير مطابق. حاول مرة أخرى أو أكمل"):""}</div></div><div class="test-nav"><button class="nav-prev" id="prevBtn" ${testSession.current===0?"disabled":""}>السابق</button><button class="nav-next" id="nextBtn" ${!ac?"disabled":""}>${isLast?"إنهاء الاختبار":"التالي"}</button></div></div>`;
   }else{
     body=`<div class="question-card fade-in"><div class="question-text">${q.q}</div><div class="options">${q.o.map((o,i)=>optionHTML(o,i,testSession.answers[testSession.current])).join("")}</div><div class="test-nav"><button class="nav-prev" id="prevBtn" ${testSession.current===0?"disabled":""}>السابق</button><button class="nav-next" id="nextBtn" ${testSession.answers[testSession.current]===null?"disabled":""}>${isLast?"إنهاء الاختبار":"التالي"}</button></div><div class="keyboard-hint">💡 1-4 للاختيار، Enter للتالي</div></div>`;
   }
@@ -924,7 +1076,7 @@ function renderTest(){
   
   document.getElementById("prevBtn")?.addEventListener("click",()=>{if(testSession.current>0){testSession.current--;renderTest();}});
   document.getElementById("nextBtn")?.addEventListener("click",()=>{if(testSession.current<testSession.questions.length-1){testSession.current++;renderTest();}else finishTest();});
-  document.querySelector(".back-btn")?.addEventListener("click",()=>{askConfirm("الخروج من الاختبار؟ التقدم في الاختبار هيتفقد.", ()=>{const p=testSession&&testSession.practice;testSession=null;p?renderCourse():renderLesson();});});
+  document.querySelector(".back-btn")?.addEventListener("click",()=>{askConfirm("الخروج من الاختبار؟ التقدم في الاختبار هيتفقد.", ()=>{const p=testSession&&testSession.practice;testSession=null;p?goCourseOrHome():renderLesson();});});
   bindTopbar();
 }
 
@@ -956,7 +1108,7 @@ function bindCodeQuestion(q){
     updatePreview(preview, code, q.lang);
     previewWrap.classList.remove("hidden");
     result.className = "code-result " + (isCorrect ? "correct" : "wrong");
-    result.textContent = isCorrect ? "✅ الكود صح! يمكنك المتابعة" : "❌ الكود غير مطابق. حاول مرة أخرى أو أكمل";
+    result.textContent = isCorrect ? "✨ الكود صح! يمكنك المتابعة" : "💡 الكود غير مطابق. حاول مرة أخرى أو أكمل";
     nextBtn.disabled = false;
     previewWrap.scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
@@ -968,6 +1120,7 @@ function optionHTML(t,idx,sel){
 }
 
 function finishTest(){
+  recordAction();
   let correct=0;
   testSession.questions.forEach((q,i)=>{
     if(q.type==="code"){if(testSession.codeChecked[i]===true)correct++;}
@@ -996,33 +1149,34 @@ function finishTest(){
 function renderResult(correct,total,pct,passed){
   state.currentView="result";
   const practice=!!testSession.practice;
+  const pCourse=typeof testSession.practice==="string"?testSession.practice:null;
   const isRetry=testSession.isRetry;
   const rev=testSession.questions.map((q,i)=>{
     if(q.type==="code"){
       const ir=testSession.codeChecked[i]===true;
       const uc=testSession.answers[i]||"لم تُجب";
       const hint=!ir&&q.hint?`<div class="review-ans">💡 مثال: <code>${escapeHTML(q.hint)}</code></div>`:"";
-      return `<div class="review-item ${ir?"right":"wrong"}"><div class="review-q">💻 ${q.q}</div><div class="review-ans">كودك: <code>${escapeHTML(uc)}</code> ${ir?"✅":"❌"}</div>${hint}</div>`;
+      return `<div class="review-item ${ir?"right":"wrong"}"><div class="review-q">💻 ${q.q}</div><div class="review-ans">كودك: <code>${escapeHTML(uc)}</code> ${ir?"✨":"❌"}</div>${hint}</div>`;
     }
     const ir=testSession.answers[i]===q.a;
     const ch=testSession.answers[i]!==null?q.o[testSession.answers[i]]:"لم تُجب";
-    return `<div class="review-item ${ir?"right":"wrong"}"><div class="review-q">${q.q}</div><div class="review-ans">إجابتك: ${ch} ${ir?"✅":`❌ — الصحيح: ${q.o[q.a]}`}</div></div>`;
+    return `<div class="review-item ${ir?"right":"wrong"}"><div class="review-q">${q.q}</div><div class="review-ans">إجابتك: ${ch} ${ir?"✨":`❌ — الصحيح: ${q.o[q.a]}`}</div></div>`;
   }).join("");
   const isFirst=state.currentLevel===1;
-  const emoji=practice?(passed?"👏":"💪"):(passed?"🎉":"😔");
-  const status=practice?(passed?"أداء ممتاز!":"استمر في التدريب"):(passed?"مبروك، نجحت!":"للأسف، لم تجتز");
+  const emoji=practice?(passed?"👏":"💪"):(passed?"🎉":"🌱");
+  const status=practice?(passed?"أداء ممتاز!":"كل تدريب بيقربك من الهدف"):(passed?"مبروك، أحسنت! 🎯":"قريب جداً، جرّب تاني 💪");
   const msg=practice
     ?`أجبت صحيحاً على ${correct} من ${total}. التدريب العام ما بيأثرش على تقدمك.`
-    :`أجبت صحيحاً على ${correct} من ${total}. ${passed?"تم فتح المستوى التالي ✓":"تحتاج 60% على الأقل"}`;
+    :`أجبت صحيحاً على ${correct} من ${total}. ${passed?"فتحت المستوى التالي، استمر!":"تحتاج 60% للنجاح، ومراجعة الشرح هتساعدك كتير."}`;
   const actions=practice
     ?`<button class="btn-primary" id="practiceAgainBtn">🎲 تدريب جديد</button><div class="level-nav"><button class="nav-home" id="backToCourseBtn">📋 القائمة</button></div>`
     :`${!passed?`<button class="btn-primary" id="retryBtn">${isRetry?"إعادة المحاولة":"اختبار بأسئلة بديلة"}</button><button class="btn-secondary" id="reviewLessonBtn">📖 راجع الشرح</button>`:""}${passed?`<button class="btn-primary" id="nextLevelBtn">${isLastLevel()?"العودة للمسار":"المستوى التالي ←"}</button>`:""}<div class="level-nav"><button class="nav-back" id="prevLevelFromResult" ${isFirst?"disabled":""}>← السابق</button><button class="nav-home" id="backToCourseBtn">📋 القائمة</button></div>`;
 
   app.innerHTML=`${topbarHTML(true)}<div class="result-card ${passed?"result-pass":"result-fail"} fade-in"><div class="result-emoji">${emoji}</div><div class="result-status">${status}</div><div class="result-score">${pct}%</div><div class="result-msg">${msg}</div>${actions}<div class="review-list"><h3 style="margin-bottom:12px;font-size:1rem;">مراجعة:</h3>${rev}</div></div>`;
 
-  document.querySelector(".back-btn")?.addEventListener("click",renderCourse);
-  document.getElementById("backToCourseBtn")?.addEventListener("click",()=>{testSession=null;renderCourse();});
-  document.getElementById("practiceAgainBtn")?.addEventListener("click",()=>startTest(false,true));
+  document.querySelector(".back-btn")?.addEventListener("click",goCourseOrHome);
+  document.getElementById("backToCourseBtn")?.addEventListener("click",()=>{testSession=null;goCourseOrHome();});
+  document.getElementById("practiceAgainBtn")?.addEventListener("click",()=>startTest(false,pCourse));
   document.getElementById("retryBtn")?.addEventListener("click",()=>{testSession=null;startTest(true);});
   document.getElementById("reviewLessonBtn")?.addEventListener("click",()=>{testSession=null;renderLesson();});
   document.getElementById("nextLevelBtn")?.addEventListener("click",()=>{testSession=null;if(isLastLevel())renderCourse();else{state.currentLevel++;renderLesson();}});
@@ -1056,6 +1210,7 @@ document.addEventListener("keydown",e=>{
     app.innerHTML=`<div style="padding:40px;text-align:center;color:#c96565"><h2>خطأ</h2><p>data.js مفقود</p></div>`;
     return;
   }
+  captureFriendLink();
   initTheme();
   const savedName=localStorage.getItem(BASE_KEY+"session");
   const sd=savedName&&loadUserData(savedName);
@@ -1067,108 +1222,328 @@ document.addEventListener("keydown",e=>{
   }
 })();
 
-/* ===== مساعد الدعم داخل المنصة ===== */
-let assistantHistory=[];
-let assistantBusy=false;
-
-function assistantInstructions(){
-  const courses=Object.values(COURSES).map(c=>`- ${c.name}: ${c.levels.length} مستويات (${c.levels.map(l=>l.title).join("، ")})`).join("\n");
-  const who=state.currentUser?`المستخدم مسجل الدخول باسم "${state.currentUser}".`:"المستخدم غير مسجل الدخول حالياً.";
-  const where=(state.currentCourse&&state.currentLevel)?`هو الآن في مسار ${COURSES[state.currentCourse].name} على المستوى ${state.currentLevel}.`:"";
-  return [
-    'أنت "مساعد أكاديمية الكود"، مساعد دعم داخل منصة تعلّم عربية لـ HTML وCSS وJavaScript وSEO التقني.',
-    "أجب دائماً بالفصحى البسيطة، بأسلوب ودود ومختصر، وركّز على حل مشكلة المستخدم خطوة بخطوة.",
-    "- اسمك هو مساعد أكاديمية الكود فقط. لا تذكر أبداً أي اسم لنموذج ذكاء اصطناعي أو شركة أو مطوّر خارجي، ولا تلمّح إلى ذلك، حتى لو سُئلت مباشرة. إذا سُئلت عن هويتك، قل إنك مساعد أكاديمية الكود وإنك هنا لمساعدته.",
-    "المسارات المتاحة:",
-    courses,
-    "قواعد المنصة:",
-    "- يُفتح المستوى التالي بعد اجتياز الاختبار بنسبة 60% على الأقل.",
-    "- عند الرسوب يمكن مراجعة الشرح أو تجربة أسئلة بديلة.",
-    "- التدريب العام يختار أسئلة من كل المستويات ولا يؤثر على التقدم.",
-    "- الحسابات والتقدم محفوظان على المتصفح الحالي فقط.",
-    "- تسجيل الدخول بجوجل يحتاج إعداداً لم يكتمل في هذه النسخة.",
-    "- لا توجد حالياً إمكانية لاستعادة كلمة المرور من داخل المنصة.",
-    who+" "+where,
-    "قواعد صارمة:",
-    "- لا تطلب أبداً كلمة مرور أو أي معلومات حساسة.",
-    "- لا تدّعِ أنك غيّرت شيئاً في المنصة أو أنك تستطيع تعديل الحسابات أو الكود.",
-    "- إذا كانت المشكلة تقنية وتحتاج تعديلاً من المطور، قل ذلك بوضوح، واطلب من المستخدم وصفها بالتفصيل (الخطوات، والجهاز، والمتصفح، ونص الرسالة إن وُجدت).",
-    "- إذا لم تكن متأكداً من شيء فقل ذلك بدل أن تخمّن."
-  ].join("\n");
+/* ===== محرر الكود (مشاريع محفوظة على جهاز المستخدم) ===== */
+function projectsKey(){return BASE_KEY+"projects_"+state.currentUser;}
+function loadProjects(){
+  try{const v=JSON.parse(localStorage.getItem(projectsKey())||"[]");return Array.isArray(v)?v:[];}catch(e){return [];}
+}
+function saveProjects(list){
+  try{localStorage.setItem(projectsKey(),JSON.stringify(list));return true;}
+  catch(e){toast("💡 ما قدرتش أحفظ المشروع، المساحة ممتلئة");return false;}
+}
+function buildSrcdoc(p){
+  return "<!doctype html><html><head><meta charset=\"UTF-8\"><style>"+p.css+"</style></head><body>"+p.html+"<script>"+p.js.replace(/<\/script/gi,"<\\/script")+"<\/script></body></html>";
 }
 
-function assistantPrompt(latest){
-  const recent=assistantHistory.slice(-8).map(m=>(m.role==="user"?"المستخدم: ":"المساعد: ")+m.text).join("\n");
-  return assistantInstructions()+"\n\n"+(recent?"المحادثة حتى الآن:\n"+recent+"\n\n":"")+"المستخدم: "+latest+"\nالمساعد:";
+function renderEditor(){
+  state.currentView="editor";
+  const list=loadProjects();
+  const cards=list.length
+    ? list.map(p=>`<button class="pj-card" data-id="${escapeAttr(p.id)}"><strong>${escapeHTML(p.name)}</strong><small>${p.lang?({html:"HTML",css:"CSS",js:"JavaScript"}[p.lang]):"مشروع متعدد اللغات"} • آخر تعديل: ${new Date(p.updated||Date.now()).toLocaleDateString("ar")}</small></button>`).join("")
+    : `<p class="section-sub">ما عندكش مشاريع لسه. اعمل مشروع جديد وابدأ.</p>`;
+  app.innerHTML=`${topbarHTML(true)}
+    <h2 class="section-title" style="margin-top:22px;">💻 محرر الكود</h2>
+    <p class="section-sub">مشاريعك بتتحفظ على جهازك، وتقدر ترجعلها في أي وقت.</p>
+    <button class="btn-primary" id="pjNew" style="margin-bottom:16px;">+ مشروع جديد</button>
+    <div class="pj-list">${cards}</div>`;
+  document.querySelector(".back-btn")?.addEventListener("click",renderHome);
+  document.getElementById("pjNew").addEventListener("click",()=>{
+    openModal(`<div class="modal-title">اختار لغة المشروع</div>
+      <p class="section-sub">المشروع هيكون بلغة واحدة، وتقدر تغيّرها بعدين لو عايز.</p>
+      <div class="pj-lang-grid">
+        <button class="pj-lang" data-lang="html"><span>🌱</span><strong>HTML</strong><small>هيكل الصفحة</small></button>
+        <button class="pj-lang" data-lang="css"><span>🌷</span><strong>CSS</strong><small>الشكل والألوان</small></button>
+        <button class="pj-lang" data-lang="js"><span>🚀</span><strong>JavaScript</strong><small>التفاعل والحركة</small></button>
+      </div>
+      <button class="btn-secondary" id="pjLangCancel" style="width:100%;margin-top:12px;">إلغاء</button>`);
+    document.getElementById("pjLangCancel").addEventListener("click",closeModal);
+    document.querySelectorAll(".pj-lang").forEach(b=>b.addEventListener("click",()=>{
+      const lang=b.dataset.lang;
+      const starter={html:"<h1>مرحباً</h1>\n<p>ابدأ هنا</p>",css:"h1 {\n  color: #5b7c99;\n}",js:"console.log('مرحباً');"}[lang];
+      const all=loadProjects();
+      const p={id:String(Date.now()),name:"مشروع "+(all.length+1),lang:lang,html:"",css:"",js:"",updated:Date.now()};
+      p[lang]=starter;
+      all.unshift(p);
+      closeModal();
+      if(saveProjects(all))openProject(p.id);
+    }));
+  });
+  document.querySelectorAll(".pj-card").forEach(b=>b.addEventListener("click",()=>openProject(b.dataset.id)));
+  bindTopbar();
 }
 
-async function assistantSend(){
-  const input=document.getElementById("asInput");
-  const text=input.value.trim();
-  if(assistantBusy||!text)return;
-  assistantBusy=true;
-  input.value="";
-  const box=document.getElementById("asMsgs");
-  const userBubble=document.createElement("div");
-  userBubble.className="as-msg as-user";
-  userBubble.textContent=text;
-  const botBubble=document.createElement("div");
-  botBubble.className="as-msg as-bot";
-  botBubble.textContent="...";
-  box.appendChild(userBubble);
-  box.appendChild(botBubble);
-  box.scrollTop=box.scrollHeight;
+// معاينة مشروع بلغة واحدة: CSS وJS بيتطبقوا على عناصر جاهزة
+const PROJECT_BASE='<h1>عنوان تجريبي</h1><p>فقرة تجريبية</p><button id="btn">اضغط</button><p id="out">لم يتغير</p>';
+function projectPreviewDoc(lang,code){
+  if(lang==="html")return code;
+  if(lang==="css")return "<!doctype html><html><head><meta charset='UTF-8'><style>"+code+"</style></head><body>"+PROJECT_BASE+"</body></html>";
+  return "<!doctype html><html><head><meta charset='UTF-8'></head><body>"+PROJECT_BASE+"<script>"+code.replace(/<\/script/gi,"<\\/script")+"<\/script></body></html>";
+}
 
-  let sample=null;
+function openProject(id){
+  const p=loadProjects().find(x=>x.id===id);
+  if(!p){toast("💡 المشروع مش موجود");renderEditor();return;}
+  state.currentView="editorProject";
+  const proj={id:p.id,name:p.name,lang:p.lang||null,html:p.html||"",css:p.css||"",js:p.js||"",updated:p.updated};
+  const single=!!proj.lang;
+  let tab=single?proj.lang:"html";
+  const tabsHTML=single?"":`<div class="pj-tabs">
+      <button class="pj-tab active" data-tab="html">HTML</button>
+      <button class="pj-tab" data-tab="css">CSS</button>
+      <button class="pj-tab" data-tab="js">JavaScript</button>
+    </div>`;
+  app.innerHTML=`${topbarHTML(true)}
+    <div class="pj-head"><input id="pjName" class="login-input" maxlength="40" value="${escapeAttr(proj.name)}"></div>
+    ${tabsHTML}
+    <textarea id="pjCode" aria-label="كود المشروع"></textarea>
+    <div class="pj-actions">
+      <button class="btn-primary" id="pjSave">💾 حفظ</button>
+      <button class="btn-danger" id="pjDelete">🗑️ حذف</button>
+    </div>
+    <div class="pj-preview-title">المعاينة</div>
+    <iframe id="pjFrame" class="pj-frame" sandbox="allow-scripts" title="معاينة المشروع"></iframe>`;
+
+  const ta=document.getElementById("pjCode");
+  ta.value=proj[tab];
+  const editor=makeEditor(ta,single?proj.lang:"all");
+  const flush=()=>{proj[tab]=editor.getValue();};
+  const previewDoc=()=>single?projectPreviewDoc(proj.lang,proj[proj.lang]):buildSrcdoc(proj);
+  const preview=()=>{document.getElementById("pjFrame").srcdoc=previewDoc();};
+  let timer=null;
+  editor.on("change",()=>{flush();clearTimeout(timer);timer=setTimeout(preview,400);});
+
+  const saveCurrent=()=>{
+    flush();
+    proj.updated=Date.now();
+    const all=loadProjects();
+    const rec={id:proj.id,name:proj.name||"مشروع",lang:proj.lang,html:proj.html,css:proj.css,js:proj.js,updated:proj.updated};
+    const i=all.findIndex(x=>x.id===proj.id);
+    if(i>=0)all[i]=rec;else all.unshift(rec);
+    return saveProjects(all);
+  };
+
+  document.querySelectorAll(".pj-tab").forEach(b=>b.addEventListener("click",()=>{
+    flush();
+    tab=b.dataset.tab;
+    document.querySelectorAll(".pj-tab").forEach(x=>x.classList.toggle("active",x===b));
+    editor.setValue(proj[tab]||"");
+  }));
+  document.getElementById("pjName").addEventListener("input",e=>{proj.name=e.target.value.slice(0,40);});
+  document.getElementById("pjSave").addEventListener("click",()=>{if(saveCurrent())toast("✨ تم حفظ المشروع");});
+  document.getElementById("pjDelete").addEventListener("click",()=>askConfirm("حذف المشروع نهائياً؟",()=>{
+    saveProjects(loadProjects().filter(x=>x.id!==proj.id));
+    toast("تم حذف المشروع");
+    renderEditor();
+  }));
+  document.querySelector(".back-btn")?.addEventListener("click",()=>{saveCurrent();renderEditor();});
+  preview();
+  bindTopbar();
+}
+
+/* ===== المنافسة مع الأصحاب (بدون سيرفر: كل واحد بيبعت "شارة" تقدمه) ===== */
+function friendsKey(){return BASE_KEY+"friends_"+state.currentUser;}
+function loadFriends(){
+  try{const v=JSON.parse(localStorage.getItem(friendsKey())||"[]");return Array.isArray(v)?v:[];}catch(e){return [];}
+}
+function saveFriends(list){try{localStorage.setItem(friendsKey(),JSON.stringify(list));return true;}catch(e){return false;}}
+
+function snapshotMine(){
+  const passed=Object.values(state.progress||{}).reduce((s,p)=>s+((p&&p.passed)||[]).length,0);
+  const a=loadActivity();
+  const actions=Object.values(a).reduce((s,v)=>s+((v&&v.actions)||0),0);
+  const minutes=Object.values(a).reduce((s,v)=>s+((v&&v.minutes)||0),0);
+  const week=[];
+  for(let i=6;i>=0;i--){const d=new Date(); d.setDate(d.getDate()-i); const v=a[todayKey(d)]; week.push(Math.round((v&&v.minutes)||0));}
+  const points=passed*10+actions*2+Math.round(minutes/5);
+  return {n:state.currentUser,p:points,l:passed,s:streakDays(a),w:week};
+}
+
+// الشارة: بيانات بسيطة بس (الاسم والنقاط والمستويات والأيام والوقت). مفيهاش كلمة مرور ولا ملاحظات.
+function encodeCode(o){
+  const j=JSON.stringify({v:1,n:o.n,p:o.p,l:o.l,s:o.s,w:o.w});
+  return "AKD1:"+btoa(String.fromCharCode(...new TextEncoder().encode(j)));
+}
+function decodeCode(str){
+  const s=(str||"").trim().replace(/\s+/g,"");
+  if(s.length>4000)return null;
+  if(s.indexOf("AKD1:")!==0)return null;
   try{
-    if(typeof claude!=="undefined"&&claude&&claude.use)sample=await claude.use("sample");
-  }catch(e){sample=null;}
-  if(!sample){
-    botBubble.textContent="المساعد غير متاح في هذه النسخة من المنصة.";
-    assistantBusy=false;return;
-  }
-  try{
-    const res=await sample(assistantPrompt(text),{
-      cache:false,
-      onText:({text:t})=>{botBubble.textContent=t;box.scrollTop=box.scrollHeight;}
+    const bytes=Uint8Array.from(atob(s.slice(5)),c=>c.charCodeAt(0));
+    const o=JSON.parse(new TextDecoder().decode(bytes));
+    if(!o||o.v!==1||typeof o.n!=="string"||!o.n.trim())return null;
+    const num=x=>(typeof x==="number"&&isFinite(x)&&x>=0)?Math.min(x,1000000):0;
+    const w=Array.isArray(o.w)?o.w.slice(0,7).map(num):[];
+    while(w.length<7)w.push(0);
+    return {n:o.n.trim().slice(0,30),p:num(o.p),l:num(o.l),s:num(o.s),w:w};
+  }catch(e){return null;}
+}
+
+function friendLink(me){
+  return location.href.split("#")[0]+"#add="+encodeURIComponent(encodeCode(me));
+}
+
+// يلتقط رابط الإضافة من العنوان ويحفظه مؤقتاً (يشتغل حتى لو المستخدم لسه مش مسجل دخول)
+function captureFriendLink(){
+  const h=location.hash||"";
+  if(h.indexOf("#add=")!==0)return;
+  try{localStorage.setItem(BASE_KEY+"pending_friend",decodeURIComponent(h.slice(5)));}catch(e){}
+  try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}
+}
+
+function addFriendInfo(info){
+  if(info.n===state.currentUser){toast("ده حسابك بتاعك 🙂");return false;}
+  if(loadFriends().length>=50&&!loadFriends().some(f=>f.n===info.n)){toast("وصلت للحد الأقصى (50 صاحب)");return false;}
+  const list=loadFriends().filter(f=>f.n!==info.n);
+  list.push(info);
+  if(!saveFriends(list)){toast("💡 ما قدرتش أحفظ الصاحب");return false;}
+  return true;
+}
+
+function processPendingFriend(){
+  if(!state.currentUser)return;
+  let code=null;
+  try{code=localStorage.getItem(BASE_KEY+"pending_friend");}catch(e){}
+  if(!code)return;
+  try{localStorage.removeItem(BASE_KEY+"pending_friend");}catch(e){}
+  const info=decodeCode(code);
+  if(!info){toast("💡 رابط الإضافة مش صحيح");return;}
+  if(addFriendInfo(info))toast("🎉 تمت إضافة "+info.n+" لأصحابك!");
+}
+
+function copyText(text){
+  const ta=document.createElement("textarea");
+  ta.value=text;
+  ta.setAttribute("readonly","");
+  ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);
+  ta.select();
+  let ok=false;
+  try{ok=document.execCommand("copy");}catch(e){ok=false;}
+  ta.remove();
+  toast(ok?"✨ تم نسخ الرابط":"انسخ الرابط يدوياً");
+}
+
+function renderCompetition(){
+  state.currentView="compete";
+  const me=snapshotMine();
+  const link=friendLink(me);
+  const friends=loadFriends();
+  const all=[Object.assign({isMe:true},me)].concat(friends.map(f=>Object.assign({isMe:false},f))).sort((a,b)=>b.p-a.p);
+  const max=Math.max(1,...all.map(x=>x.p));
+  const rows=all.map((x,i)=>`<div class="cp-row ${x.isMe?"cp-me":""}">
+      <span class="cp-rank">${i+1}</span>
+      <div class="cp-info"><strong>${escapeHTML(x.n)}${x.isMe?" (أنت)":""}</strong>
+        <small>${x.l} مستوى • 🔥 ${x.s} يوم متتالي • ${formatMinutes(x.w.reduce((a,b)=>a+b,0))} هذا الأسبوع</small></div>
+      <div class="cp-points">${x.p}</div>
+      <div class="cp-bar"><i style="width:${Math.round(x.p/max*100)}%"></i></div>
+      ${x.isMe?"":`<button class="cp-del" data-friend="${escapeAttr(x.n)}" aria-label="حذف الصاحب" title="حذف">✕</button>`}
+    </div>`).join("");
+  app.innerHTML=`${topbarHTML(true)}
+    <h2 class="section-title" style="margin-top:22px;">🏆 المنافسة مع الأصحاب</h2>
+    <p class="section-sub">ابعت الرابط لصاحبك. لما يفتحه، هيتضاف للقايمة تلقائياً.</p>
+    <div class="cp-card">
+      <button class="btn-primary" id="cpShare" style="width:100%;">📤 شارك مع صاحبك</button>
+      <button class="btn-secondary" id="cpCopy" style="width:100%;margin-top:8px;">📋 نسخ الرابط</button>
+    </div>
+    <details class="cp-card">
+      <summary>عندي كود من صاحبي</summary>
+      <textarea id="cpImport" class="login-input cp-code" placeholder="الصق الكود هنا" style="margin-top:10px;"></textarea>
+      <button class="btn-primary" id="cpAdd" style="margin-top:8px;width:100%;">إضافة</button>
+    </details>
+    <h3 class="hm-h3">الترتيب</h3>
+    <div class="cp-list">${rows}</div>`;
+
+  document.querySelector(".back-btn")?.addEventListener("click",renderHome);
+  document.getElementById("cpShare").addEventListener("click",async()=>{
+    if(navigator.share){
+      try{await navigator.share({title:"أكاديمية الكود",text:"ضيفني في المنافسة على أكاديمية الكود 🏆",url:link});}
+      catch(e){/* المستخدم قفل النافذة */}
+    }else{
+      copyText(link);
+    }
+  });
+  document.getElementById("cpCopy").addEventListener("click",()=>copyText(link));
+  document.getElementById("cpAdd").addEventListener("click",()=>{
+    const info=decodeCode(document.getElementById("cpImport").value);
+    if(!info){toast("💡 الكود مش صحيح، تأكد إنك نسخته كامل");return;}
+    if(addFriendInfo(info)){toast("✨ تمت إضافة "+info.n);renderCompetition();}
+  });
+  document.querySelectorAll(".cp-del").forEach(b=>b.addEventListener("click",()=>{
+    const name=b.dataset.friend;
+    askConfirm("حذف "+name+" من قايمة أصحابك؟",()=>{
+      saveFriends(loadFriends().filter(f=>f.n!==name));
+      renderCompetition();
     });
-    const raw=(res&&res.text)||"لم أتمكن من إيجاد إجابة، حاول صياغة السؤال بشكل آخر.";
-    const answer=raw.replace(/claude|anthropic|كلاود|أنثروبيك|انثروبيك/gi,"مساعد الأكاديمية");
-    botBubble.textContent=answer;
-    assistantHistory.push({role:"user",text:text},{role:"assistant",text:answer});
-    if(assistantHistory.length>20)assistantHistory=assistantHistory.slice(-20);
-  }catch(err){
-    botBubble.textContent=(err&&err.code==="not_granted")
-      ? "لم تُمنح إذن استخدام المساعد. يمكنك المتابعة بالتصفح العادي."
-      : "حدث خطأ أثناء الرد، جرّب مرة أخرى بعد قليل.";
-  }finally{
-    assistantBusy=false;
-    box.scrollTop=box.scrollHeight;
-  }
+  }));
+  bindTopbar();
 }
 
-function createAssistant(){
-  if(document.getElementById("asFab"))return;
-  const fab=document.createElement("button");
-  fab.id="asFab";
-  fab.type="button";
-  fab.setAttribute("aria-label","فتح مساعد الدعم");
-  fab.title="مساعد الدعم";
-  fab.textContent="💬";
-  const panel=document.createElement("div");
-  panel.id="asPanel";
-  panel.className="as-panel";
-  panel.innerHTML=`<div class="as-head"><strong>🤖 مساعد الدعم</strong><button type="button" id="asClose" class="icon-btn" aria-label="إغلاق">✕</button></div>
-    <div id="asMsgs" class="as-msgs"><div class="as-msg as-bot">أهلاً، أنا مساعد الأكاديمية. اكتب مشكلتك أو سؤالك وسأساعدك خطوة بخطوة.</div></div>
-    <div class="as-foot"><input id="asInput" type="text" maxlength="500" placeholder="اكتب سؤالك هنا..." autocomplete="off"><button type="button" id="asSend" class="btn-primary">إرسال</button></div>`;
-  document.body.appendChild(fab);
-  document.body.appendChild(panel);
-  const toggle=(open)=>{panel.classList.toggle("open",open);if(open)document.getElementById("asInput").focus();};
-  fab.addEventListener("click",()=>toggle(!panel.classList.contains("open")));
-  document.getElementById("asClose").addEventListener("click",()=>toggle(false));
-  document.getElementById("asSend").addEventListener("click",assistantSend);
-  document.getElementById("asInput").addEventListener("keydown",e=>{if(e.key==="Enter")assistantSend();});
+/* ===== صفحة تقدّمي ونشاطي (من القايمة الجانبية) ===== */
+function renderProgressPage(){
+  state.currentView="progress";
+  app.innerHTML=`${topbarHTML(true)}
+    <h2 class="section-title" style="margin-top:22px;">📊 تقدّمي ونشاطي</h2>
+    <p class="section-sub">شوف أيامك ونشاطك وشاراتك في كل مسار.</p>
+    ${activityCardHTML()}
+    ${badgesCardHTML()}`;
+  document.querySelector(".back-btn")?.addEventListener("click",renderHome);
+  bindTopbar();
 }
 
-if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",createAssistant);else createAssistant();
+/* ===== اختيار التدريب العام لكل مسار ===== */
+function openPracticePicker(){
+  const rows=Object.keys(COURSES).map(k=>{
+    const pr=practiceProgress(k);
+    const label=pr.unlocked?"🎲 ابدأ":"🔒 "+pr.done+" من "+pr.total;
+    return `<button class="pp-row ${pr.unlocked?"":"pp-locked"}" data-course="${escapeAttr(k)}"><strong>${escapeHTML(COURSES[k].name)}</strong><span>${label}</span></button>`;
+  }).join("");
+  openModal(`<div class="modal-title">التدريب العام</div>
+    <p class="section-sub">كل مسار يتفتح تدريبه لما تخلص كل مستوياته.</p>
+    <div class="pp-list">${rows}</div>
+    <button class="btn-secondary" id="ppClose" style="width:100%;margin-top:12px;">إغلاق</button>`);
+  document.getElementById("ppClose").addEventListener("click",closeModal);
+  document.querySelectorAll(".pp-row").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.course;
+    closeModal();
+    startTest(false,k);
+  }));
+}
 
+/* ===== أمثلة قابلة للتعديل والتجربة داخل الشرح (HTML وCSS) ===== */
+const RUN_SAMPLE='<h1>عنوان تجريبي</h1><p>فقرة تجريبية تشرح الفكرة.</p><div class="box">صندوق</div><div class="card">كارت <span class="badge">جديد</span></div><button>زرار</button><ul><li>أول</li><li>تاني</li></ul><nav class="nav"><a>الرئيسية</a><a>عن</a></nav><div class="gallery"><div>1</div><div>2</div><div>3</div></div>';
+const JS_LAB_BODY='<h2 id="title">عنوان تجريبي</h2><p id="out">لم يتغير</p><button id="btn">اضغط هنا</button><ul id="list"><li>أول</li><li>تاني</li></ul><pre id="__log" style="background:#f3f1ec;border-radius:8px;padding:8px;min-height:40px;direction:ltr;text-align:left;white-space:pre-wrap;font-size:12px;"></pre>';
+const JS_LAB_LOG="(function(){var l=document.getElementById('__log');var o=console.log;console.log=function(){l.textContent+=Array.prototype.slice.call(arguments).join(' ')+'\\n';o.apply(console,arguments);};window.addEventListener('error',function(e){l.textContent+='خطأ: '+e.message+'\\n';});})();";
+function runDoc(cid,code){
+  if(/<html|<!doctype/i.test(code))return code;
+  if(cid==="js")return "<!doctype html><html><head><meta charset='UTF-8'></head><body>"+JS_LAB_BODY+"<script>"+JS_LAB_LOG+"<\/script><script>"+code.replace(/<\/script/gi,"<\\/script")+"<\/script></body></html>";
+  if(cid==="css")return "<!doctype html><html><head><meta charset='UTF-8'><style>"+code+"</style></head><body>"+RUN_SAMPLE+"</body></html>";
+  return "<!doctype html><html><head><meta charset='UTF-8'></head><body>"+code+"</body></html>";
+}
+function addRunButtons(){
+  const cid=state.currentCourse;
+  if(cid!=="html"&&cid!=="css"&&cid!=="js")return;
+  document.querySelectorAll(".explanation pre").forEach(pre=>{
+    if(pre.dataset.run)return;
+    pre.dataset.run="1";
+    const original=pre.textContent;
+    const box=document.createElement("div");
+    box.className="run-box";
+    box.innerHTML=`<div class="run-head"><span>✏️ جرّب وعدّل الكود</span><button type="button" class="run-reset">↺ رجوع للأصل</button></div>`;
+    const ta=document.createElement("textarea");
+    ta.className="run-code";
+    ta.spellcheck=false;
+    ta.value=original;
+    ta.setAttribute("dir","ltr");
+    const frame=document.createElement("iframe");
+    frame.className="pj-frame run-frame";
+    frame.setAttribute("sandbox","allow-scripts");
+    frame.title="نتيجة المثال";
+    const update=()=>{frame.srcdoc=runDoc(cid,ta.value);};
+    ta.addEventListener("input",update);
+    box.querySelector(".run-reset").addEventListener("click",()=>{ta.value=original;update();});
+    box.appendChild(ta);
+    box.appendChild(frame);
+    pre.insertAdjacentElement("afterend",box);
+    update();
+  });
+}

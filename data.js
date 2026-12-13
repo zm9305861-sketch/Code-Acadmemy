@@ -1,11 +1,33 @@
 const COURSES = {};
 
 COURSES.html = {
-  id: "html", name: "HTML", desc: "هيكل صفحات الويب", icon: "🌐", badge: "badge-html",
+  id: "html", name: "HTML", desc: "هيكل صفحات الويب", icon: "🌱", badge: "badge-html",
   levels: [
     {
       title: "مقدمة في HTML وبنية الصفحة",
-      explanation: `<h3>ما هي HTML؟</h3><p><strong>ماذا تفعل:</strong> لغة توصيف — بتوصف للمتصفح "هذا عنوان، وهذه فقرة، وهذه صورة". المتصفح يقرأها ويعرضها. <strong>ليست لغة برمجة</strong> (مفيش شروط ولا حلقات).</p><h3>&lt;!DOCTYPE html&gt;</h3><p><strong>ماذا يفعل:</strong> يقول للمتصفح "HTML5 حديثة — اشتغل بالوضع القياسي".</p><p><strong>إذا لم يكن موجوداً:</strong> المتصفح يدخل في "Quirks Mode" — الصناديق تتحسب غلط، بعض خصائص CSS ما تشتغلش، التصميم يبقى مشوّه.</p><h3>&lt;html&gt; ... &lt;/html&gt;</h3><p><strong>ماذا يفعل:</strong> يحوي كل شيء في الصفحة. المتصفح يفهم من &lt;html&gt; إن هذه البداية، ومن &lt;/html&gt; إن هذه النهاية.</p><p><strong>lang="ar" ماذا يفعل:</strong> يقول "المحتوى عربي". النتيجة: قارئ الشاشة يقرأ بنطق عربي، جوجل يفهم الصفحة عربية، المتصفح يختار خط عربي تلقائياً.</p><h3>&lt;head&gt; ... &lt;/head&gt;</h3><p><strong>ماذا يفعل:</strong> يحوي البيانات الوصفية — أشياء لا تظهر للمستخدم لكن المتصفح يقرأها.</p><p><strong>ما الذي المستخدم بيشوفه:</strong> بس عنوان التاب (من title). الباقي مستخبي.</p><h3>&lt;meta charset="UTF-8"&gt;</h3><p><strong>ماذا يفعل:</strong> يقول "الكلام مترمّز بطريقة UTF-8 الذي بتدعم كل اللغات". النتيجة إن العربي يظهر صح.</p><p><strong>إذا لم يكن موجوداً:</strong> العربي ممكن يظهر <code>Ù…Ø±ØØ¨Ø§</code> أو <code>؟؟؟؟</code> (رموز غريبة).</p><h3>&lt;title&gt; ... &lt;/title&gt;</h3><p><strong>ماذا يفعل:</strong> يحدد عنوان الصفحة.</p><p><strong>ما الذي المستخدم بيشوفه:</strong> نص في تبويب المتصفح فوق. وفي نتائج جوجل — العنوان الأزرق.</p><p><strong>لو كتبته في body:</strong> لن يشتغل. لازم في head.</p><h3>&lt;body&gt; ... &lt;/body&gt;</h3><p><strong>ماذا يفعل:</strong> يحوي كل شيء المستخدم بيشوفها — عناوين، فقرات، صور، أزرار.</p><h3>التعليق &lt;!-- --&gt;</h3><p><strong>ماذا يفعل:</strong> المتصفح يتجاهله تماماً. لا يظهر في الصفحة ولا في الكود المرئي.</p><div class="tip">💡 HTML = هيكل، CSS = شكل، JS = حركة</div>`,
+      explanation: `<h3>هيكل صفحة HTML</h3><p>الكود ده بيعمل صفحة كاملة، وكل سطر ليه دور:</p>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;title&gt;صفحتي&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;مرحباً&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<p><strong>الكود ده بيعمل إيه، سطر بسطر:</strong></p>
+<ul>
+<li><code>&lt;!DOCTYPE html&gt;</code>: بيقول للمتصفح إن الملف صفحة HTML5، ومش بيظهر حاجة.</li>
+<li><code>&lt;html lang="ar" dir="rtl"&gt;</code>: بيغلف الصفحة كلها، وبيقول إن اللغة عربية والكتابة من اليمين.</li>
+<li><code>&lt;head&gt;</code>: بيفتح قسم المعلومات (مش بيظهر للمستخدم).</li>
+<li><code>&lt;meta charset="UTF-8"&gt;</code>: بيخلي الحروف العربية تظهر صح.</li>
+<li><code>&lt;title&gt;صفحتي&lt;/title&gt;</code>: بيحط اسم "صفحتي" في تبويب المتصفح.</li>
+<li><code>&lt;body&gt;</code>: بيفتح المحتوى اللي بيظهر للمستخدم.</li>
+<li><code>&lt;h1&gt;مرحباً&lt;/h1&gt;</code>: بيعرض عنوان كبير اسمه "مرحباً".</li>
+</ul>
+<p><strong>النتيجة:</strong> تبويب اسمه "صفحتي"، وعنوان كبير في الصفحة اسمه "مرحباً".</p>
+<div class="note">⚠️ ملاحظة: الوسوم اللي بتتفتح لازم تتقفل. <code>&lt;body&gt;</code> بيتقفل بـ <code>&lt;/body&gt;</code>.</div>`,
       questions: [
         { type: "mcq", q: "ما الاختصار الصحيح لـ HTML؟", o: ["HyperText Markup Language", "High Tech Modern Language", "Hyperlink Text Management", "Home Tool Markup"], a: 0 },
         { type: "mcq", q: "أي وسم يمثل الجذر الأساسي لصفحة HTML؟", o: ["&lt;body&gt;", "&lt;html&gt;", "&lt;head&gt;", "&lt;root&gt;"], a: 1 },
@@ -27,7 +49,20 @@ COURSES.html = {
     },
     {
       title: "النصوص والعناوين",
-      explanation: `<h3>&lt;h1&gt; إلى &lt;h6&gt; — العناوين الستة</h3><p><strong>ماذا يفعلون:</strong> يعرضوا النص بحجم كبير، سميك، في سطر لوحده، مع مسافة فوق وتحت.</p><ul><li><strong>&lt;h1&gt;</strong> (32px): أكبر وأهم عنوان — مرة واحدة بس في الصفحة</li><li><strong>&lt;h2&gt;</strong> (24px): عنوان قسم رئيسي</li><li><strong>&lt;h3&gt;</strong> (18.7px): عنوان فرعي</li><li><strong>&lt;h4&gt;</strong> (16px): عنوان أعمق</li><li><strong>&lt;h5&gt;</strong> (13.3px): نادراً</li><li><strong>&lt;h6&gt;</strong> (10.7px): أصغر عنوان</li></ul><h3>&lt;p&gt; — الفقرة</h3><p><strong>ماذا يفعل:</strong> يعرض النص بحجم عادي، في سطر لوحده، مع مسافة فوق وتحت.</p><h3>&lt;strong&gt; vs &lt;b&gt;</h3><p><strong>ماذا يفعلون:</strong> يعرضوا النص عريض. &lt;strong&gt; دلالي (مهم)، &lt;b&gt; شكلي (عريض بس).</p><h3>&lt;em&gt; vs &lt;i&gt;</h3><p><strong>ماذا يفعلون:</strong> يعرضوا النص مائل. &lt;em&gt; دلالي (تأكيد)، &lt;i&gt; شكلي (مصطلح أجنبي).</p><h3>&lt;mark&gt;</h3><p><strong>ماذا يفعل:</strong> يعرض النص بخلفية صفراء (زي الماركر).</p><h3>&lt;del&gt; و &lt;ins&gt;</h3><p><strong>&lt;del&gt;:</strong> مشطوب (محذوف). <strong>&lt;ins&gt;:</strong> تحته خط (مضاف).</p><h3>&lt;sub&gt; و &lt;sup&gt;</h3><p><strong>&lt;sub&gt;:</strong> نص سفلي — H₂O. <strong>&lt;sup&gt;:</strong> نص علوي — mc².</p><h3>&lt;small&gt;</h3><p><strong>ماذا يفعل:</strong> نص صغير (80%). للشروط والحقوق.</p><h3>&lt;br&gt; و &lt;hr&gt;</h3><p><strong>&lt;br&gt;:</strong> سطر جديد داخل نفس الفقرة. <strong>&lt;hr&gt;:</strong> خط أفقي للفصل.</p><div class="tip">💡 strong/em دلالي، b/i شكلي</div>`,
+      explanation: `<h3>العناوين والفقرات والتنسيق</h3>
+<pre><code>&lt;h1&gt;دليل تعلم HTML&lt;/h1&gt;
+&lt;p&gt;الفقرة دي فيها &lt;strong&gt;كلمة مهمة&lt;/strong&gt; و&lt;em&gt;كلمة مايلة&lt;/em&gt;.&lt;/p&gt;
+&lt;p&gt;معادلة الماء H&lt;sub&gt;2&lt;/sub&gt;O&lt;/p&gt;</code></pre>
+<p><strong>الكود ده بيعمل إيه، سطر بسطر:</strong></p>
+<ul>
+<li><code>&lt;h1&gt;</code>: عنوان أكبر حجم، ومهم جداً للموضوع الرئيسي.</li>
+<li><code>&lt;p&gt;</code>: فقرة، والمتصفح بيحط مسافة قبلها وبعدها.</li>
+<li><code>&lt;strong&gt;كلمة مهمة&lt;/strong&gt;</code>: بيكتب الكلمة غامقة وبيقول إنها مهمة.</li>
+<li><code>&lt;em&gt;كلمة مايلة&lt;/em&gt;</code>: بيكتب الكلمة مايلة للتأكيد.</li>
+<li><code>&lt;sub&gt;2&lt;/sub&gt;</code>: بيكتب الرقم 2 تحت السطر، يعني H₂O.</li>
+</ul>
+<p><strong>النتيجة:</strong> عنوان كبير، وفقرة فيها كلمة غامقة وكلمة مايلة، وفقرة فيها معادلة الماء.</p>
+<div class="tip">💡 استخدم <code>strong</code> للأهمية، و<code>b</code> لو عايز غامق من غير أهمية.</div>`,
       questions: [
         { type: "mcq", q: "كم مستوى للعناوين في HTML؟", o: ["3", "4", "6", "9"], a: 2 },
         { type: "mcq", q: "أي عنوان هو الأكبر حجماً؟", o: ["h1", "h6", "h3", "h4"], a: 0 },
@@ -49,7 +84,20 @@ COURSES.html = {
     },
     {
       title: "الروابط والصور",
-      explanation: `<h3>الرابط &lt;a&gt;</h3><p><strong>ماذا يفعل:</strong> يخلي النص أو الصورة قابلة للضغط. لما المستخدم يدوس، المتصفح ينقله لمكان تاني.</p><p><strong>ما الذي المستخدم بيشوفه:</strong> النص أزرق وتحته خط، المؤشر بيتحول لإيد بتشاور.</p><h3>href — الوجهة</h3><ul><li><code>href="https://google.com"</code>: موقع خارجي</li><li><code>href="about.html"</code>: صفحة محلية</li><li><code>href="#section"</code>: قسم في نفس الصفحة</li><li><code>href="mailto:a@b.com"</code>: يفتح البريد</li><li><code>href="tel:+20..."</code>: يفتح الاتصال</li></ul><h3>target</h3><ul><li><code>_self</code>: نفس التاب</li><li><code>_blank</code>: تاب جديد</li></ul><h3>rel="noopener"</h3><p><strong>ماذا يفعل:</strong> حماية أمنية لما تفتح رابط في تاب جديد (لمنع ثغرة tabnabbing).</p><h3>download</h3><p><strong>ماذا يفعل:</strong> بدل ما المتصفح يفتح الملف، بيحمله.</p><h3>الصورة &lt;img&gt;</h3><p><strong>ماذا يفعل:</strong> يعرض صورة. <strong>ذاتي — لا يتقفل.</strong></p><h3>src و alt</h3><p><strong>src:</strong> مسار الصورة. <strong>alt:</strong> نص بديل يظهر لو الصورة غير تحمّلت، ويقرأه قارئ الشاشة.</p><div class="tip">💡 alt دايماً وصفي: "قطة برتقالية" غير "صورة"</div>`,
+      explanation: `<h3>الروابط والصور</h3>
+<pre><code>&lt;a href="https://example.com" target="_blank" rel="noopener"&gt;زيارة الموقع&lt;/a&gt;
+&lt;img src="qahwa.jpg" alt="كوباية قهوة" width="300"&gt;</code></pre>
+<p><strong>الكود ده بيعمل إيه، سطر بسطر:</strong></p>
+<ul>
+<li><code>&lt;a href="..."&gt;</code>: بيحول النص "زيارة الموقع" لرابط، ولما يتضغط يفتح الموقع.</li>
+<li><code>target="_blank"</code>: الرابط يفتح في تبويب جديد بدل ما يقفل الصفحة الحالية.</li>
+<li><code>rel="noopener"</code>: بيحمي الصفحة الجديدة من إنها تتحكم في الصفحة الأصلية.</li>
+<li><code>&lt;img src="qahwa.jpg"&gt;</code>: بيعرض الصورة اللي اسمها qahwa.jpg، لازم تكون في نفس المجلد.</li>
+<li><code>alt="كوباية قهوة"</code>: وصف للصورة، بيتقري لقارئ الشاشة، وبيظهر لو الصورة ما اتحمّلتش.</li>
+<li><code>width="300"</code>: بيحدد عرض الصورة 300 بكسل.</li>
+</ul>
+<p><strong>النتيجة:</strong> رابط أزرق بيفتح الموقع في تبويب جديد، وصورة بعرض 300 بكسل.</p>
+<div class="note">⚠️ <code>img</code> وسم فاضي، ماتكتبش <code>&lt;/img&gt;</code>.</div>`,
       questions: [
         { type: "mcq", q: "الخاصية التي تحدد وجهة الرابط:", o: ["src", "href", "url", "to"], a: 1 },
         { type: "mcq", q: "فتح الرابط في تبويب جديد:", o: ["_self", "_blank", "_new", "new"], a: 1 },
@@ -71,13 +119,25 @@ COURSES.html = {
     },
     {
       title: "القوائم",
-      explanation: `<h3>القائمة غير المرتبة <code>ul</code></h3><p><strong>ماذا تفعل:</strong> بتجمع عناصر من غير ترتيب معين، والعنصر بيتحط جوه <code>li</code>.</p><pre><code>&lt;ul&gt;
+      explanation: `<h3>القوائم</h3>
+<pre><code>&lt;ul&gt;
   &lt;li&gt;قهوة&lt;/li&gt;
   &lt;li&gt;شاي&lt;/li&gt;
-&lt;/ul&gt;</code></pre><h3>القائمة المرتبة <code>ol</code></h3><p><strong>ماذا تفعل:</strong> زي <code>ul</code> بس الأرقام بتتكتب أوتوماتيك. لو تريد تبدأ من رقم معين استخدم <code>start</code>.</p><pre><code>&lt;ol start="3"&gt;
-  &lt;li&gt;خطوة تالتة&lt;/li&gt;
-  &lt;li&gt;خطوة رابعة&lt;/li&gt;
-&lt;/ol&gt;</code></pre><h3>القوائم المتداخلة</h3><p>يمكنك تحط قائمة جوه <code>li</code>. الـ <code>ul</code> الداخلية لازم تكون جوه <code>li</code> الذي فوقها، غير جنبها.</p><div class="note">⚠️ <code>li</code> لازم يكون مباشرة جوه <code>ul</code> أو <code>ol</code>. لو حطيته جوه <code>div</code> مباشرة المتصفح لن يعرضه زي القائمة.</div><div class="tip">💡 استخدم القوائم للأشياء الذي فعلاً عناصر متجمعة: قايمة منتجات، خطوات، روابط تنقل.</div>`,
+&lt;/ul&gt;
+
+&lt;ol start="5"&gt;
+  &lt;li&gt;خطوة خامسة&lt;/li&gt;
+  &lt;li&gt;خطوة سادسة&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+<p><strong>الكود ده بيعمل إيه، سطر بسطر:</strong></p>
+<ul>
+<li><code>&lt;ul&gt;</code>: قائمة نقطية، بتعرض العناصر من غير ترتيب.</li>
+<li><code>&lt;li&gt;قهوة&lt;/li&gt;</code>: عنصر واحد في القائمة.</li>
+<li><code>&lt;ol start="5"&gt;</code>: قائمة مرقمة، وبيبدأ العد من 5 بدل 1.</li>
+<li><code>&lt;li&gt;خطوة خامسة&lt;/li&gt;</code>: بيكتب الرقم 5 تلقائياً قدامه.</li>
+</ul>
+<p><strong>النتيجة:</strong> قائمة نقط فيها قهوة وشاي، وقائمة مرقمة تبدأ بـ 5 و6.</p>
+<div class="note">⚠️ <code>li</code> لازم يكون مباشرة جوه <code>ul</code> أو <code>ol</code>.</div>`,
       questions: [
         { type: "mcq", q: "القائمة النقطية:", o: ["&lt;ol&gt;", "&lt;ul&gt;", "&lt;dl&gt;", "&lt;list&gt;"], a: 1 },
         { type: "mcq", q: "القائمة المرقمة:", o: ["&lt;ul&gt;", "&lt;ol&gt;", "&lt;dl&gt;", "&lt;li&gt;"], a: 1 },
@@ -99,14 +159,26 @@ COURSES.html = {
     },
     {
       title: "الجداول",
-      explanation: `<h3>الجدول <code>table</code></h3><p><strong>ماذا يفعل:</strong> بيعرض بيانات في صفوف وأعمدة. كل صف <code>tr</code>، والخلية العادية <code>td</code>، وخلية العنوان <code>th</code>.</p><pre><code>&lt;table&gt;
-  &lt;thead&gt;
-    &lt;tr&gt;&lt;th&gt;الاسم&lt;/th&gt;&lt;th&gt;السعر&lt;/th&gt;&lt;/tr&gt;
-  &lt;/thead&gt;
-  &lt;tbody&gt;
-    &lt;tr&gt;&lt;td&gt;قهوة&lt;/td&gt;&lt;td&gt;20&lt;/td&gt;&lt;/tr&gt;
-  &lt;/tbody&gt;
-&lt;/table&gt;</code></pre><h3>دمج الخلايا</h3><p><code>colspan</code> بيخلي الخلية تمتد على كذا عمود، و<code>rowspan</code> بيمددها على كذا صف.</p><pre><code>&lt;td colspan="2"&gt;إجمالي&lt;/td&gt;</code></pre><h3>عنوان الجدول</h3><p><code>caption</code> بيكون عنوان للجدول، ولازم يكون أول عنصر جوه <code>table</code>.</p><div class="note">⚠️ الجداول للبيانات بس. ما تستخدمهاش لكي تترتب بيها الصفحة (layout)، هذا عمل CSS.</div>`,
+      explanation: `<h3>الجداول</h3>
+<pre><code>&lt;table&gt;
+  &lt;tr&gt;
+    &lt;th&gt;المشروب&lt;/th&gt;
+    &lt;th&gt;السعر&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;قهوة&lt;/td&gt;
+    &lt;td&gt;20&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;</code></pre>
+<p><strong>الكود ده بيعمل إيه، سطر بسطر:</strong></p>
+<ul>
+<li><code>&lt;table&gt;</code>: بيفتح الجدول.</li>
+<li><code>&lt;tr&gt;</code>: صف جديد. فيه صفين هنا: صف العناوين وصف البيانات.</li>
+<li><code>&lt;th&gt;المشروب&lt;/th&gt;</code>: خلية عنوان، بتتكتب غامقة وبتوصف العمود.</li>
+<li><code>&lt;td&gt;قهوة&lt;/td&gt;</code>: خلية بيانات عادية.</li>
+</ul>
+<p><strong>النتيجة:</strong> جدول من صفين: الأول فيه "المشروب" و"السعر" بالغامق، والتاني فيه "قهوة" و"20".</p>
+<div class="tip">💡 ماتستخدمش الجدول عشان ترتب الصفحة، استخدمه للبيانات بس.</div>`,
       questions: [
         { type: "mcq", q: "الصف:", o: ["&lt;td&gt;", "&lt;tr&gt;", "&lt;th&gt;", "&lt;row&gt;"], a: 1 },
         { type: "mcq", q: "خلية بيانات:", o: ["&lt;td&gt;", "&lt;th&gt;", "&lt;cell&gt;", "&lt;data&gt;"], a: 0 },
@@ -128,7 +200,23 @@ COURSES.html = {
     },
     {
       title: "النماذج Forms",
-      explanation: `<h3>&lt;form&gt; — الحاوية</h3><p><strong>ماذا يفعل:</strong> يجمع كل حقول الإدخال في مكان واحد.</p><ul><li><code>action</code>: URL الإرسال</li><li><code>method</code>: GET (في الرابط) / POST (في الـ body)</li></ul><h3>&lt;input&gt; — أهم عنصر</h3><p><strong>ماذا يفعل:</strong> يعرض حقل إدخال (ذاتي). النوع بـ type:</p><ul><li><code>text</code>: نص</li><li><code>password</code>: كلمة سر (نقاط)</li><li><code>email</code>: إيميل (يتحقق تلقائياً)</li><li><code>checkbox</code>: مربع اختيار (متعدد)</li><li><code>radio</code>: اختيار واحد</li><li><code>submit</code>: زر إرسال</li></ul><h3>خصائص مهمة</h3><ul><li><code>name</code>: مفتاح البيانات</li><li><code>placeholder</code>: نص إرشاهذه رمادي</li><li><code>required</code>: إلزامي</li></ul><h3>عناصر أخرى</h3><ul><li><code>&lt;textarea&gt;</code>: نص طويل (غير ذاتي)</li><li><code>&lt;select&gt;</code>+<code>&lt;option&gt;</code>: قائمة منسدلة</li><li><code>&lt;label for="id"&gt;</code>: ربط التسمية بالحقل</li></ul>`,
+      explanation: `<h3>النماذج</h3>
+<pre><code>&lt;form action="/save" method="post"&gt;
+  &lt;label for="name"&gt;الاسم:&lt;/label&gt;
+  &lt;input type="text" id="name" name="name"&gt;
+  &lt;button type="submit"&gt;إرسال&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+<p><strong>الكود ده بيعمل إيه، سطر بسطر:</strong></p>
+<ul>
+<li><code>&lt;form&gt;</code>: صندوق بيجمع الحقول اللي المستخدم هيملاها.</li>
+<li><code>action="/save"</code>: العنوان اللي البيانات هتتبعت له.</li>
+<li><code>method="post"</code>: البيانات بتتبعت في الخلفية، مش في الرابط.</li>
+<li><code>&lt;label for="name"&gt;</code>: كتابة "الاسم:"، ولما تدوس عليها الحقل بيتفعّل.</li>
+<li><code>&lt;input type="text" name="name"&gt;</code>: مربع كتابة نص. الـ <code>name</code> هو المفتاح اللي السيرفر بيقرا بيه القيمة.</li>
+<li><code>&lt;button type="submit"&gt;</code>: زرار بيبعت الفورم.</li>
+</ul>
+<p><strong>النتيجة:</strong> خانة اسمها "الاسم" وزرار "إرسال"، والضغط عليه بيبعت الاسم للسيرفر.</p>
+<div class="note">⚠️ من غير <code>name</code> الحقل ما بيتبعتش. وكلمة السر ما تتبعتش على <code>get</code> أبداً.</div>`,
       questions: [
         { type: "mcq", q: "action تحدد:", o: ["URL الإرسال", "طريقة الإرسال", "اللون", "الحجم"], a: 0 },
         { type: "mcq", q: "method تحدد:", o: ["GET أو POST", "الاسم", "العرض", "الحجم"], a: 0 },
@@ -150,11 +238,26 @@ COURSES.html = {
     },
     {
       title: "الوسوم الدلالية",
-      explanation: `<h3>ليه نستخدم الوسوم الدلالية؟</h3><p><strong>ماذا تفعل:</strong> بتوصف دور كل جزء في الصفحة بدل ما كل شيء تبقى <code>div</code>. المتصفحات وقارئات الشاشة وجوجل بيفهموا الصفحة أحسن.</p><h3>أهم الوسوم</h3><ul><li><code>header</code>: الجزء العلوي (لوجو، عنوان).</li><li><code>nav</code>: قايمة التنقل بين الصفحات.</li><li><code>main</code>: المحتوى الأساسي، ويفضل يكون مرة واحدة بس في الصفحة.</li><li><code>article</code>: محتوى مستقل زي مقال أو منشور.</li><li><code>section</code>: قسم له عنوان داخل الصفحة.</li><li><code>aside</code>: محتوى جانبي مرتبط بالمحتوى الأساسي.</li><li><code>footer</code>: الجزء السفلي (حقوق، روابط).</li></ul><pre><code>&lt;header&gt;&lt;nav&gt;...&lt;/nav&gt;&lt;/header&gt;
+      explanation: `<h3>الوسوم الدلالية والتقسيم</h3>
+<pre><code>&lt;header&gt;
+  &lt;h1&gt;موقعي&lt;/h1&gt;
+&lt;/header&gt;
 &lt;main&gt;
-  &lt;article&gt;&lt;h2&gt;عنوان المقال&lt;/h2&gt;&lt;/article&gt;
+  &lt;article&gt;
+    &lt;h2&gt;عنوان المقال&lt;/h2&gt;
+    &lt;p&gt;نص المقال&lt;/p&gt;
+  &lt;/article&gt;
 &lt;/main&gt;
-&lt;footer&gt;...&lt;/footer&gt;</code></pre><div class="tip">💡 الوسوم هذه لا تغيّر شكل الصفحة لوحدها. الشكل بييجي من CSS، والوسوم بتدّيك المعنى.</div>`,
+&lt;footer&gt;جميع الحقوق محفوظة&lt;/footer&gt;</code></pre>
+<p><strong>الكود ده بيعمل إيه، سطر بسطر:</strong></p>
+<ul>
+<li><code>&lt;header&gt;</code>: الجزء العلوي، فيه اسم الموقع.</li>
+<li><code>&lt;main&gt;</code>: المحتوى الأساسي للصفحة، ومرة واحدة بس.</li>
+<li><code>&lt;article&gt;</code>: مقال مستقل بذاته، ممكن يتنقل لأي مكان.</li>
+<li><code>&lt;footer&gt;</code>: الجزء السفلي، فيه حقوق الملكية.</li>
+</ul>
+<p><strong>النتيجة:</strong> الشكل نفسه ما بيتغيرش، لكن المتصفح ومحركات البحث بيفهموا إن الجزء ده مقال والجزء ده رأس الصفحة.</p>
+<div class="tip">💡 استخدم <code>div</code> لو مفيش وسم دلالي مناسب، زي غلاف لتنسيق.</div>`,
       questions: [
         { type: "mcq", q: "رأس الصفحة:", o: ["&lt;header&gt;", "&lt;head&gt;", "&lt;top&gt;", "&lt;heading&gt;"], a: 0 },
         { type: "mcq", q: "قائمة التنقل:", o: ["&lt;nav&gt;", "&lt;menu&gt;", "&lt;navbar&gt;", "&lt;link&gt;"], a: 0 },
@@ -176,10 +279,20 @@ COURSES.html = {
     },
     {
       title: "الوسائط (فيديو، صوت، iframe)",
-      explanation: `<h3>الصور <code>img</code></h3><p>لازم يكون عندها <code>src</code> (المسار) و<code>alt</code> (وصف للصورة). الـ <code>alt</code> يُقرأ لقارئ الشاشة، ولو الصورة اتكسرت بيظهر بدلها.</p><pre><code>&lt;img src="qahwa.jpg" alt="كوباية قهوة على الترابيزة"&gt;</code></pre><h3>الفيديو والصوت</h3><p><code>controls</code> بيظهر أزرار التشغيل. <code>autoplay</code> وحهذا لن يشتغل غالباً إلا لو معاه <code>muted</code>.</p><pre><code>&lt;video controls width="400"&gt;
+      explanation: `<h3>الفيديو والصوت</h3>
+<pre><code>&lt;video controls width="400"&gt;
   &lt;source src="clip.mp4" type="video/mp4"&gt;
 &lt;/video&gt;
-&lt;audio controls src="song.mp3"&gt;&lt;/audio&gt;</code></pre><h3>الـ iframe</h3><p>يُضمِّن صفحة تانية أو فيديو من موقع تاني جوه صفحتك.</p><div class="note">⚠️ غير كل المواقع بتسمح تتضمن في iframe. ولو الـ <code>src</code> غلط هتشوف مساحة فاضية.</div>`,
+&lt;audio controls src="song.mp3"&gt;&lt;/audio&gt;</code></pre>
+<p><strong>الكود ده بيعمل إيه، سطر بسطر:</strong></p>
+<ul>
+<li><code>&lt;video controls&gt;</code>: بيعرض مشغل فيديو فيه أزرار تشغيل وصوت.</li>
+<li><code>width="400"</code>: عرض المشغل 400 بكسل.</li>
+<li><code>&lt;source src="clip.mp4"&gt;</code>: ملف الفيديو اللي هيتشغّل.</li>
+<li><code>&lt;audio controls src="song.mp3"&gt;</code>: مشغل صوت بنفس الأزرار.</li>
+</ul>
+<p><strong>النتيجة:</strong> مشغل فيديو بعرض 400 بكسل، ومشغل صوت تحته.</p>
+<div class="note">⚠️ من غير <code>controls</code> المستخدم ما يقدرش يشغّل أو يوقف.</div>`,
       questions: [
         { type: "mcq", q: "وسم الفيديو:", o: ["&lt;video&gt;", "&lt;movie&gt;", "&lt;media&gt;", "&lt;film&gt;"], a: 0 },
         { type: "mcq", q: "وسم الصوت:", o: ["&lt;audio&gt;", "&lt;sound&gt;", "&lt;music&gt;", "&lt;voice&gt;"], a: 0 },
@@ -201,10 +314,26 @@ COURSES.html = {
     },
     {
       title: "قسم head والـ Meta",
-      explanation: `<h3>وسوم <code>meta</code> المهمة</h3><ul><li><code>charset="UTF-8"</code>: لكي الحروف العربية تظهر صح.</li><li><code>viewport</code>: بيخلي الصفحة تتعرض على الموبايل بعرض الشاشة.</li><li><code>description</code>: وصف قصير للصفحة، بيظهر في نتايج البحث.</li></ul><pre><code>&lt;meta charset="UTF-8"&gt;
-&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
-&lt;meta name="description" content="دورة تعلم HTML للمبتدئين"&gt;</code></pre><h3>ربط الملفات الخارجية</h3><p><code>link</code> بيربط ملف CSS، و<code>script</code> بيربط ملف JS. الأحسن إن الـ script يتحط في آخر <code>body</code>، أو يتكتب بـ <code>defer</code>.</p><pre><code>&lt;link rel="stylesheet" href="style.css"&gt;
-&lt;script src="app.js" defer&gt;&lt;/script&gt;</code></pre><div class="tip">💡 الـ <code>title</code> بيظهر في تبويب المتصفح، والـ <code>viewport</code> من غيره الموبايل هيعرض الصفحة مصغّرة.</div>`,
+      explanation: `<h3>قسم head</h3>
+<pre><code>&lt;head&gt;
+  &lt;meta charset="UTF-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+  &lt;meta name="description" content="وصف قصير للصفحة"&gt;
+  &lt;title&gt;اسم الصفحة&lt;/title&gt;
+  &lt;link rel="stylesheet" href="style.css"&gt;
+  &lt;script src="app.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;</code></pre>
+<p><strong>الكود ده بيعمل إيه، سطر بسطر:</strong></p>
+<ul>
+<li><code>meta charset</code>: بيخلي الحروف العربية تظهر صح.</li>
+<li><code>meta viewport</code>: بيخلي الصفحة تتعرض على حجم شاشة الموبايل بدل ما تبقى مصغّرة.</li>
+<li><code>meta description</code>: الوصف اللي بيظهر تحت العنوان في نتايج البحث.</li>
+<li><code>title</code>: اسم التبويب.</li>
+<li><code>link rel="stylesheet"</code>: بيربط ملف التنسيق style.css.</li>
+<li><code>script defer</code>: بيربط ملف الكود app.js، ويتنفذ بعد ما الصفحة تتحمّل.</li>
+</ul>
+<p><strong>النتيجة:</strong> الصفحة بتتعرض صح على الموبايل، ونتايج البحث بتعرض الوصف، والتنسيق والكود بيتطبقوا.</p>
+<div class="note">⚠️ من غير <code>title</code> الصفحة بتظهر بدون اسم في التبويب ونتايج البحث.</div>`,
       questions: [
         { type: "mcq", q: "title يوضع داخل:", o: ["head", "body", "footer", "main"], a: 0 },
         { type: "mcq", q: "viewport يخص:", o: ["التجاوب مع الموبايل", "لون الصفحة", "الصور", "الفيديو"], a: 0 },
@@ -226,12 +355,21 @@ COURSES.html = {
     },
     {
       title: "HTML5 APIs والوسوم المتقدمة",
-      explanation: `<h3>وسوم تفاعلية جاهزة</h3><p>HTML5 فيه وسوم بتعمل تفاعل من غير JavaScript:</p><pre><code>&lt;details&gt;
-  &lt;summary&gt;اضغط لكي تشوف المزيد&lt;/summary&gt;
-  &lt;p&gt;المحتوى هنا.&lt;/p&gt;
+      explanation: `<h3>وسوم HTML5 المتقدمة</h3>
+<pre><code>&lt;details&gt;
+  &lt;summary&gt;اضغط عشان تعرف أكتر&lt;/summary&gt;
+  &lt;p&gt;المحتوى المخفي.&lt;/p&gt;
 &lt;/details&gt;
-
-&lt;progress value="70" max="100"&gt;70%&lt;/progress&gt;</code></pre><h3>الـ canvas</h3><p>مساحة رسم بنرسم فيها بالـ JavaScript. لازم تحدد الـ <code>width</code> والـ <code>height</code> في الوسم نفسه، غير في CSS.</p><h3>الـ dialog</h3><p>نافذة حوار مدمجة، بتتفتح بـ JavaScript عن طريق <code>showModal()</code>.</p><div class="note">⚠️ الـ APIs هذه بتحتاج JavaScript لكي تشتغل صح، والوسوم البسيطة زي details وprogress لوحدها تعمل.</div>`,
+&lt;progress value="70" max="100"&gt;70%&lt;/progress&gt;</code></pre>
+<p><strong>الكود ده بيعمل إيه، سطر بسطر:</strong></p>
+<ul>
+<li><code>&lt;details&gt;</code>: صندوق بيخفي المحتوى جواه.</li>
+<li><code>&lt;summary&gt;</code>: النص اللي تدوس عليه عشان الصندوق يتفتح.</li>
+<li><code>&lt;p&gt;المحتوى المخفي&lt;/p&gt;</code>: الفقرة اللي بتظهر بعد الضغط بس.</li>
+<li><code>&lt;progress value="70" max="100"&gt;</code>: شريط تقدم بيوصل لـ 70 من 100، يعني 70%.</li>
+</ul>
+<p><strong>النتيجة:</strong> نص قابل للضغط، وبعد الضغط يظهر المحتوى. وشريط تقدم ممتلئ 70%.</p>
+<div class="note">⚠️ <code>summary</code> لازم يكون أول عنصر جوه <code>details</code>.</div>`,
       questions: [
         { type: "mcq", q: "canvas يُدار بـ:", o: ["JavaScript", "CSS", "HTML فقط", "SVG"], a: 0 },
         { type: "mcq", q: "SVG رسوميات:", o: ["متجهية (تتكبر بلا فقدان)", "نقطية", "فيديو", "صوت"], a: 0 },
@@ -255,13 +393,11 @@ COURSES.html = {
 };
 
 COURSES.css = {
-  id: "css", name: "CSS", desc: "تنسيق وتصميم", icon: "🎨", badge: "badge-css",
+  id: "css", name: "CSS", desc: "تنسيق وتصميم", icon: "🌷", badge: "badge-css",
   levels: [
     {
       title: "مقدمة وأساسيات CSS",
-      explanation: `<h3>ما هي CSS؟</h3><p><strong>ماذا تفعل:</strong> لغة تنسيق تحدد شكل عناصر HTML — الألوان، الأحجام، المسافات، المواقع. HTML = هيكل، CSS = شكل.</p><h3>صيغة القاعدة</h3><pre><code>selector {
-  property: value;
-}</code></pre><p><strong>ماذا يفعل:</strong> كل شيء بين { } تُطبق على العناصر الذي الـ selector بيشاور عليها.</p><h3>طرق الإضافة الثلاثة</h3><ul><li><strong>Inline</strong> (داخل الوسم): <code>&lt;h1 style="color: red;"&gt;</code> — بيأثر على عنصر واحد بس، غير مستحسن.</li><li><strong>Internal</strong> (في head): <code>&lt;style&gt; h1 { color: red; } &lt;/style&gt;</code> — لصفحة واحدة.</li><li><strong>External</strong> (ملف .css + link): <code>&lt;link rel="stylesheet" href="style.css"&gt;</code> — <strong>الأفضل</strong> لأنه منفصل ويُحفظ في الكاش.</li></ul><h3>المحددات (Selectors)</h3><ul><li><code>h1</code>: كل عناصر h1</li><li><code>.class</code>: عناصر بـ class معين</li><li><code>#id</code>: عنصر واحد بـ id معين</li><li><code>*</code>: كل العناصر</li><li><code>h1, h2</code>: مجموعة (h1 و h2 مع بعض)</li><li><code>div p</code>: p جوه div (أي عمق)</li><li><code>div > p</code>: p ابن مباشر لـ div</li></ul><h3>الأولوية (Specificity)</h3><p><strong>لما يكون فيه تعارض — مين يكسب:</strong></p><ul><li>Inline (1000 نقطة) — الأعلى</li><li>ID (100 نقطة)</li><li>Class (10 نقاط)</li><li>Element (1 نقطة) — الأقل</li></ul><div class="tip">💡 استخدم .class دايماً، ID للعناصر الفريدة بس</div>`,
+      explanation: `<h3>أول قاعدة CSS</h3><table class="lx"><tr><th>الكود</th><th>بيعمل إيه</th></tr><tr><td><code dir="ltr">h1 {</code></td><td>المحدد: يختار كل عنوان h1 في الصفحة.</td></tr><tr><td><code dir="ltr">color: #5b7c99;</code></td><td>يلوّن الكتابة بالأزرق الرمادي. الرقم بعد # هو اللون.</td></tr><tr><td><code dir="ltr">font-size: 2rem;</code></td><td>يكبّر الخط لضعف حجم الخط الأساسي.</td></tr><tr><td><code dir="ltr">}</code></td><td>يقفل مجموعة التنسيقات دي.</td></tr></table><p><strong>النتيجة:</strong> كل عناوين h1 بتظهر بلون أزرق رمادي وحجم كبير.</p><h4>المحددات (Selectors)</h4><table class="lx"><tr><th>الكود</th><th>بيعمل إيه</th></tr><tr><td><code dir="ltr">h1 { }</code></td><td>كل عنوان h1.</td></tr><tr><td><code dir="ltr">.box { }</code></td><td>كل عنصر فيه class="box".</td></tr><tr><td><code dir="ltr">#main { }</code></td><td>العنصر اللي id بتاعه main (مرة واحدة بس).</td></tr><tr><td><code dir="ltr">div p { }</code></td><td>أي فقرة جوه div حتى لو بعيدة.</td></tr><tr><td><code dir="ltr">div &gt; p { }</code></td><td>الفقرة اللي ابن مباشر لـ div بس.</td></tr></table><div class="note">⚠️ النقطة قبل الاسم معناها class، والعلامة # معناها id.</div>`,
       questions: [
         { type: "mcq", q: "CSS اختصار:", o: ["Cascading Style Sheets", "Computer Style Sheets", "Creative System", "Color Sheets"], a: 0 },
         { type: "mcq", q: "اختيار الصنف:", o: [".class", "#class", "class", "*class"], a: 0 },
@@ -283,7 +419,7 @@ COURSES.css = {
     },
     {
       title: "الألوان والخلفيات",
-      explanation: `<h3>5 أنظمة للألوان</h3><ul><li><strong>أسماء</strong>: <code>red</code>, <code>blue</code> — بسيطة، لكن محدودة (140 اسم).</li><li><strong>Hex</strong>: <code>#ff0000</code> — 6 خانات (RRGGBB)، ممكن تختصر لـ 3 لو مكررة <code>#f00</code>.</li><li><strong>RGB</strong>: <code>rgb(255, 0, 0)</code> — كل قيمة 0-255.</li><li><strong>RGBA</strong>: <code>rgba(255, 0, 0, 0.5)</code> — الرابعة شفافية 0-1.</li><li><strong>HSL</strong>: <code>hsl(0, 100%, 50%)</code> — Hue (0-360)، Saturation %، Lightness %.</li></ul><h3>color — لون النص</h3><p><strong>ماذا يفعل:</strong> يغير لون النص بس (غير الخلفية).</p><h3>background-color — لون الخلفية</h3><p><strong>ماذا يفعل:</strong> يغير لون الخلفية ورا المحتوى.</p><h3>background-image</h3><p><strong>ماذا يفعل:</strong> يحط صورة كخلفية. <code>url('bg.jpg')</code>.</p><h3>background-size</h3><ul><li><code>cover</code>: يغطي كامل المساحة، ممكن يقطع أطراف الصورة.</li><li><code>contain</code>: يظهر كل الصورة، ممكن يبقى فراغ.</li></ul><h3>background-repeat</h3><ul><li><code>no-repeat</code>: مرة واحدة.</li><li><code>repeat-x</code> / <code>repeat-y</code>: اتجاه واحد بس.</li></ul><h3>التدرجات</h3><ul><li><strong>linear-gradient</strong>: تدرج خطي.</li><li><strong>radial-gradient</strong>: تدرج دائري من المركز.</li></ul><div class="tip">💡 cover للصور الخلفية، contain للصور الذي تحتاج إلى تشوفها كلها</div>`,
+      explanation: `<h4>ألوان الفقرة</h4><table class="lx"><tr><th>الكود</th><th>بيعمل إيه</th></tr><tr><td><code dir="ltr">p {</code></td><td>يختار كل الفقرات.</td></tr><tr><td><code dir="ltr">color: #333333;</code></td><td>لون الكتابة رمادي غامق، مريح للقراءة الطويلة.</td></tr><tr><td><code dir="ltr">background-color: #f5f3ef;</code></td><td>لون خلفية الفقرة بيج فاتح.</td></tr><tr><td><code dir="ltr">}</code></td><td>يقفل التنسيق.</td></tr></table><p><strong>النتيجة:</strong> كل فقرة كتابتها رمادي غامق على خلفية بيج.</p><h4>أشكال كتابة اللون</h4><table class="lx"><tr><th>الكود</th><th>بيعمل إيه</th></tr><tr><td><code dir="ltr">color: red;</code></td><td>اسم لون جاهز.</td></tr><tr><td><code dir="ltr">color: rgb(51, 51, 51);</code></td><td>أحمر، أخضر، أزرق بالأرقام (0 لـ 255).</td></tr><tr><td><code dir="ltr">color: #333;</code></td><td>الترميز الست عشري المختصر.</td></tr><tr><td><code dir="ltr">color: rgba(0, 0, 0, 0.5);</code></td><td>أسود بشفافية 50%. الرقم الأخير هو الشفافية، من 0 لـ 1.</td></tr></table><h4>صورة كخلفية</h4><table class="lx"><tr><th>الكود</th><th>بيعمل إيه</th></tr><tr><td><code dir="ltr">.hero {</code></td><td>يختار العنصر اللي class بتاعه hero.</td></tr><tr><td><code dir="ltr">background-image: url("bg.jpg");</code></td><td>يحط الصورة bg.jpg كخلفية للعنصر.</td></tr><tr><td><code dir="ltr">background-size: cover;</code></td><td>يكبّر الصورة لحد ما تغطي العنصر كله، ويقص الزيادة.</td></tr><tr><td><code dir="ltr">}</code></td><td>يقفل التنسيق.</td></tr></table>`,
       questions: [
         { type: "mcq", q: "لون النص:", o: ["color", "text-color", "fg", "fill"], a: 0 },
         { type: "mcq", q: "لون الخلفية:", o: ["background-color", "bgcolor", "fill", "bg"], a: 0 },
@@ -305,7 +441,7 @@ COURSES.css = {
     },
     {
       title: "الخطوط والطباعة",
-      explanation: `<h3>font-family — نوع الخط</h3><p><strong>ماذا يفعل:</strong> يحدد نوع الخط للنص.</p><p><strong>قاعدة مهمة:</strong> دايماً اكتب احتياطي — <code>'Cairo', Tahoma, sans-serif</code>.</p><h3>font-size — الحجم</h3><p><strong>ماذا يفعل:</strong> يحدد حجم النص.</p><p><strong>الوحدات:</strong></p><ul><li><code>px</code>: ثابت (16px).</li><li><code>em</code>: نسبة لحجم الأب (1.5em = 24px لو الأب 16).</li><li><code>rem</code>: نسبة لحجم الجذر (1rem = 16px دايماً) — <strong>الأفضل</strong>.</li></ul><h3>font-weight — السماكة</h3><p><strong>ماذا يفعل:</strong> يحدد تخانة الخط (100-900). <code>bold</code> = 700.</p><h3>line-height — ارتفاع السطر</h3><p><strong>ماذا يفعل:</strong> المسافة بين السطور. 1.5 - 1.7 للنصوص العادية.</p><h3>letter-spacing</h3><p><strong>ماذا يفعل:</strong> المسافة بين الحروف.</p><h3>text-align — المحاذاة</h3><ul><li><code>right</code>: لليمين (للعربي).</li><li><code>center</code>: وسط.</li><li><code>justify</code>: للجانبين.</li></ul><h3>text-decoration — الزخرفة</h3><ul><li><code>underline</code>: تحته خط.</li><li><code>line-through</code>: مشطوب.</li><li><code>none</code>: بدون (لإزالة خط الروابط).</li></ul><div class="tip">💡 استخدم rem للخطوط، line-height: 1.5 للنصوص</div>`,
+      explanation: `<h4>الخطوط والطباعة</h4><table class="lx"><tr><th>الكود</th><th>بيعمل إيه</th></tr><tr><td><code dir="ltr">body {</code></td><td>يختار الصفحة كلها.</td></tr><tr><td><code dir="ltr">font-family: "Cairo", Arial, sans-serif;</code></td><td>يختار خط Cairo، ولو مش موجود يجرب Arial، وبعدين أي خط عادي.</td></tr><tr><td><code dir="ltr">line-height: 1.7;</code></td><td>المسافة بين السطور 1.7 من حجم الخط، مريحة للعربي.</td></tr><tr><td><code dir="ltr">}</code></td><td>يقفل التنسيق.</td></tr></table><table class="lx"><tr><th>الكود</th><th>بيعمل إيه</th></tr><tr><td><code dir="ltr">h1 {</code></td><td>يختار كل عنوان h1.</td></tr><tr><td><code dir="ltr">font-size: 2rem;</code></td><td>حجم العنوان ضعف حجم الخط الأساسي.</td></tr><tr><td><code dir="ltr">font-weight: 700;</code></td><td>سماكة الخط غامقة.</td></tr><tr><td><code dir="ltr">text-align: center;</code></td><td>يخلي النص في نص السطر.</td></tr><tr><td><code dir="ltr">}</code></td><td>يقفل التنسيق.</td></tr></table>`,
       questions: [
         { type: "mcq", q: "نوع الخط:", o: ["font-family", "font-type", "type", "family"], a: 0 },
         { type: "mcq", q: "حجم الخط:", o: ["font-size", "text-size", "size", "text"], a: 0 },
@@ -327,7 +463,7 @@ COURSES.css = {
     },
     {
       title: "Box Model",
-      explanation: `<h3>كل عنصر HTML هو صندوق</h3><p>Box Model = كيف أبعاد الصندوق بتتحسب. من الداخل للخارج:</p><ol><li><strong>Content</strong>: المحتوى.</li><li><strong>Padding</strong>: حشو داخلي.</li><li><strong>Border</strong>: الحدود.</li><li><strong>Margin</strong>: هامش خارجي.</li></ol><h3>padding</h3><p><strong>ماذا يفعل:</strong> مسافة جوه العنصر، بين المحتوى والحدود.</p><ul><li><code>padding: 10px 20px</code> — عموهذه أفقي.</li></ul><h3>margin</h3><p><strong>ماذا يفعل:</strong> مسافة خارج العنصر، بينه وبين الجيران.</p><p><strong>Trick مشهور:</strong> <code>margin: 0 auto</code> — توسيط أفقي.</p><h3>border</h3><p><strong>ماذا يفعل:</strong> خط حوالين العنصر.</p><p><strong>الصيغة:</strong> <code>border: 2px solid #333</code> (عرض نمط لون).</p><p><strong>الأنماط:</strong> solid, dashed, dotted, double, none.</p><p><strong>border-radius:</strong> دوائر الزوايا (50% = دائرة لو مربع).</p><h3>box-sizing — أهم خاصية</h3><p><strong>ماذا يفعل:</strong> يحدد كيف العرض يتحسب. <code>border-box</code> يخلي العرض يشمل padding والحدود. دايماً استخدمه.</p><pre><code>* { box-sizing: border-box; }</code></pre><div class="tip">💡 دايماً box-sizing: border-box — يوفر وجع دماغ</div>`,
+      explanation: `<h4>نموذج الصندوق Box Model</h4><table class="lx"><tr><th>الكود</th><th>بيعمل إيه</th></tr><tr><td><code dir="ltr">.card {</code></td><td>يختار الكارت.</td></tr><tr><td><code dir="ltr">width: 300px;</code></td><td>عرض الكارت 300 بكسل.</td></tr><tr><td><code dir="ltr">padding: 20px;</code></td><td>مسافة بين الكلام وحدود الكارت من جوه، 20 بكسل.</td></tr><tr><td><code dir="ltr">margin: 16px auto;</code></td><td>مسافة برّه الكارت: 16 فوق وتحت، و auto على الجنبين بيوسّطه.</td></tr><tr><td><code dir="ltr">border: 2px solid #ccc;</code></td><td>حدود رمادي فاتح سمكها 2 بكسل.</td></tr><tr><td><code dir="ltr">border-radius: 12px;</code></td><td>يدوّر الزوايا.</td></tr><tr><td><code dir="ltr">box-sizing: border-box;</code></td><td>العرض 300 بيشمل الحشو والحدود، فالكارت مش بيكبر عن المتوقع.</td></tr><tr><td><code dir="ltr">}</code></td><td>يقفل التنسيق.</td></tr></table>`,
       questions: [
         { type: "mcq", q: "الحشو الداخلي:", o: ["padding", "margin", "border", "gap"], a: 0 },
         { type: "mcq", q: "الهامش الخارجي:", o: ["margin", "padding", "border", "gap"], a: 0 },
@@ -349,7 +485,7 @@ COURSES.css = {
     },
     {
       title: "display و overflow",
-      explanation: `<h3>display</h3><p><strong>ماذا يفعل:</strong> يحدد كيف العنصر يظهر في التخطيط.</p><h3>block</h3><p>عرض كامل، سطر جديد. يقبل أبعاد.</p><h3>inline</h3><p>بحجم المحتوى، نفس السطر. لا يقبل أبعاد.</p><h3>inline-block</h3><p>يجمع الاتنين — نفس السطر + يقبل أبعاد.</p><h3>none</h3><p><strong>ماذا يفعل:</strong> يخفي العنصر <strong>تماماً</strong> — لا ياخد مساحة.</p><p><strong>الفرق عن visibility: hidden:</strong> visibility بيخفي لكن بيحتفظ بالمساحة.</p><h3>overflow</h3><p><strong>ماذا يفعل:</strong> يحدد ما يحصل لو المحتوى أكبر من العنصر.</p><ul><li><code>visible</code> (افتراضي).</li><li><code>hidden</code>: يقطع.</li><li><code>scroll</code>: شريط دايماً.</li><li><code>auto</code>: شريط لو تحتاج إلى.</li></ul><h3>aspect-ratio</h3><p>نسبة العرض للارتفاع (16/9 للفيديو).</p><div class="tip">💡 max-width أفضل من width ثابت للتجاوب</div>`,
+      explanation: `<h4>display و overflow و max-width</h4><table class="lx"><tr><th>الكود</th><th>بيعمل إيه</th></tr><tr><td><code dir="ltr">.badge { display: inline; }</code></td><td>يخلي الـ badge يتكتب جنب النص في نفس السطر.</td></tr><tr><td><code dir="ltr">.popup { display: none; }</code></td><td>يخفي الـ popup تماماً، ومايحجزش مساحة.</td></tr><tr><td><code dir="ltr">.box { overflow: hidden; }</code></td><td>لو المحتوى زاد عن الصندوق، الزيادة بتتقص.</td></tr><tr><td><code dir="ltr">img { max-width: 100%; }</code></td><td>الصورة مش هتعدي عرض الصندوق أو الشاشة.</td></tr><tr><td><code dir="ltr">height: auto;</code></td><td>الارتفاع بيتحسب تلقائياً عشان الصورة متتشوهش.</td></tr></table><div class="note">💡 visibility: hidden بيخفي العنصر بس بيفضل ياخد مساحته.</div>`,
       questions: [
         { type: "mcq", q: "block:", o: ["عرض كامل", "بحجم المحتوى", "inline", "لا"], a: 0 },
         { type: "mcq", q: "inline:", o: ["بحجم المحتوى", "عرض كامل", "block", "لا"], a: 0 },
@@ -371,8 +507,7 @@ COURSES.css = {
     },
     {
       title: "position و z-index",
-      explanation: `<h3>أنواع <code>position</code></h3><ul><li><code>static</code>: الافتراضي، العنصر في مكانه الطبيعي.</li><li><code>relative</code>: بيتحرك من مكانه الطبيعي، والمساحة الأصلية بتفضل محجوزة.</li><li><code>absolute</code>: بيتحدد مكانه بالنسبة لأقرب أب ليه <code>position</code> غير static.</li><li><code>fixed</code>: ثابت على الشاشة وبيفضل فيه وإنت بتنزل.</li><li><code>sticky</code>: بيتصرف زي العاهذه لحد ما توصل لنقطة معينة في السكرول، ثم يتثبت.</li></ul><pre><code>.card { position: relative; }
-.badge { position: absolute; top: 8px; right: 8px; }</code></pre><h3><code>z-index</code></h3><p>بيحدد أي عنصر يبان فوق التاني. يعمل بس مع العناصر الذي ليها <code>position</code> غير static.</p><div class="note">⚠️ لو <code>z-index</code> مايعملش، غالباً العنصر غير positioned.</div>`,
+      explanation: `<h4>التموضع Position</h4><table class="lx"><tr><th>الكود</th><th>بيعمل إيه</th></tr><tr><td><code dir="ltr">.card { position: relative; }</code></td><td>الكارت يبقى مرجع للعناصر اللي جواه، من غير ما يتحرك.</td></tr><tr><td><code dir="ltr">.badge { position: absolute; }</code></td><td>الـ badge يتشال من مكانه الطبيعي.</td></tr><tr><td><code dir="ltr">top: 8px; right: 8px;</code></td><td>يتحط على بعد 8 بكسل من فوق ومن اليمين، جوه الكارت.</td></tr><tr><td><code dir="ltr">header { position: sticky; top: 0; }</code></td><td>الهيدر يفضل فوق وأنت بتنزل بالسكرول.</td></tr></table><div class="note">⚠️ z-index بيشتغل بس مع العناصر اللي ليها position مش static.</div>`,
       questions: [
         { type: "mcq", q: "الافتراضي:", o: ["static", "relative", "absolute", "fixed"], a: 0 },
         { type: "mcq", q: "نسبة للأب:", o: ["absolute", "static", "fixed", "relative"], a: 0 },
@@ -394,12 +529,7 @@ COURSES.css = {
     },
     {
       title: "Flexbox",
-      explanation: `<h3>تفعيل الـ Flexbox</h3><p>بتحط <code>display: flex</code> على الأب، وكل الأبناء بيترتبوا جنب بعض تلقائياً.</p><pre><code>.nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}</code></pre><h3>الخصائص المهمة</h3><ul><li><code>justify-content</code>: الترتيب على المحور الأفقي (في الغالب).</li><li><code>align-items</code>: الترتيب على المحور الرأسي.</li><li><code>flex-direction</code>: <code>row</code> أو <code>column</code>.</li><li><code>flex-wrap: wrap</code>: العناصر تنزل لسطر جديد لو المساحة ضاقت.</li><li><code>gap</code>: المسافة بين الأبناء.</li><li><code>flex: 1</code> على ابن: ياخد المساحة الفاضية.</li></ul><div class="tip">💡 في الصفحات العربية (RTL) الترتيب يبدأ من اليمين، فـ <code>row</code> يبدأ من اليمين تلقائياً.</div>`,
+      explanation: `<h4>Flexbox</h4><table class="lx"><tr><th>الكود</th><th>بيعمل إيه</th></tr><tr><td><code dir="ltr">.nav {</code></td><td>يختار شريط التنقل.</td></tr><tr><td><code dir="ltr">display: flex;</code></td><td>العناصر جواه بتترتب جنب بعض في صف واحد.</td></tr><tr><td><code dir="ltr">justify-content: space-between;</code></td><td>أول عنصر على أقصى اليمين وآخر عنصر على أقصى الشمال.</td></tr><tr><td><code dir="ltr">align-items: center;</code></td><td>العناصر متوسطة على المحور الرأسي.</td></tr><tr><td><code dir="ltr">gap: 12px;</code></td><td>مسافة 12 بكسل بين كل عنصرين.</td></tr><tr><td><code dir="ltr">}</code></td><td>يقفل التنسيق.</td></tr></table><div class="note">💡 flex-direction: column بيخلي العناصر تترتب فوق بعض.</div>`,
       questions: [
         { type: "mcq", q: "flexbox:", o: ["display: flex", "display: block", "position: flex", "لا"], a: 0 },
         { type: "mcq", q: "flex-direction:", o: ["اتجاه المحور", "محاذاة", "حجم", "لون"], a: 0 },
@@ -421,11 +551,7 @@ COURSES.css = {
     },
     {
       title: "Grid",
-      explanation: `<h3>تفعيل الـ Grid</h3><p>الـ Grid بيقسم الأب لصفوف وأعمدة. مناسب للتخطيط الكامل للصفحة أو لشبكة كروت.</p><pre><code>.gallery {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 16px;
-}</code></pre><h3>الخصائص المهمة</h3><ul><li><code>grid-template-columns</code>: عدد الأعمدة وعرضهم. <code>1fr</code> أي جزء من المساحة المتاحة.</li><li><code>grid-template-rows</code>: الصفوف.</li><li><code>grid-column: span 2</code>: الابن ياخد عمودين.</li><li><code>repeat(auto-fit, minmax(200px, 1fr))</code>: بيتكيف مع عرض الشاشة لوحده.</li></ul><div class="tip">💡 الـ Flexbox للترتيب في اتجاه واحد، والـ Grid للترتيب في صفوف وأعمدة مع بعض.</div>`,
+      explanation: `<h4>Grid</h4><table class="lx"><tr><th>الكود</th><th>بيعمل إيه</th></tr><tr><td><code dir="ltr">.gallery {</code></td><td>يختار شبكة الصور.</td></tr><tr><td><code dir="ltr">display: grid;</code></td><td>يحوّل العنصر لشبكة صفوف وأعمدة.</td></tr><tr><td><code dir="ltr">grid-template-columns: repeat(3, 1fr);</code></td><td>3 أعمدة متساوية. 1fr يعني جزء من المساحة.</td></tr><tr><td><code dir="ltr">gap: 16px;</code></td><td>مسافة 16 بكسل بين الصفوف والأعمدة.</td></tr><tr><td><code dir="ltr">}</code></td><td>يقفل التنسيق.</td></tr></table><div class="note">💡 repeat(auto-fit, minmax(200px, 1fr)) بيخلي عدد الأعمدة يتغير لوحده حسب الشاشة.</div>`,
       questions: [
         { type: "mcq", q: "Grid:", o: ["display: grid", "display: flex", "position: grid", "لا"], a: 0 },
         { type: "mcq", q: "أعمدة:", o: ["grid-template-columns", "grid-columns", "columns", "cols"], a: 0 },
@@ -447,7 +573,7 @@ COURSES.css = {
     },
     {
       title: "الانتقالات والتحولات والحركات",
-      explanation: `<h3>transition</h3><p><strong>ماذا يفعل:</strong> بيخلي التغيير يحصل بالتدريج بدل ما يكون فوري.</p><pre><code>transition: property duration timing-function delay;</code></pre><h3>transform</h3><p><strong>ماذا يفعل:</strong> يغير شكل العنصر بدون ما يأثر على التخطيط.</p><ul><li><code>translate(x, y)</code>: تحريك.</li><li><code>scale(n)</code>: تكبير/تصغير.</li><li><code>rotate(deg)</code>: دوران.</li></ul><h3>@keyframes</h3><p>تعريف حركة بأسماء.</p><h3>animation</h3><p>تطبيق الحركة (اسم، مدة، تكرار).</p><h3>Pseudo-classes</h3><ul><li><code>:hover</code>: تحويم.</li><li><code>:focus</code>: تركيز.</li><li><code>:nth-child(odd/even)</code>: فردي/زوجي.</li></ul><h3>Pseudo-elements</h3><p><code>::before</code> و <code>::after</code> — يحتاجان <code>content</code>.</p><div class="tip">💡 transition للتغييرات البسيطة، animation للحركات المعقدة</div>`,
+      explanation: `<h4>الانتقالات والحركة</h4><table class="lx"><tr><th>الكود</th><th>بيعمل إيه</th></tr><tr><td><code dir="ltr">button {</code></td><td>يختار الأزرار.</td></tr><tr><td><code dir="ltr">background: #5b7c99;</code></td><td>لون الزرار الأساسي أزرق رمادي.</td></tr><tr><td><code dir="ltr">transition: background 0.3s ease;</code></td><td>لما اللون يتغير، يتغير تدريجياً في 0.3 ثانية بدل ما يقفز.</td></tr><tr><td><code dir="ltr">}</code></td><td>يقفل التنسيق.</td></tr><tr><td><code dir="ltr">button:hover {</code></td><td>الحالة لما المؤشر يمر فوق الزرار.</td></tr><tr><td><code dir="ltr">background: #3d5a73;</code></td><td>في الحالة دي اللون بيبقى أغمق.</td></tr><tr><td><code dir="ltr">}</code></td><td>يقفل التنسيق.</td></tr></table><div class="note">⚠️ احترم إعداد تقليل الحركة في الجهاز، والحركات الكتير ممكن تضايق بعض الناس.</div>`,
       questions: [
         { type: "mcq", q: "transition:", o: ["انتقال سلس", "حركة دائمة", "تحويل", "لا"], a: 0 },
         { type: "mcq", q: "transform:", o: ["تحويل", "انتقال", "حركة", "لا"], a: 0 },
@@ -469,15 +595,7 @@ COURSES.css = {
     },
     {
       title: "Media Queries والتجاوب",
-      explanation: `<h3>ما هو الـ Media Query؟</h3><p>قاعدة بتقول: "لو الشاشة بالعرض ده، طبّق الستايل ده".</p><pre><code>.menu { display: flex; }
-
-@media (max-width: 768px) {
-  .menu { display: block; }
-}</code></pre><h3>الأسلوب الأحسن: Mobile First</h3><p>ابدأ بستايل الموبايل، ثم زوّد للشاشات الكبيرة بـ <code>min-width</code>.</p><pre><code>.cards { grid-template-columns: 1fr; }
-
-@media (min-width: 768px) {
-  .cards { grid-template-columns: repeat(3, 1fr); }
-}</code></pre><div class="note">⚠️ من غير <code>meta viewport</code> في الـ head، الموبايل هيعرض الصفحة كأنها شاشة كمبيوتر مصغّرة، والـ Media Queries غير هتشتغل صح.</div>`,
+      explanation: `<h4>Media Queries والتجاوب</h4><table class="lx"><tr><th>الكود</th><th>بيعمل إيه</th></tr><tr><td><code dir="ltr">.menu { display: flex; }</code></td><td>على الشاشات الكبيرة، القايمة أفقية.</td></tr><tr><td><code dir="ltr">@media (max-width: 768px) {</code></td><td>القواعد اللي جوه بتتطبق بس لو عرض الشاشة 768 بكسل أو أقل.</td></tr><tr><td><code dir="ltr">.menu { display: block; }</code></td><td>على الموبايل، القايمة بتتحول لعمود.</td></tr><tr><td><code dir="ltr">}</code></td><td>يقفل قاعدة الـ media query.</td></tr></table><div class="note">⚠️ من غير meta viewport في الـ head، الموبايل ما بيطبقش الـ media queries صح.</div>`,
       questions: [
         { type: "mcq", q: "media query:", o: ["@media", "media", "@query", "query"], a: 0 },
         { type: "mcq", q: "للموبايل:", o: ["max-width", "min-width", "width", "fixed"], a: 0 },
@@ -501,11 +619,11 @@ COURSES.css = {
 };
 
 COURSES.js = {
-  id: "js", name: "JavaScript", desc: "لغة برمجة الويب", icon: "⚡", badge: "badge-js",
+  id: "js", name: "JavaScript", desc: "لغة برمجة الويب", icon: "🚀", badge: "badge-js",
   levels: [
     {
       title: "مقدمة في JavaScript",
-      explanation: `<h3>ما هي JavaScript؟</h3><p><strong>ماذا تفعل:</strong> لغة <strong>برمجة</strong> (غير توصيف) — تضيف <strong>المنطق والتفاعل</strong> للصفحة. تعمل في المتصفح وأيضاً على السيرفر (Node.js).</p><h3>الفرق بين الثلاثة</h3><ul><li>HTML: الهيكل (ما الموجود).</li><li>CSS: الشكل (كيف يظهر).</li><li>JS: الحركة (كيف يتفاعل — أزرار، اختبارات، حسابات).</li></ul><h3>طرق الإضافة</h3><ul><li><code>&lt;script src="app.js"&gt;&lt;/script&gt;</code>: <strong>خارجي</strong> — الأفضل (منفصل، يتحفظ في الكاش).</li><li><code>&lt;script&gt;...&lt;/script&gt;</code>: داخلي.</li><li><code>defer</code>: يأجل تنفيذ JS لحد ما HTML يخلص تحميل. الصفحة تظهر أسرع.</li></ul><h3>console.log</h3><p><strong>ماذا يفعل:</strong> يطبع أي قيمة في <strong>Console</strong> (أدوات المطور F12). المستخدم <strong>لا يشوفها</strong> في الصفحة — للمطورين بس.</p><h3>alert</h3><p><strong>ماذا يفعل:</strong> يفتح نافذة منبثقة في وسط الشاشة فيها النص، ولازم المستخدم يدوس OK لكي يقفلها.</p><h3>المتغيرات</h3><ul><li><strong>let</strong>: متغير يمكن تغييره.</li><li><strong>const</strong>: ثابت لا يتغير (الأفضل).</li><li><strong>var</strong>: قديم (تجنبه).</li></ul><div class="tip">💡 استخدم const افتراضياً، let لو تحتاج إلى تغيير</div>`,
+      explanation: `<h3>أول برنامج: كشك الأمل</h3><p>هنبني تطبيق صغير لكشك بقالة، وكل مستوى هيضيف حاجة جديدة للتطبيق.</p><table class="lx"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir="ltr">const اسم = "كشك الأمل";</code></td><td>1. ينشئ ثابتاً اسمه اسم، ويخزّن فيه النص كشك الأمل.</td></tr><tr><td><code dir="ltr">console.log("أهلاً بك في " + اسم);</code></td><td>2. يجمع النص أهلاً بك في مع قيمة اسم، فتصبح الجملة كاملة، ويطبعها.</td></tr></table><p><strong>الناتج في الكونسول:</strong> أهلاً بك في كشك الأمل</p><div class="note">⚠️ تأكد أن الحروف الكبيرة والصغيرة مكتوبة صح، فـ console غير Console.</div>`,
       questions: [
         { type: "mcq", q: "JavaScript هي لغة:", o: ["برمجة", "توصيف", "استعلام", "تنسيق"], a: 0 },
         { type: "mcq", q: "console.log تطبع فين؟", o: ["Console (للمطور)", "الصفحة", "نافذة", "ملف"], a: 0 },
@@ -527,11 +645,7 @@ COURSES.js = {
     },
     {
       title: "الأنواع والعمليات",
-      explanation: `<h3>الأنواع الأساسية</h3><ul><li><strong>Number</strong>: أعداد — <code>5</code>, <code>3.14</code>.</li><li><strong>String</strong>: نصوص — <code>"أحمد"</code>.</li><li><strong>Boolean</strong>: <code>true</code> أو <code>false</code>.</li><li><strong>Undefined</strong>: متغير بدون قيمة.</li><li><strong>Null</strong>: قيمة فاضية عمداً.</li><li><strong>Object</strong> و <strong>Array</strong>.</li></ul><h3>العمليات الحسابية</h3><pre><code>5 + 3;    // 8
-17 % 5;   // 2 (باقي القسمة)
-2 ** 3;   // 8 (أس)</code></pre><h3>⚠️ فخ + مع النصوص</h3><p><strong>القاعدة:</strong> لو <strong>طرف واحد نص</strong>، الناتج <strong>نص</strong> (بيتم دمج غير جمع).</p><pre><code>"5" + 3;    // "53"</code></pre><h3>المقارنة</h3><p><strong>===</strong> (مساواة صارمة): يقارن <strong>قيمة + نوع</strong>. <strong>الأفضل دايماً.</strong></p><p><strong>==</strong> (مساواة بالقيمة): بيعمل تحويل تلقائي — ممكن يعمل مشاكل.</p><pre><code>5 == "5";   // true
-5 === "5";  // false</code></pre><h3>العمليات المنطقية</h3><ul><li><code>&amp;&amp;</code> (AND): لازم الاتنين.</li><li><code>||</code> (OR): واحد كفاية.</li><li><code>!</code> (NOT): يعكس.</li></ul><h3>Template Literal</h3><p>نص يدعم إدراج متغيرات بـ <code>\${}</code>.</p><pre><code>let name = "أحمد";
-let msg = \`أهلاً \${name}\`;</code></pre><div class="tip">💡 استخدم === و !== دايماً</div>`,
+      explanation: `<h3>المتغيرات: رصيد الكشك</h3><p>الكشك عنده رصيد، وكل ما نشتري منه يقل الرصيد.</p><table class="lx"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir="ltr">let رصيد = 100;</code></td><td>1. ينشئ متغيراً اسمه رصيد، ويخزّن فيه 100. استخدمنا let لأن الرصيد هيتغير.</td></tr><tr><td><code dir="ltr">رصيد = رصيد - 20;</code></td><td>2. يحسب 100 - 20 = 80، ويخزّن الناتج في رصيد من جديد، فالقيمة القديمة تختفي.</td></tr><tr><td><code dir="ltr">console.log(رصيد);</code></td><td>3. يطبع القيمة الحالية للرصيد، وهي 80.</td></tr></table><p><strong>الناتج في الكونسول:</strong> 80</p><div class="tip">💡 استخدم const للقيم اللي مش هتتغير، و let للقيم اللي هتتغير.</div>`,
       questions: [
         { type: "mcq", q: "10 + 5 =", o: ["15", "105", "510", "خطأ"], a: 0 },
         { type: "mcq", q: "17 % 5 =", o: ["2", "3", "0", "1"], a: 0 },
@@ -553,14 +667,7 @@ let msg = \`أهلاً \${name}\`;</code></pre><div class="tip">💡 استخد�
     },
     {
       title: "الشروط",
-      explanation: `<h3>if / else</h3><p>بيشغّل كود لو الشرط صح، وغير هكذا بيشغّل البديل.</p><pre><code>let age = 18;
-if (age &gt;= 18) {
-  console.log("مسموح");
-} else if (age &gt;= 12) {
-  console.log("بموافقة");
-} else {
-  console.log("ممنوع");
-}</code></pre><h3>المقارنة</h3><p>استخدم <code>===</code> (مقارنة قيمة ونوع) بدل <code>==</code>. مثال: <code>"5" == 5</code> بيرجع true، لكن <code>"5" === 5</code> بيرجع false.</p><h3>switch والـ ternary</h3><pre><code>const msg = age &gt;= 18 ? "كبير" : "صغير";</code></pre><div class="note">⚠️ القيم الذي بتعتبر false في JS: <code>0</code> و<code>""</code> و<code>null</code> و<code>undefined</code> و<code>NaN</code> و<code>false</code>. أي قيمة تانية true.</div>`,
+      explanation: `<h3>الشروط: هل الرصيد يكفي؟</h3><p>قبل ما نشتري حاجة، نتأكد إن الرصيد كافي.</p><table class="lx"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir="ltr">const رصيد = 80;</code></td><td>1. يحفظ الرصيد الحالي 80.</td></tr><tr><td><code dir="ltr">if (رصيد &gt;= 50) {</code></td><td>2. يسأل: هل الرصيد 50 أو أكتر؟ 80 أكبر من 50، فالإجابة نعم، فيدخل داخل الأقواس.</td></tr><tr><td><code dir="ltr">console.log("تقدر تشتري");</code></td><td>3. يطبع تقدر تشتري لأن الشرط تحقق.</td></tr><tr><td><code dir="ltr">} else {</code></td><td>4. لو الشرط ما تحققش، يتجاهل الكود اللي فوق وينتقل للبديل.</td></tr><tr><td><code dir="ltr">console.log("الرصيد غير كافٍ");</code></td><td>5. لو وصلنا هنا كان هيطبع الرصيد غير كافٍ، لكن ده ما حصلش.</td></tr><tr><td><code dir="ltr">}</code></td><td>6. يقفل الشرط.</td></tr></table><p><strong>الناتج في الكونسول:</strong> تقدر تشتري</p><h4>مقارنة == و ===</h4><table class="lx"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir="ltr">console.log(5 === "5");</code></td><td>يقارن القيمة والنوع: 5 رقم و"5" نص، فالإجابة false.</td></tr><tr><td><code dir="ltr">console.log(5 == "5");</code></td><td>يحوّل النص لرقم قبل المقارنة، فالإجابة true. لذلك نستخدم === دائماً.</td></tr></table><p><strong>الناتج في الكونسول:</strong> false ثم true</p>`,
       questions: [
         { type: "mcq", q: "AND:", o: ["&&", "||", "!", "+"], a: 0 },
         { type: "mcq", q: "OR:", o: ["||", "&&", "!", "-"], a: 0 },
@@ -582,14 +689,7 @@ if (age &gt;= 18) {
     },
     {
       title: "الحلقات Loops",
-      explanation: `<h3>حلقة <code>for</code></h3><p>بتكرر الكود عدد معين من المرات.</p><pre><code>for (let i = 0; i &lt; 3; i++) {
-  console.log(i); // 0 ثم 1 ثم 2
-}</code></pre><h3>حلقة <code>while</code></h3><p>بتفضل تكرر طالما الشرط صح.</p><pre><code>let n = 0;
-while (n &lt; 3) {
-  n++;
-}</code></pre><h3><code>for...of</code> و<code>for...in</code></h3><ul><li><code>for...of</code>: بتمر على قيم المصفوفة.</li><li><code>for...in</code>: بتمر على المفاتيح في الكائن.</li></ul><pre><code>for (const fruit of ["تفاح", "موز"]) {
-  console.log(fruit);
-}</code></pre><div class="note">⚠️ لو الشرط مابيوصلش لـ false أبداً، الحلقة هتفضل يعملة وتهنّج الصفحة. دايماً اتأكد إن في شيء بتقرب من نهاية الحلقة.</div>`,
+      explanation: `<h3>الحلقات: حساب مجموع المشتريات</h3><p>عندنا أسعار ثلاثة منتجات، ونجمعها كلها باستخدام حلقة.</p><table class="lx"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir="ltr">const أسعار = [5, 3, 10];</code></td><td>1. يحفظ قائمة أسعار: التفاح 5، والخبز 3، واللبن 10.</td></tr><tr><td><code dir="ltr">let مجموع = 0;</code></td><td>2. يبدأ المجموع من صفر، وهيزيد كل مرة نجمع سعر.</td></tr><tr><td><code dir="ltr">for (let i = 0; i &lt; أسعار.length; i++) {</code></td><td>3. يبدأ i من 0، ويكرر طالما i أقل من عدد الأسعار (3). كل دورة يزوّد i بواحد.</td></tr><tr><td><code dir="ltr">  مجموع = مجموع + أسعار[i];</code></td><td>4. في كل دورة، يضيف سعر المنتج رقم i إلى المجموع. في الدورة الأولى يضيف 5، ثم 3، ثم 10.</td></tr><tr><td><code dir="ltr">}</code></td><td>5. يقفل الحلقة بعد ما تخلص الدورات الـ 3.</td></tr><tr><td><code dir="ltr">console.log(مجموع);</code></td><td>6. يطبع المجموع النهائي.</td></tr></table><p><strong>الناتج في الكونسول:</strong> 18</p><div class="note">⚠️ الترقيم في المصفوفة يبدأ من 0، فأول عنصر هو أسعار[0].</div>`,
       questions: [
         { type: "mcq", q: "for:", o: ["for (let i=0; i<5; i++)", "for i", "loop", "لا"], a: 0 },
         { type: "mcq", q: "while:", o: ["ما دام الشرط", "دائماً", "مرة", "لا"], a: 0 },
@@ -611,12 +711,7 @@ while (n &lt; 3) {
     },
     {
       title: "الدوال Functions",
-      explanation: `<h3>تعريف الدالة</h3><p>الدالة بتجمع كود بيتعمل أكتر من مرة، وممكن تاخد قيم (parameters) وترجع نتيجة (return).</p><pre><code>function add(a, b) {
-  return a + b;
-}
-console.log(add(2, 3)); // 5</code></pre><h3>Arrow Function</h3><pre><code>const double = (n) =&gt; n * 2;</code></pre><h3>قيم افتراضية</h3><pre><code>function greet(name = "ضيف") {
-  return "أهلاً " + name;
-}</code></pre><div class="note">⚠️ لو نسيت <code>return</code>، الدالة بترجع <code>undefined</code>، والنتيجة هتبقى فاضية.</div><div class="tip">💡 الدالة الذي بتعمل شيء واحدة بس وبتسمّي نفسها صح، أسهل في الفهم والتجربة.</div>`,
+      explanation: `<h3>الدوال: حساب سعر الكمية</h3><p>نكتب دالة تحسب ثمن منتج حسب الكمية، ونستدعيها كلما احتجناها.</p><table class="lx"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir="ltr">function احسب_السعر(سعر, كمية) {</code></td><td>1. يعرّف دالة اسمها احسب_السعر، وتستقبل مدخلين: السعر والكمية.</td></tr><tr><td><code dir="ltr">  return سعر * كمية;</code></td><td>2. يضرب السعر في الكمية، ويُرجع الناتج لمن استدعى الدالة.</td></tr><tr><td><code dir="ltr">}</code></td><td>3. يقفل الدالة.</td></tr><tr><td><code dir="ltr">const ثمن = احسب_السعر(5, 4);</code></td><td>4. يستدعي الدالة بالسعر 5 والكمية 4. الدالة تحسب 5 × 4 = 20، ويتخزن 20 في ثمن.</td></tr><tr><td><code dir="ltr">console.log(ثمن);</code></td><td>5. يطبع 20.</td></tr></table><p><strong>الناتج في الكونسول:</strong> 20</p><div class="note">⚠️ لو نسيت return، الدالة هتُرجع undefined، والثمن هيكون فاضي.</div>`,
       questions: [
         { type: "mcq", q: "تعريف دالة:", o: ["function name()", "def", "fn", "لا"], a: 0 },
         { type: "mcq", q: "Arrow:", o: ["() => {}", "function", "=>", "لا"], a: 0 },
@@ -638,13 +733,7 @@ console.log(add(2, 3)); // 5</code></pre><h3>Arrow Function</h3><pre><code>const
     },
     {
       title: "المصفوفات Arrays",
-      explanation: `<h3>إضافة وحذف</h3><pre><code>const list = [1, 2];
-list.push(3);     // في الآخر
-list.pop();       // يحذف الأخير
-list.unshift(0);  // في الأول
-list.shift();     // يحذف الأول</code></pre><h3>أهم الدوال</h3><ul><li><code>map</code>: بيرجع مصفوفة جديدة بعد تحويل كل عنصر.</li><li><code>filter</code>: بيرجع العناصر الذي بتحقق شرط.</li><li><code>find</code>: بيرجع أول عنصر يحقق الشرط.</li><li><code>includes</code>: بيقول هل العنصر موجود.</li></ul><pre><code>const nums = [1, 2, 3, 4];
-const doubled = nums.map((n) =&gt; n * 2);      // [2, 4, 6, 8]
-const even = nums.filter((n) =&gt; n % 2 === 0); // [2, 4]</code></pre><div class="note">⚠️ <code>slice</code> مابيغيرش المصفوفة الأصلية، لكن <code>splice</code> بيغيّرها.</div>`,
+      explanation: `<h3>المصفوفات: قائمة المنتجات</h3><p>نخزّن أسماء المنتجات في قائمة، ونضيف عليها منتج جديد.</p><table class="lx"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir="ltr">const منتجات = ["تفاح", "خبز", "لبن"];</code></td><td>1. ينشئ قائمة فيها 3 منتجات، رقمها 0 و1 و2.</td></tr><tr><td><code dir="ltr">console.log(منتجات[0]);</code></td><td>2. يطبع العنصر رقم 0، وهو تفاح.</td></tr><tr><td><code dir="ltr">منتجات.push("أرز");</code></td><td>3. يضيف أرز في آخر القائمة، فتصبح 4 منتجات.</td></tr><tr><td><code dir="ltr">console.log(منتجات.length);</code></td><td>4. يطبع عدد المنتجات الحالي، وهو 4.</td></tr></table><p><strong>الناتج في الكونسول:</strong> تفاح، ثم 4</p><h4>filter: المنتجات التي اسمها أقصر من 4 حروف</h4><table class="lx"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir="ltr">const قصيرة = منتجات.filter(م =&gt; م.length &lt; 4);</code></td><td>يمر على كل منتج، ويحتفظ بالمنتجات التي عدد حروفها أقل من 4.</td></tr><tr><td><code dir="ltr">console.log(قصيرة);</code></td><td>يطبع المنتجات المختارة.</td></tr></table><p><strong>الناتج في الكونسول:</strong> ['خبز', 'لبن']</p>`,
       questions: [
         { type: "mcq", q: "الوصول لأول عنصر:", o: ["arr[0]", "arr(0)", "arr.0", "لا"], a: 0 },
         { type: "mcq", q: "الطول:", o: ["length", "size", "count", "لا"], a: 0 },
@@ -666,11 +755,7 @@ const even = nums.filter((n) =&gt; n % 2 === 0); // [2, 4]</code></pre><div clas
     },
     {
       title: "الكائنات Objects",
-      explanation: `<h3>إنشاء كائن والوصول لقيمه</h3><pre><code>const user = { name: "أحمد", age: 25 };
-console.log(user.name);      // الوصول بالنقطة
-console.log(user["age"]);    // الوصول بالأقواس</code></pre><h3>Destructuring والنسخ</h3><pre><code>const { name, age } = user;   // يستخرج القيم
-const copy = { ...user, age: 26 }; // نسخة مع تعديل</code></pre><h3>التكرار على الكائن</h3><pre><code>Object.keys(user);    // ["name", "age"]
-Object.entries(user); // [["name", "أحمد"], ["age", 25]]</code></pre><div class="note">⚠️ <code>const</code> مع الكائن بيمنع إعادة تعيين المتغير، لكن محتويات الكائن نفسه يمكنك تتغير.</div>`,
+      explanation: `<h3>الكائنات: بيانات المنتج</h3><p>كل منتج له اسم وسعر، نجمعهم في كائن واحد.</p><table class="lx"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir="ltr">const منتج = {</code></td><td>1. ينشئ كائناً يمثل منتجاً واحداً.</td></tr><tr><td><code dir="ltr">  الاسم: "تفاح",</code></td><td>2. خاصية اسمها الاسم، قيمتها تفاح.</td></tr><tr><td><code dir="ltr">  السعر: 5</code></td><td>3. خاصية اسمها السعر، قيمتها 5.</td></tr><tr><td><code dir="ltr">};</code></td><td>4. يقفل الكائن.</td></tr><tr><td><code dir="ltr">console.log(منتج.الاسم);</code></td><td>5. يقرأ خاصية الاسم ويطبع تفاح.</td></tr><tr><td><code dir="ltr">منتج.السعر = 6;</code></td><td>6. يغيّر قيمة السعر إلى 6، فالاسم يفضل كما هو.</td></tr><tr><td><code dir="ltr">console.log(منتج.السعر);</code></td><td>7. يطبع السعر الجديد، وهو 6.</td></tr></table><p><strong>الناتج في الكونسول:</strong> تفاح، ثم 6</p><div class="tip">💡 الكائن بيجمع بيانات المنتج الواحد في مكان واحد، وده أوضح من متغيرات منفصلة.</div>`,
       questions: [
         { type: "mcq", q: "الوصول:", o: ["obj.key", "obj(key)", "obj->key", "لا"], a: 0 },
         { type: "mcq", q: "الوصول بقوس:", o: ["obj[\"key\"]", "obj(key)", "obj->key", "لا"], a: 0 },
@@ -692,15 +777,7 @@ Object.entries(user); // [["name", "أحمد"], ["age", 25]]</code></pre><div cl
     },
     {
       title: "DOM Manipulation",
-      explanation: `<h3>اختيار العناصر</h3><pre><code>const title = document.querySelector("h1");
-const items = document.querySelectorAll(".item"); // قايمة</code></pre><h3>تغيير المحتوى والشكل</h3><pre><code>title.textContent = "عنوان جديد";
-title.classList.add("active");
-title.classList.toggle("hidden");</code></pre><h3>الأحداث وإنشاء عناصر</h3><pre><code>const btn = document.querySelector("button");
-btn.addEventListener("click", () =&gt; {
-  const p = document.createElement("p");
-  p.textContent = "تم الضغط";
-  document.body.appendChild(p);
-});</code></pre><div class="note">⚠️ <code>textContent</code> أأمن من <code>innerHTML</code> لو المحتوى جاي من المستخدم، لأن <code>innerHTML</code> ممكن يتنفّذ فيه كود.</div><div class="tip">💡 لو الكود يعمل على عنصر بعد غير موجود، اتأكد إن الـ script بيتحمّل بعد الـ HTML (أو استخدم <code>defer</code>).</div>`,
+      explanation: `<h3>الصفحة: عرض إجمالي الفاتورة</h3><p>نعرض مجموع الفاتورة داخل الصفحة، ونحدّثه عند الضغط على زر.</p><table class="lx"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir="ltr">const عنصر = document.querySelector("#الإجمالي");</code></td><td>1. يبحث في الصفحة عن العنصر اللي معرفه الإجمالي، ويحفظه في عنصر.</td></tr><tr><td><code dir="ltr">const زر = document.querySelector("#زر-إضافة");</code></td><td>2. يبحث عن الزر اللي معرفه زر-إضافة.</td></tr><tr><td><code dir="ltr">let إجمالي = 0;</code></td><td>3. يبدأ الإجمالي من صفر.</td></tr><tr><td><code dir="ltr">زر.addEventListener("click", () =&gt; {</code></td><td>4. يستمع للضغط على الزر، وعند الضغط ينفّذ الدالة اللي بعده.</td></tr><tr><td><code dir="ltr">  إجمالي = إجمالي + 5;</code></td><td>5. يضيف 5 (سعر التفاح) إلى الإجمالي.</td></tr><tr><td><code dir="ltr">  عنصر.textContent = إجمالي;</code></td><td>6. يكتب القيمة الجديدة داخل العنصر، فتظهر في الصفحة مباشرة.</td></tr><tr><td><code dir="ltr">});</code></td><td>7. يقفل الدالة.</td></tr></table><p><strong>الناتج في الكونسول:</strong> كل ضغطة على الزر تزوّد 5 في الصفحة</p><div class="note">⚠️ textContent آمن لعرض النصوص، أما innerHTML فقد ينفّذ كوداً غير آمن إذا جاء من المستخدم.</div>`,
       questions: [
         { type: "mcq", q: "بالـ selector:", o: ["querySelector", "select", "get", "لا"], a: 0 },
         { type: "mcq", q: "كل العناصر:", o: ["querySelectorAll", "querySelector", "all", "لا"], a: 0 },
@@ -722,13 +799,7 @@ btn.addEventListener("click", () =&gt; {
     },
     {
       title: "ES6+ الحديثة",
-      explanation: `<h3><code>let</code> و<code>const</code></h3><p>استخدم <code>const</code> افتراضياً، و<code>let</code> لو القيمة هتتغير. ابعد عن <code>var</code>.</p><h3>Template Literals</h3><pre><code>const name = "سارة";
-const msg = &#96;أهلاً $&#123;name}، إزيك؟&#96;;</code></pre><h3>Destructuring والـ Spread</h3><pre><code>const [first, ...rest] = [1, 2, 3]; // first=1, rest=[2,3]
-const merged = [...rest, 4];       // [2,3,4]</code></pre><h3>Optional Chaining و Nullish</h3><pre><code>const city = user?.address?.city;  // لن يتعب لو address فاضي
-const name2 = input ?? "افتراضي";   // يعمل لو input = null أو undefined</code></pre><h3>Modules</h3><pre><code>// utils.js
-export function add(a, b) { return a + b; }
-// main.js
-import { add } from "./utils.js";</code></pre><div class="note">⚠️ <code>??</code> بيتعامل بس مع <code>null</code> و<code>undefined</code>، غير مع <code>0</code> أو <code>""</code>. لكي هكذا <code>||</code> بيختلف.</div>`,
+      explanation: `<h3>ES6: كتابة أوضح</h3><p>نستخدم أدوات حديثة لتجعل الكود أقصر وأوضح.</p><table class="lx"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir="ltr">const منتج = "تفاح";</code></td><td>1. يحفظ اسم المنتج تفاح.</td></tr><tr><td><code dir="ltr">const سعر = 5;</code></td><td>2. يحفظ السعر 5.</td></tr><tr><td><code dir="ltr">console.log(&#96;$&#123;منتج} سعره $&#123;سعر} جنيه&#96;);</code></td><td>3. يكتب النص داخل علامات الـ backtick، ويضع قيمة كل متغير داخل $&#123;} مكانه، فيطبع: تفاح سعره 5 جنيه.</td></tr><tr><td><code dir="ltr">const [أول, ثاني] = ['تفاح', 'خبز'];</code></td><td>4. يوزّع عناصر القائمة: أول يأخذ تفاح، وثاني يأخذ خبز.</td></tr><tr><td><code dir="ltr">console.log(ثاني);</code></td><td>5. يطبع خبز.</td></tr></table><p><strong>الناتج في الكونسول:</strong> تفاح سعره 5 جنيه، ثم خبز</p><div class="note">⚠️ الـ backtick هو الحرف الموجود أعلى يسار لوحة المفاتيح، وليس علامة التنصيص.</div>`,
       questions: [
         { type: "mcq", q: "Template:", o: ["\`نص \${var}\`", "\"نص\"", "'نص'", "لا"], a: 0 },
         { type: "mcq", q: "Spread:", o: ["...", "..", "*", "لا"], a: 0 },
@@ -750,20 +821,7 @@ import { add } from "./utils.js";</code></pre><div class="note">⚠️ <code>??<
     },
     {
       title: "Promises و async/await",
-      explanation: `<h3>الـ Promise</h3><p>وعد بقيمة هتيجي بعد ذلك. ليها 3 حالات: pending (مستنية)، fulfilled (نجحت)، rejected (فشلت).</p><pre><code>const p = new Promise((resolve, reject) =&gt; {
-  setTimeout(() =&gt; resolve("تم"), 1000);
-});
-p.then((v) =&gt; console.log(v))
- .catch((err) =&gt; console.error(err))
- .finally(() =&gt; console.log("خلص"));</code></pre><h3>async / await</h3><p>شكل أوضح للتعامل مع الـ Promise. <code>await</code> لازم يكون جوه دالة <code>async</code>.</p><pre><code>async function load() {
-  try {
-    const res = await fetch("data.json");
-    const data = await res.json();
-    console.log(data);
-  } catch (err) {
-    console.error("فشل التحميل", err);
-  }
-}</code></pre><h3>تشغيل أكتر من شيء مع بعض</h3><pre><code>const [a, b] = await Promise.all([fetchA(), fetchB()]);</code></pre><div class="note">⚠️ الدالة <code>async</code> دايماً بترجع Promise، فلو نسيت <code>await</code> هتاخد Promise غير القيمة.</div>`,
+      explanation: `<h3>الوعود وasync/await: تحميل الأسعار</h3><p>نحاكي تحميل أسعار المنتجات من السيرفر، وهي عملية تأخذ وقتاً.</p><table class="lx"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir="ltr">const تحميل = new Promise((resolve) =&gt; {</code></td><td>1. ينشئ وعداً بالأسعار. resolve تعني أن الوعد نجح وسيُرجع قيمة.</td></tr><tr><td><code dir="ltr">  setTimeout(() =&gt; resolve({ تفاح: 5, خبز: 3 }), 1000);</code></td><td>2. ينتظر ثانية واحدة، ثم يُرجع كائناً فيه سعر التفاح والخبز.</td></tr><tr><td><code dir="ltr">});</code></td><td>3. يقفل الوعد.</td></tr><tr><td><code dir="ltr">async function اعرض_الأسعار() {</code></td><td>4. يعرّف دالة async، وهذا يسمح باستخدام await داخلها.</td></tr><tr><td><code dir="ltr">  const أسعار = await تحميل;</code></td><td>5. ينتظر حتى ينتهي الوعد، ثم يخزّن الأسعار في أسعار.</td></tr><tr><td><code dir="ltr">  console.log(أسعار.تفاح);</code></td><td>6. يطبع سعر التفاح بعد انتهاء التحميل.</td></tr><tr><td><code dir="ltr">}</code></td><td>7. يقفل الدالة.</td></tr><tr><td><code dir="ltr">اعرض_الأسعار();</code></td><td>8. يشغّل الدالة.</td></tr></table><p><strong>الناتج في الكونسول:</strong> 5 بعد ثانية واحدة</p><div class="note">⚠️ الدالة async تُرجع دائماً Promise. لو نسيت await، هتحصل على الوعد نفسه لا على القيمة.</div>`,
       questions: [
         { type: "mcq", q: "Promise حالات:", o: ["3", "2", "4", "1"], a: 0 },
         { type: "mcq", q: "pending:", o: ["انتظار", "نجح", "فشل", "لا"], a: 0 },
@@ -3117,3 +3175,2958 @@ COURSES.seo = {
   ]
 };
 COURSES.seo.levels.forEach(l=>{l.altQuestions=l.questions;});
+
+// ===== مسار صناعة التطبيقات (Python) =====
+COURSES.python = {
+  "id": "python",
+  "name": "Python",
+  "desc": "صناعة التطبيقات بلغة Python من الصفر للاحتراف",
+  "icon": "🐍",
+  "badge": "badge-python",
+  "levels": [
+    {
+      "title": "1. أول خطوات مع Python",
+      "explanation": "<h3>أول برنامج في Python</h3><p>نبدأ بكشك الأمل، ونطبع رسالة الترحيب.</p><table class=\"lx\"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir=\"ltr\"># هذا تعليق يتجاهله البرنامج</code></td><td>سطر يبدأ بـ # ولا يُنفَّذ، ويُستخدم لشرح الكود.</td></tr><tr><td><code dir=\"ltr\">print(\"أهلاً بك في كشك الأمل\")</code></td><td>1. يستدعي الدالة print، ويطبع النص أهلاً بك في كشك الأمل.</td></tr><tr><td><code dir=\"ltr\">print(\"عدد المنتجات:\", 3)</code></td><td>2. يطبع النص عدد المنتجات: ثم القيمة 3، مفصولين بمسافة.</td></tr></table><p><strong>الناتج:</strong> أهلاً بك في كشك الأمل، ثم: عدد المنتجات: 3</p><div class=\"note\">⚠️ في Python 3 لازم الأقواس مع print، أي print(\"x\") وليس print \"x\".</div>",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "ما وظيفة الدالة print؟",
+          "o": [
+            "حفظ الملف على الجهاز",
+            "عرض القيم على الشاشة",
+            "حذف المتغيرات",
+            "إنشاء دالة جديدة"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تطبع print(\"مجموع\", 2 + 3)؟",
+          "o": [
+            "مجموع 23",
+            "مجموع 5",
+            "مجموع 2 + 3",
+            "خطأ"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما رمز التعليق في Python؟",
+          "o": [
+            "//",
+            "#",
+            "<!-- -->",
+            "/* */"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "أي سطر صحيح في Python 3؟",
+          "o": [
+            "print(\"أهلاً\")",
+            "print \"أهلاً\"",
+            "Print(\"أهلاً\")",
+            "printf(\"أهلاً\")"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يتجاهل المفسر؟",
+          "o": [
+            "السطور اللي بتبدأ بـ #",
+            "كل السطور",
+            "الأرقام فقط",
+            "الدوال"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني Indentation؟",
+          "o": [
+            "المسافات في بداية السطر اللي بتحدد البنية",
+            "لون الكود",
+            "حجم الملف",
+            "اسم المبرمج"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما الفائدة من التعليقات؟",
+          "o": [
+            "تشرح الكود للقارئ ولا تُنفّذ",
+            "تسرّع البرنامج",
+            "تمنع الأخطاء تلقائياً",
+            "تحذف السطر"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "لو كتبت print بحرف كبير P، ماذا يحدث؟",
+          "o": [
+            "يشتغل عادي",
+            "خطأ NameError لأن الأسماء حساسة لحالة الأحرف",
+            "يطبع بالإنجليزي",
+            "يحذف الشاشة"
+          ],
+          "a": 1
+        }
+      ],
+      "altQuestions": [
+        {
+          "type": "mcq",
+          "q": "ما وظيفة الدالة print؟",
+          "o": [
+            "حفظ الملف على الجهاز",
+            "عرض القيم على الشاشة",
+            "حذف المتغيرات",
+            "إنشاء دالة جديدة"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تطبع print(\"مجموع\", 2 + 3)؟",
+          "o": [
+            "مجموع 23",
+            "مجموع 5",
+            "مجموع 2 + 3",
+            "خطأ"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما رمز التعليق في Python؟",
+          "o": [
+            "//",
+            "#",
+            "<!-- -->",
+            "/* */"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "أي سطر صحيح في Python 3؟",
+          "o": [
+            "print(\"أهلاً\")",
+            "print \"أهلاً\"",
+            "Print(\"أهلاً\")",
+            "printf(\"أهلاً\")"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يتجاهل المفسر؟",
+          "o": [
+            "السطور اللي بتبدأ بـ #",
+            "كل السطور",
+            "الأرقام فقط",
+            "الدوال"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني Indentation؟",
+          "o": [
+            "المسافات في بداية السطر اللي بتحدد البنية",
+            "لون الكود",
+            "حجم الملف",
+            "اسم المبرمج"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما الفائدة من التعليقات؟",
+          "o": [
+            "تشرح الكود للقارئ ولا تُنفّذ",
+            "تسرّع البرنامج",
+            "تمنع الأخطاء تلقائياً",
+            "تحذف السطر"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "لو كتبت print بحرف كبير P، ماذا يحدث؟",
+          "o": [
+            "يشتغل عادي",
+            "خطأ NameError لأن الأسماء حساسة لحالة الأحرف",
+            "يطبع بالإنجليزي",
+            "يحذف الشاشة"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "title": "2. الأنواع والمتغيرات",
+      "explanation": "<h3>المتغيرات والأنواع</h3><p>نخزّن رصيد الكشك في متغير، ونعرف نوعه.</p><table class=\"lx\"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir=\"ltr\">رصيد = 100</code></td><td>1. ينشئ متغيراً اسمه رصيد، ويخزّن فيه الرقم 100.</td></tr><tr><td><code dir=\"ltr\">رصيد = رصيد - 20</code></td><td>2. يحسب 100 - 20 = 80، ويخزّن الناتج في رصيد، فتتغير القيمة.</td></tr><tr><td><code dir=\"ltr\">print(رصيد)</code></td><td>3. يطبع 80.</td></tr><tr><td><code dir=\"ltr\">print(type(رصيد))</code></td><td>4. type تعرف نوع القيمة، والرقم الصحيح نوعه int.</td></tr></table><p><strong>الناتج:</strong> 80، ثم <class 'int'></p><h4>أنواع أخرى</h4><table class=\"lx\"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir=\"ltr\">اسم = \"كشك الأمل\"</code></td><td>نص، نوعه str.</td></tr><tr><td><code dir=\"ltr\">سعر = 2.5</code></td><td>رقم عشري، نوعه float.</td></tr><tr><td><code dir=\"ltr\">مفتوح = True</code></td><td>قيمة منطقية، نوعها bool.</td></tr><tr><td><code dir=\"ltr\">باقي = None</code></td><td>تعني لا توجد قيمة.</td></tr></table><div class=\"tip\">💡 الأسماء في Python حساسة لحالة الأحرف، فـ رصيد و رصيد متغيران مختلفان.</div>",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "ما هو المتغير؟",
+          "o": [
+            "اسم يحمل قيمة ويمكن تغييرها",
+            "نوع من الدوال",
+            "رسالة خطأ",
+            "ملف على القرص"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما نوع القيمة 3.5؟",
+          "o": [
+            "int",
+            "float",
+            "str",
+            "bool"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما نوع القيمة \"123\"؟",
+          "o": [
+            "int",
+            "float",
+            "str",
+            "bool"
+          ],
+          "a": 2
+        },
+        {
+          "type": "mcq",
+          "q": "ما نوع القيمة True؟",
+          "o": [
+            "int",
+            "str",
+            "bool",
+            "float"
+          ],
+          "a": 2
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا ترجع type(10)؟",
+          "o": [
+            "&lt;class 'int'&gt;",
+            "10",
+            "'int'",
+            "int(10)"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "أي اسم متغير صحيح؟",
+          "o": [
+            "2name",
+            "my-name",
+            "my_name",
+            "class"
+          ],
+          "a": 2
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يحمل المتغير x بعد x = 5 ثم x += 2؟",
+          "o": [
+            "5",
+            "2",
+            "7",
+            "52"
+          ],
+          "a": 2
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني None؟",
+          "o": [
+            "الرقم صفر",
+            "النص الفارغ",
+            "لا يوجد قيمة",
+            "خطأ في البرنامج"
+          ],
+          "a": 2
+        }
+      ],
+      "altQuestions": [
+        {
+          "type": "mcq",
+          "q": "ما هو المتغير؟",
+          "o": [
+            "اسم يحمل قيمة ويمكن تغييرها",
+            "نوع من الدوال",
+            "رسالة خطأ",
+            "ملف على القرص"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما نوع القيمة 3.5؟",
+          "o": [
+            "int",
+            "float",
+            "str",
+            "bool"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما نوع القيمة \"123\"؟",
+          "o": [
+            "int",
+            "float",
+            "str",
+            "bool"
+          ],
+          "a": 2
+        },
+        {
+          "type": "mcq",
+          "q": "ما نوع القيمة True؟",
+          "o": [
+            "int",
+            "str",
+            "bool",
+            "float"
+          ],
+          "a": 2
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا ترجع type(10)؟",
+          "o": [
+            "&lt;class 'int'&gt;",
+            "10",
+            "'int'",
+            "int(10)"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "أي اسم متغير صحيح؟",
+          "o": [
+            "2name",
+            "my-name",
+            "my_name",
+            "class"
+          ],
+          "a": 2
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يحمل المتغير x بعد x = 5 ثم x += 2؟",
+          "o": [
+            "5",
+            "2",
+            "7",
+            "52"
+          ],
+          "a": 2
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني None؟",
+          "o": [
+            "الرقم صفر",
+            "النص الفارغ",
+            "لا يوجد قيمة",
+            "خطأ في البرنامج"
+          ],
+          "a": 2
+        }
+      ]
+    },
+    {
+      "title": "3. النصوص",
+      "explanation": "<h3>التعامل مع النصوص</h3><p>نتعامل مع اسم الكشك كنص: نقرأ حروفه، ونستبدل جزءاً منه.</p><table class=\"lx\"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir=\"ltr\">اسم = \"كشك الأمل\"</code></td><td>1. يخزّن النص كشك الأمل في المتغير اسم.</td></tr><tr><td><code dir=\"ltr\">print(اسم[0])</code></td><td>2. الترقيم يبدأ من 0، فالحرف رقم 0 هو ك.</td></tr><tr><td><code dir=\"ltr\">print(len(اسم))</code></td><td>3. len يعد الحروف والمسافات، وعددها 9.</td></tr><tr><td><code dir=\"ltr\">print(اسم.replace(\"الأمل\", \"النور\"))</code></td><td>4. يبحث عن الأمل ويستبدلها بالنور، ويطبع النص الجديد. النص الأصلي لا يتغير.</td></tr></table><p><strong>الناتج:</strong> ك، ثم 9، ثم كشك النور</p><div class=\"note\">⚠️ النص في Python لا يتغير بعد إنشائه. الدوال النصية ترجع نصاً جديداً، فلازم تخزّن النتيجة لو احتجتها.</div>",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي \"بايثون\"[0]؟",
+          "o": [
+            "ب",
+            "ي",
+            "ن",
+            "خطأ"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي \"abcd\"[1:3]؟",
+          "o": [
+            "ab",
+            "bc",
+            "abc",
+            "cd"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي len(\"hi\")؟",
+          "o": [
+            "1",
+            "2",
+            "3",
+            "hi"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تفعل strip()؟",
+          "o": [
+            "تحول النص لحروف كبيرة",
+            "تشيل المسافات من الأطراف",
+            "تقسم النص",
+            "تحذف النص كله"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي \"a-b\".replace(\"-\", \"+\")؟",
+          "o": [
+            "a-b",
+            "a+b",
+            "a+-b",
+            "ab"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي \"x y z\".split()؟",
+          "o": [
+            "'x y z'",
+            "['x', 'y', 'z']",
+            "['xyz']",
+            "x,y,z"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "هل النص قابل للتغيير بعد إنشائه؟",
+          "o": [
+            "نعم، بشكل مباشر",
+            "لا، الدوال بترجع نص جديد",
+            "نعم، بأي طريقة",
+            "فقط الأرقام"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي 'ab' in 'cabd'؟",
+          "o": [
+            "True",
+            "False",
+            "خطأ",
+            "None"
+          ],
+          "a": 0
+        }
+      ],
+      "altQuestions": [
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي \"بايثون\"[0]؟",
+          "o": [
+            "ب",
+            "ي",
+            "ن",
+            "خطأ"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي \"abcd\"[1:3]؟",
+          "o": [
+            "ab",
+            "bc",
+            "abc",
+            "cd"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي len(\"hi\")؟",
+          "o": [
+            "1",
+            "2",
+            "3",
+            "hi"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تفعل strip()؟",
+          "o": [
+            "تحول النص لحروف كبيرة",
+            "تشيل المسافات من الأطراف",
+            "تقسم النص",
+            "تحذف النص كله"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي \"a-b\".replace(\"-\", \"+\")؟",
+          "o": [
+            "a-b",
+            "a+b",
+            "a+-b",
+            "ab"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي \"x y z\".split()؟",
+          "o": [
+            "'x y z'",
+            "['x', 'y', 'z']",
+            "['xyz']",
+            "x,y,z"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "هل النص قابل للتغيير بعد إنشائه؟",
+          "o": [
+            "نعم، بشكل مباشر",
+            "لا، الدوال بترجع نص جديد",
+            "نعم، بأي طريقة",
+            "فقط الأرقام"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي 'ab' in 'cabd'؟",
+          "o": [
+            "True",
+            "False",
+            "خطأ",
+            "None"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "title": "4. المدخلات والمخرجات والعمليات",
+      "explanation": "<h3>العمليات والنصوص المنسقة</h3><p>نحسب إجمالي فاتورة منتج، ونعرض النتيجة بجملة واضحة.</p><table class=\"lx\"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir=\"ltr\">سعر = 5</code></td><td>1. يخزّن سعر التفاح 5 جنيه.</td></tr><tr><td><code dir=\"ltr\">كمية = 4</code></td><td>2. يخزّن عدد القطع 4.</td></tr><tr><td><code dir=\"ltr\">print(سعر * كمية)</code></td><td>3. يضرب 5 × 4 ويطبع 20.</td></tr><tr><td><code dir=\"ltr\">print(f\"الإجمالي: {سعر * كمية} جنيه\")</code></td><td>4. f-string تكتب المتغيرات داخل {} وتحسب ما بداخلها، فتطبع: الإجمالي: 20 جنيه.</td></tr></table><p><strong>الناتج:</strong> 20، ثم الإجمالي: 20 جنيه</p><h4>input يقرأ من المستخدم</h4><table class=\"lx\"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir=\"ltr\">عدد = int(input(\"كم قطعة؟ \"))</code></td><td>يعرض السؤال وينتظر الكتابة، والقيمة اللي تتكتب تكون نص، فـ int تحوّلها لرقم صحيح.</td></tr><tr><td><code dir=\"ltr\">print(عدد * 5)</code></td><td>يضرب العدد اللي المستخدم كتبه في 5 ويطبع الناتج.</td></tr></table><div class=\"note\">⚠️ input دائماً يرجع نصاً، فلو هتحسب بيه لازم تحوّله بـ int أو float.</div>",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "ماذا ترجع input() دايماً؟",
+          "o": [
+            "رقم",
+            "نص",
+            "bool",
+            "None"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "كيف نحوّل \"5\" لرقم صحيح؟",
+          "o": [
+            "float(\"5\")",
+            "int(\"5\")",
+            "str(5)",
+            "bool(\"5\")"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تطبع f\"مجموع {2+3}\"؟",
+          "o": [
+            "مجموع 2+3",
+            "مجموع 5",
+            "مجموع {2+3}",
+            "خطأ"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي 7 // 2؟",
+          "o": [
+            "3.5",
+            "3",
+            "4",
+            "1"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي 2 ** 3؟",
+          "o": [
+            "6",
+            "5",
+            "8",
+            "9"
+          ],
+          "a": 2
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يحدث لو كتب المستخدم حروف في int(input())؟",
+          "o": [
+            "يطبع صفر",
+            "ValueError يوقف البرنامج لو ما اتعالجش",
+            "يتجاهل الحروف",
+            "يحول الحروف لأرقام"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني :.2f في f-string؟",
+          "o": [
+            "رقمين عشريين",
+            "حرفين",
+            "الرقم اثنين",
+            "تنسيق نص"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما الفرق بين / و //؟",
+          "o": [
+            "لا فرق",
+            "/ قسمة عادية و // قسمة صحيحة",
+            "/ للنص و // للرقم",
+            "// أسرع فقط"
+          ],
+          "a": 1
+        }
+      ],
+      "altQuestions": [
+        {
+          "type": "mcq",
+          "q": "ماذا ترجع input() دايماً؟",
+          "o": [
+            "رقم",
+            "نص",
+            "bool",
+            "None"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "كيف نحوّل \"5\" لرقم صحيح؟",
+          "o": [
+            "float(\"5\")",
+            "int(\"5\")",
+            "str(5)",
+            "bool(\"5\")"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تطبع f\"مجموع {2+3}\"؟",
+          "o": [
+            "مجموع 2+3",
+            "مجموع 5",
+            "مجموع {2+3}",
+            "خطأ"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي 7 // 2؟",
+          "o": [
+            "3.5",
+            "3",
+            "4",
+            "1"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي 2 ** 3؟",
+          "o": [
+            "6",
+            "5",
+            "8",
+            "9"
+          ],
+          "a": 2
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يحدث لو كتب المستخدم حروف في int(input())؟",
+          "o": [
+            "يطبع صفر",
+            "ValueError يوقف البرنامج لو ما اتعالجش",
+            "يتجاهل الحروف",
+            "يحول الحروف لأرقام"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني :.2f في f-string؟",
+          "o": [
+            "رقمين عشريين",
+            "حرفين",
+            "الرقم اثنين",
+            "تنسيق نص"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما الفرق بين / و //؟",
+          "o": [
+            "لا فرق",
+            "/ قسمة عادية و // قسمة صحيحة",
+            "/ للنص و // للرقم",
+            "// أسرع فقط"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "title": "5. الشروط والمنطق",
+      "explanation": "<h3>الشروط: هل الرصيد يكفي؟</h3><p>قبل ما نسمح بالشراء، نتأكد أن الرصيد يكفي.</p><table class=\"lx\"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir=\"ltr\">رصيد = 80</code></td><td>1. يخزّن الرصيد 80.</td></tr><tr><td><code dir=\"ltr\">if رصيد &gt;= 50:</code></td><td>2. يسأل: هل الرصيد 50 أو أكتر؟ 80 أكبر، فالإجابة نعم، فيدخل داخل الشرط.</td></tr><tr><td><code dir=\"ltr\">    print(\"تقدر تشتري\")</code></td><td>3. ينفّذ هذا السطر لأن الشرط تحقق. لاحظ المسافة قبل print، وهي تحدد أن السطر داخل الشرط.</td></tr><tr><td><code dir=\"ltr\">elif رصيد &gt;= 20:</code></td><td>4. لو الشرط الأول ما تحققش، يجرب هذا الشرط.</td></tr><tr><td><code dir=\"ltr\">    print(\"رصيد قليل\")</code></td><td>5. ينفّذ لو تحقق الشرط الثاني فقط.</td></tr><tr><td><code dir=\"ltr\">else:</code></td><td>6. لو ما تحقق أي شرط، ينفذ الكود ده.</td></tr><tr><td><code dir=\"ltr\">    print(\"الرصيد لا يكفي\")</code></td><td>7. يطبع الرسالة في الحالة دي.</td></tr></table><p><strong>الناتج:</strong> تقدر تشتري</p><div class=\"note\">⚠️ Python تعتمد على المسافات في بداية السطر لتحديد داخل الشرط. لو اختلفت المسافات يظهر خطأ.</div>",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "ماذا يحدث لو الشرط في if صحيح؟",
+          "o": [
+            "ينفذ الكود اللي تحته",
+            "يتخطى الكود",
+            "يتوقف البرنامج",
+            "يطبع خطأ"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما وظيفة elif؟",
+          "o": [
+            "شرط إضافي لو الشرط اللي قبله غلط",
+            "تكرار الكود",
+            "تعريف دالة",
+            "حذف الشرط"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما الخطأ في: if x > 5 بدون نقطتين؟",
+          "o": [
+            "لا يوجد خطأ",
+            "ينقصه : في آخر السطر",
+            "ينقصه ;",
+            "ينقصه ()"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي True and False؟",
+          "o": [
+            "True",
+            "False",
+            "None",
+            "خطأ"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي False or True؟",
+          "o": [
+            "False",
+            "True",
+            "None",
+            "خطأ"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي 'a' in 'abc'؟",
+          "o": [
+            "False",
+            "True",
+            "خطأ",
+            "'a'"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني 5 = 5 في شرط if؟",
+          "o": [
+            "مقارنة صحيحة",
+            "خطأ في الكود، المقارنة بـ ==",
+            "تخزين الرقم",
+            "تكرار"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما نتيجة not (5 > 3)؟",
+          "o": [
+            "True",
+            "False",
+            "None",
+            "خطأ"
+          ],
+          "a": 1
+        }
+      ],
+      "altQuestions": [
+        {
+          "type": "mcq",
+          "q": "ماذا يحدث لو الشرط في if صحيح؟",
+          "o": [
+            "ينفذ الكود اللي تحته",
+            "يتخطى الكود",
+            "يتوقف البرنامج",
+            "يطبع خطأ"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما وظيفة elif؟",
+          "o": [
+            "شرط إضافي لو الشرط اللي قبله غلط",
+            "تكرار الكود",
+            "تعريف دالة",
+            "حذف الشرط"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما الخطأ في: if x > 5 بدون نقطتين؟",
+          "o": [
+            "لا يوجد خطأ",
+            "ينقصه : في آخر السطر",
+            "ينقصه ;",
+            "ينقصه ()"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي True and False؟",
+          "o": [
+            "True",
+            "False",
+            "None",
+            "خطأ"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي False or True؟",
+          "o": [
+            "False",
+            "True",
+            "None",
+            "خطأ"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي 'a' in 'abc'؟",
+          "o": [
+            "False",
+            "True",
+            "خطأ",
+            "'a'"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني 5 = 5 في شرط if؟",
+          "o": [
+            "مقارنة صحيحة",
+            "خطأ في الكود، المقارنة بـ ==",
+            "تخزين الرقم",
+            "تكرار"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما نتيجة not (5 > 3)؟",
+          "o": [
+            "True",
+            "False",
+            "None",
+            "خطأ"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "title": "6. الحلقات",
+      "explanation": "<h3>الحلقات: مجموع الأسعار</h3><p>عندنا أسعار ثلاثة منتجات، ونجمعها كلها بحلقة.</p><table class=\"lx\"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir=\"ltr\">أسعار = [5, 3, 10]</code></td><td>1. يخزّن قائمة الأسعار: 5 و3 و10.</td></tr><tr><td><code dir=\"ltr\">مجموع = 0</code></td><td>2. يبدأ المجموع من صفر.</td></tr><tr><td><code dir=\"ltr\">for س in أسعار:</code></td><td>3. يمر على كل سعر في القائمة واحد بعد الآخر، وفي كل دورة س تأخذ سعر المنتج الحالي.</td></tr><tr><td><code dir=\"ltr\">    مجموع += س</code></td><td>4. يضيف السعر الحالي إلى المجموع. الدورة الأولى 0+5، ثم 5+3، ثم 8+10.</td></tr><tr><td><code dir=\"ltr\">print(مجموع)</code></td><td>5. بعد انتهاء الحلقة يطبع المجموع النهائي.</td></tr></table><p><strong>الناتج:</strong> 18</p><h4>range: تكرار بعدد محدد</h4><table class=\"lx\"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir=\"ltr\">for i in range(3):</code></td><td>range(3) تعطي الأرقام 0 و1 و2، فالحلقة تتكرر 3 مرات.</td></tr><tr><td><code dir=\"ltr\">    print(i)</code></td><td>يطبع كل رقم في دورته.</td></tr></table><p><strong>الناتج:</strong> 0 ثم 1 ثم 2</p>",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "كم مرة تتكرر for i in range(3)؟",
+          "o": [
+            "2",
+            "3",
+            "4",
+            "لانهائي"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما أول قيمة لـ i في range(1, 4)؟",
+          "o": [
+            "0",
+            "1",
+            "3",
+            "4"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي range(0, 10, 2) من القيم؟",
+          "o": [
+            "0 1 2 3",
+            "0 2 4 6 8",
+            "2 4 6 8 10",
+            "0 10 2"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني break؟",
+          "o": [
+            "توقف الحلقة فوراً",
+            "تخطَّ الدورة",
+            "تكرار الحلقة",
+            "تعريف متغير"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني continue؟",
+          "o": [
+            "توقف الحلقة فوراً",
+            "تخطَّ الدورة الحالية وكمل",
+            "حذف المتغير",
+            "طباعة الرقم"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي enumerate؟",
+          "o": [
+            "الرقم والعنصر مع بعض",
+            "العناصر فقط",
+            "عدد العناصر",
+            "الترتيب العكسي"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما الذي يوقف while؟",
+          "o": [
+            "الشرط يبقى False",
+            "الشرط يبقى True",
+            "البرنامج ينتهي دائماً",
+            "لا شيء"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "كم عنصر تولّده range(5)؟",
+          "o": [
+            "4",
+            "5",
+            "6",
+            "0"
+          ],
+          "a": 1
+        }
+      ],
+      "altQuestions": [
+        {
+          "type": "mcq",
+          "q": "كم مرة تتكرر for i in range(3)؟",
+          "o": [
+            "2",
+            "3",
+            "4",
+            "لانهائي"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما أول قيمة لـ i في range(1, 4)؟",
+          "o": [
+            "0",
+            "1",
+            "3",
+            "4"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي range(0, 10, 2) من القيم؟",
+          "o": [
+            "0 1 2 3",
+            "0 2 4 6 8",
+            "2 4 6 8 10",
+            "0 10 2"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني break؟",
+          "o": [
+            "توقف الحلقة فوراً",
+            "تخطَّ الدورة",
+            "تكرار الحلقة",
+            "تعريف متغير"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني continue؟",
+          "o": [
+            "توقف الحلقة فوراً",
+            "تخطَّ الدورة الحالية وكمل",
+            "حذف المتغير",
+            "طباعة الرقم"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي enumerate؟",
+          "o": [
+            "الرقم والعنصر مع بعض",
+            "العناصر فقط",
+            "عدد العناصر",
+            "الترتيب العكسي"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما الذي يوقف while؟",
+          "o": [
+            "الشرط يبقى False",
+            "الشرط يبقى True",
+            "البرنامج ينتهي دائماً",
+            "لا شيء"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "كم عنصر تولّده range(5)؟",
+          "o": [
+            "4",
+            "5",
+            "6",
+            "0"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "title": "7. القوائم List",
+      "explanation": "<h3>القوائم List</h3><p>نخزّن أسماء المنتجات في قائمة، ونضيف ونحذف منها.</p><table class=\"lx\"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir=\"ltr\">منتجات = [\"تفاح\", \"خبز\", \"لبن\"]</code></td><td>1. ينشئ قائمة بثلاثة منتجات، ترقيمها 0 و1 و2.</td></tr><tr><td><code dir=\"ltr\">print(منتجات[0])</code></td><td>2. يطبع العنصر رقم 0، وهو تفاح.</td></tr><tr><td><code dir=\"ltr\">منتجات.append(\"أرز\")</code></td><td>3. يضيف أرز في آخر القائمة.</td></tr><tr><td><code dir=\"ltr\">منتجات.remove(\"خبز\")</code></td><td>4. يحذف أول ظهور للخبز من القائمة.</td></tr><tr><td><code dir=\"ltr\">print(len(منتجات))</code></td><td>5. يطبع عدد العناصر الحالي، وهو 3.</td></tr><tr><td><code dir=\"ltr\">print(منتجات)</code></td><td>6. يطبع القائمة كاملة بالشكل الحالي.</td></tr></table><p><strong>الناتج:</strong> تفاح، ثم 3، ثم ['تفاح', 'لبن', 'أرز']</p><div class=\"tip\">💡 لو عايز تعرف مكان عنصر، استخدم منتجات.index(\"لبن\").</div>",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "ما أول عنصر في [\"a\", \"b\"]؟",
+          "o": [
+            "b",
+            "a",
+            "\"a\"",
+            "0"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي len([1, 2, 3, 4])؟",
+          "o": [
+            "3",
+            "4",
+            "5",
+            "1"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما الدالة اللي تضيف عنصر في آخر القائمة؟",
+          "o": [
+            "add()",
+            "append()",
+            "push()",
+            "insert_end()"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي [1, 2, 3, 4][1:3]؟",
+          "o": [
+            "[1, 2]",
+            "[2, 3]",
+            "[1, 2, 3]",
+            "[2, 3, 4]"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يعني الفهرس -1؟",
+          "o": [
+            "أول عنصر",
+            "آخر عنصر",
+            "خطأ",
+            "عنصر محذوف"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "هل تقدر تغيّر عنصر في القائمة بعد إنشائها؟",
+          "o": [
+            "لا أبداً",
+            "نعم، بالفهرس",
+            "فقط إذا كانت أرقام",
+            "فقط داخل الدوال"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تفعل pop()؟",
+          "o": [
+            "تحذف الأخير وترجعه",
+            "تضيف في الأول",
+            "ترتب القائمة",
+            "تنسخ القائمة"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي [3, 1, 2] بعد sort()؟",
+          "o": [
+            "[3, 1, 2]",
+            "[1, 2, 3]",
+            "[3, 2, 1]",
+            "[1, 3, 2]"
+          ],
+          "a": 1
+        }
+      ],
+      "altQuestions": [
+        {
+          "type": "mcq",
+          "q": "ما أول عنصر في [\"a\", \"b\"]؟",
+          "o": [
+            "b",
+            "a",
+            "\"a\"",
+            "0"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي len([1, 2, 3, 4])؟",
+          "o": [
+            "3",
+            "4",
+            "5",
+            "1"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما الدالة اللي تضيف عنصر في آخر القائمة؟",
+          "o": [
+            "add()",
+            "append()",
+            "push()",
+            "insert_end()"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي [1, 2, 3, 4][1:3]؟",
+          "o": [
+            "[1, 2]",
+            "[2, 3]",
+            "[1, 2, 3]",
+            "[2, 3, 4]"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يعني الفهرس -1؟",
+          "o": [
+            "أول عنصر",
+            "آخر عنصر",
+            "خطأ",
+            "عنصر محذوف"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "هل تقدر تغيّر عنصر في القائمة بعد إنشائها؟",
+          "o": [
+            "لا أبداً",
+            "نعم، بالفهرس",
+            "فقط إذا كانت أرقام",
+            "فقط داخل الدوال"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تفعل pop()؟",
+          "o": [
+            "تحذف الأخير وترجعه",
+            "تضيف في الأول",
+            "ترتب القائمة",
+            "تنسخ القائمة"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي [3, 1, 2] بعد sort()؟",
+          "o": [
+            "[3, 1, 2]",
+            "[1, 2, 3]",
+            "[3, 2, 1]",
+            "[1, 3, 2]"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "title": "8. الـ Tuple والـ Set",
+      "explanation": "<h3>Tuple وSet</h3><p>Tuple قائمة ثابتة، وSet مجموعة بدون تكرار.</p><table class=\"lx\"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir=\"ltr\">نقطة = (10, 20)</code></td><td>1. ينشئ Tuple ثابت بين الأقواس، ما ينفعش يتغير بعد إنشائه.</td></tr><tr><td><code dir=\"ltr\">print(نقطة[0])</code></td><td>2. يطبع 10 لأن الوصول للعناصر كالقائمة.</td></tr><tr><td><code dir=\"ltr\">أنواع = {\"تفاح\", \"تفاح\", \"خبز\"}</code></td><td>3. Set بين الأقواس المعقوفة، وبيشيل التكرار تلقائياً، فيبقى فيه تفاح وخبز بس.</td></tr><tr><td><code dir=\"ltr\">print(len(أنواع))</code></td><td>4. يطبع 2 لأن التكرار اتشال.</td></tr></table><p><strong>الناتج:</strong> 10، ثم 2</p><div class=\"note\">⚠️ Set لا يحافظ على الترتيب، فلو الترتيب مهم استخدم list.</div>",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "ما الفرق الأساسي بين list و tuple؟",
+          "o": [
+            "الـ tuple يمكن تغييره",
+            "الـ list ثابتة",
+            "الـ tuple ما ينفعش تغيّرها بعد إنشائها",
+            "لا فرق"
+          ],
+          "a": 2
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي len((1, 2, 3))؟",
+          "o": [
+            "1",
+            "2",
+            "3",
+            "خطأ"
+          ],
+          "a": 2
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي {1, 2, 2, 3}؟",
+          "o": [
+            "{1, 2, 2, 3}",
+            "{1, 2, 3}",
+            "[1, 2, 3]",
+            "(1, 2, 3)"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما الدالة اللي تضيف عنصر لـ set؟",
+          "o": [
+            "append",
+            "add",
+            "push",
+            "insert"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يحدث لو أضفت قيمة موجودة في set؟",
+          "o": [
+            "تتكرر",
+            "تتجاهل ولا تتكرر",
+            "يحدث خطأ",
+            "تتحول لقائمة"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما الفائدة الأساسية من set؟",
+          "o": [
+            "إزالة التكرار بسرعة وفحص وجود العنصر",
+            "ترتيب القيم",
+            "تغيير نوع البيانات",
+            "حفظ الملفات"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي (5,)[0]؟",
+          "o": [
+            "(5,)",
+            "5",
+            "خطأ",
+            "None"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "لو تحتاج بيانات ثابتة لا تتغير، أي نوع تختار؟",
+          "o": [
+            "list",
+            "tuple",
+            "dict",
+            "set"
+          ],
+          "a": 1
+        }
+      ],
+      "altQuestions": [
+        {
+          "type": "mcq",
+          "q": "ما الفرق الأساسي بين list و tuple؟",
+          "o": [
+            "الـ tuple يمكن تغييره",
+            "الـ list ثابتة",
+            "الـ tuple ما ينفعش تغيّرها بعد إنشائها",
+            "لا فرق"
+          ],
+          "a": 2
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي len((1, 2, 3))؟",
+          "o": [
+            "1",
+            "2",
+            "3",
+            "خطأ"
+          ],
+          "a": 2
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي {1, 2, 2, 3}؟",
+          "o": [
+            "{1, 2, 2, 3}",
+            "{1, 2, 3}",
+            "[1, 2, 3]",
+            "(1, 2, 3)"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما الدالة اللي تضيف عنصر لـ set؟",
+          "o": [
+            "append",
+            "add",
+            "push",
+            "insert"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يحدث لو أضفت قيمة موجودة في set؟",
+          "o": [
+            "تتكرر",
+            "تتجاهل ولا تتكرر",
+            "يحدث خطأ",
+            "تتحول لقائمة"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما الفائدة الأساسية من set؟",
+          "o": [
+            "إزالة التكرار بسرعة وفحص وجود العنصر",
+            "ترتيب القيم",
+            "تغيير نوع البيانات",
+            "حفظ الملفات"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي (5,)[0]؟",
+          "o": [
+            "(5,)",
+            "5",
+            "خطأ",
+            "None"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "لو تحتاج بيانات ثابتة لا تتغير، أي نوع تختار؟",
+          "o": [
+            "list",
+            "tuple",
+            "dict",
+            "set"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "title": "9. القواميس Dictionary",
+      "explanation": "<h3>القواميس Dictionary</h3><p>نمثل المنتج بقاموس فيه مفتاح ومعه قيمة.</p><table class=\"lx\"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir=\"ltr\">منتج = {\"الاسم\": \"تفاح\", \"السعر\": 5}</code></td><td>1. ينشئ قاموساً فيه مفتاحان: الاسم وقيمته تفاح، والسعر وقيمته 5.</td></tr><tr><td><code dir=\"ltr\">print(منتج[\"الاسم\"])</code></td><td>2. يطبع قيمة المفتاح الاسم، وهي تفاح.</td></tr><tr><td><code dir=\"ltr\">print(منتج.get(\"الخصم\", 0))</code></td><td>3. المفتاح الخصم غير موجود، فـ get ترجع القيمة الاحتياطية 0.</td></tr><tr><td><code dir=\"ltr\">منتج[\"السعر\"] = 6</code></td><td>4. يغيّر قيمة السعر إلى 6.</td></tr><tr><td><code dir=\"ltr\">for مفتاح, قيمة in منتج.items():</code></td><td>5. يمر على كل مفتاح مع قيمته.</td></tr><tr><td><code dir=\"ltr\">    print(مفتاح, قيمة)</code></td><td>6. يطبع كل زوج: الاسم تفاح، ثم السعر 6.</td></tr></table><p><strong>الناتج:</strong> تفاح، ثم 0، ثم الاسم تفاح والسعر 6</p><div class=\"note\">⚠️ لو استخدمت منتج[\"الخصم\"] والمفتاح غير موجود يظهر خطأ KeyError. استخدم get لتجنّب ذلك.</div>",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "ما الذي يخزنه القاموس؟",
+          "o": [
+            "مفاتيح وقيم",
+            "أرقام فقط",
+            "دوال فقط",
+            "ملفات"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي {\"a\": 1}[\"a\"]؟",
+          "o": [
+            "\"a\"",
+            "1",
+            "a",
+            "خطأ"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا ترجع get(\"x\", 0) لو المفتاح x مش موجود؟",
+          "o": [
+            "خطأ KeyError",
+            "0",
+            "None دائماً",
+            "\"x\""
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "كيف تضيف مفتاح جديد لقاموس d؟",
+          "o": [
+            "d.add(\"k\", 1)",
+            "d[\"k\"] = 1",
+            "d.push(\"k\")",
+            "d = \"k\" + 1"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا ترجع keys()؟",
+          "o": [
+            "كل القيم",
+            "كل المفاتيح",
+            "عدد العناصر",
+            "أول عنصر"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "هل يتكرر المفتاح الواحد في القاموس؟",
+          "o": [
+            "لا، الجديد يحل محل القديم",
+            "نعم دائماً",
+            "فقط إذا اختلفت القيمة",
+            "يحدث خطأ دائماً"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تفعل del d[\"k\"]؟",
+          "o": [
+            "تحذف المفتاح k وقيمته",
+            "تعرض القيمة",
+            "تنسخ القاموس",
+            "تغيّر نوع القيمة"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "كيف تمر على المفتاح والقيمة مع بعض؟",
+          "o": [
+            "for x in d",
+            "for k, v in d.items()",
+            "for d.values()",
+            "for k in d.keys:"
+          ],
+          "a": 1
+        }
+      ],
+      "altQuestions": [
+        {
+          "type": "mcq",
+          "q": "ما الذي يخزنه القاموس؟",
+          "o": [
+            "مفاتيح وقيم",
+            "أرقام فقط",
+            "دوال فقط",
+            "ملفات"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي {\"a\": 1}[\"a\"]؟",
+          "o": [
+            "\"a\"",
+            "1",
+            "a",
+            "خطأ"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا ترجع get(\"x\", 0) لو المفتاح x مش موجود؟",
+          "o": [
+            "خطأ KeyError",
+            "0",
+            "None دائماً",
+            "\"x\""
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "كيف تضيف مفتاح جديد لقاموس d؟",
+          "o": [
+            "d.add(\"k\", 1)",
+            "d[\"k\"] = 1",
+            "d.push(\"k\")",
+            "d = \"k\" + 1"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا ترجع keys()؟",
+          "o": [
+            "كل القيم",
+            "كل المفاتيح",
+            "عدد العناصر",
+            "أول عنصر"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "هل يتكرر المفتاح الواحد في القاموس؟",
+          "o": [
+            "لا، الجديد يحل محل القديم",
+            "نعم دائماً",
+            "فقط إذا اختلفت القيمة",
+            "يحدث خطأ دائماً"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تفعل del d[\"k\"]؟",
+          "o": [
+            "تحذف المفتاح k وقيمته",
+            "تعرض القيمة",
+            "تنسخ القاموس",
+            "تغيّر نوع القيمة"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "كيف تمر على المفتاح والقيمة مع بعض؟",
+          "o": [
+            "for x in d",
+            "for k, v in d.items()",
+            "for d.values()",
+            "for k in d.keys:"
+          ],
+          "a": 1
+        }
+      ]
+    },
+    {
+      "title": "10. الدوال Functions",
+      "explanation": "<h3>الدوال Functions</h3><p>نكتب دالة تحسب ثمن منتج حسب الكمية.</p><table class=\"lx\"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir=\"ltr\">def احسب_الثمن(سعر, كمية=1):</code></td><td>1. يعرّف دالة اسمها احسب_الثمن. الكمية لها قيمة افتراضية 1 لو ما تبعتش.</td></tr><tr><td><code dir=\"ltr\">    return سعر * كمية</code></td><td>2. يضرب السعر في الكمية، ويرجع الناتج لمن استدعى الدالة.</td></tr><tr><td><code dir=\"ltr\">print(احسب_الثمن(5, 4))</code></td><td>3. يستدعي الدالة بالسعر 5 والكمية 4، فتحسب 20 ويطبعها.</td></tr><tr><td><code dir=\"ltr\">print(احسب_الثمن(5))</code></td><td>4. ما بعتش كمية، فتأخذ القيمة الافتراضية 1، وتطبع 5.</td></tr></table><p><strong>الناتج:</strong> 20، ثم 5</p><div class=\"note\">⚠️ لو نسيت return، الدالة ترجع None.</div>",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "ما الكلمة اللي تبدأ بيها تعريف الدالة؟",
+          "o": [
+            "function",
+            "def",
+            "func",
+            "define"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا ترجع الدالة لو مفيش return؟",
+          "o": [
+            "0",
+            "None",
+            "الاسم",
+            "خطأ دائماً"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تطبع print(تحية()) في المثال؟",
+          "o": [
+            "أهلاً صديقي",
+            "تحية",
+            "خطأ",
+            "لا شيء"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني return؟",
+          "o": [
+            "ترجع قيمة من الدالة",
+            "تطبع النص",
+            "تحذف الدالة",
+            "تكرر الدالة"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما فائدة الدوال؟",
+          "o": [
+            "إعادة استخدام الكود وتنظيمه",
+            "تغيير نوع المتغير",
+            "تسريع الشاشة",
+            "حذف الملفات"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "أي تعريف صحيح؟",
+          "o": [
+            "def add(a, b): return a + b",
+            "function add(a, b) { return a + b }",
+            "add = def(a, b)",
+            "def add a b"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يحدث لو حاولت تستخدم متغير جوه الدالة من برا؟",
+          "o": [
+            "يتطبع عادي",
+            "خطأ NameError لأن المتغير داخل نطاق الدالة",
+            "يتحول لرقم",
+            "يتحذف تلقائياً"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما معنى المعامل الافتراضي؟",
+          "o": [
+            "قيمة تُستخدم لو مش هتتبعت",
+            "معامل ممنوع",
+            "دالة داخل دالة",
+            "خطأ في الكود"
+          ],
+          "a": 0
+        }
+      ],
+      "altQuestions": [
+        {
+          "type": "mcq",
+          "q": "ما الكلمة اللي تبدأ بيها تعريف الدالة؟",
+          "o": [
+            "function",
+            "def",
+            "func",
+            "define"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا ترجع الدالة لو مفيش return؟",
+          "o": [
+            "0",
+            "None",
+            "الاسم",
+            "خطأ دائماً"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تطبع print(تحية()) في المثال؟",
+          "o": [
+            "أهلاً صديقي",
+            "تحية",
+            "خطأ",
+            "لا شيء"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني return؟",
+          "o": [
+            "ترجع قيمة من الدالة",
+            "تطبع النص",
+            "تحذف الدالة",
+            "تكرر الدالة"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما فائدة الدوال؟",
+          "o": [
+            "إعادة استخدام الكود وتنظيمه",
+            "تغيير نوع المتغير",
+            "تسريع الشاشة",
+            "حذف الملفات"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "أي تعريف صحيح؟",
+          "o": [
+            "def add(a, b): return a + b",
+            "function add(a, b) { return a + b }",
+            "add = def(a, b)",
+            "def add a b"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يحدث لو حاولت تستخدم متغير جوه الدالة من برا؟",
+          "o": [
+            "يتطبع عادي",
+            "خطأ NameError لأن المتغير داخل نطاق الدالة",
+            "يتحول لرقم",
+            "يتحذف تلقائياً"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما معنى المعامل الافتراضي؟",
+          "o": [
+            "قيمة تُستخدم لو مش هتتبعت",
+            "معامل ممنوع",
+            "دالة داخل دالة",
+            "خطأ في الكود"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "title": "11. الدوال المتقدمة وlambda والـ Comprehension",
+      "explanation": "<h3>lambda وList Comprehension</h3><p>نكتب دوال قصيرة، ونحوّل قائمة أسعار بسطر واحد.</p><table class=\"lx\"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir=\"ltr\">مربع = lambda س: س * س</code></td><td>1. دالة قصيرة بدون اسم في سطر واحد، تربع الرقم.</td></tr><tr><td><code dir=\"ltr\">print(مربع(4))</code></td><td>2. يربع 4 ويطبع 16.</td></tr><tr><td><code dir=\"ltr\">أسعار = [5, 3, 10]</code></td><td>3. قائمة أسعار.</td></tr><tr><td><code dir=\"ltr\">print([س * 2 for س in أسعار])</code></td><td>4. يمر على كل سعر، ويضربه في 2، ويجمع النتائج في قائمة جديدة.</td></tr><tr><td><code dir=\"ltr\">print([س for س in أسعار if س &gt; 4])</code></td><td>5. يمر على الأسعار، ويحتفظ بالتي أكبر من 4 فقط.</td></tr></table><p><strong>الناتج:</strong> 16، ثم [10, 6, 20]، ثم [5, 10]</p>",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي (lambda x: x + 1)(4)؟",
+          "o": [
+            "4",
+            "5",
+            "x + 1",
+            "خطأ"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي [x * 2 for x in [1, 2]]؟",
+          "o": [
+            "[1, 2]",
+            "[2, 4]",
+            "[1, 4]",
+            "[2, 2]"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي [x for x in range(6) if x > 3]؟",
+          "o": [
+            "[4, 5]",
+            "[0, 1, 2]",
+            "[3, 4, 5]",
+            "[4]"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي list(filter(lambda x: x > 2, [1, 3, 5]))؟",
+          "o": [
+            "[1, 3, 5]",
+            "[3, 5]",
+            "[1]",
+            "[5]"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يعني *args في تعريف الدالة؟",
+          "o": [
+            "عدد غير محدد من المعاملات كـ tuple",
+            "معامل ضروري",
+            "نجمة للطباعة",
+            "حذف المعاملات"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يعني **kwargs؟",
+          "o": [
+            "معاملات بأسماء كـ dict",
+            "عدد ثابت من القيم",
+            "قائمة مرتبة",
+            "خطأ"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي len([i for i in range(4)])؟",
+          "o": [
+            "3",
+            "4",
+            "5",
+            "0"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما الفرق بين map و filter؟",
+          "o": [
+            "map تحول كل عنصر، و filter تختار العناصر اللي تحقق شرط",
+            "لا فرق",
+            "filter تحول كل عنصر",
+            "map تحذف العناصر"
+          ],
+          "a": 0
+        }
+      ],
+      "altQuestions": [
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي (lambda x: x + 1)(4)؟",
+          "o": [
+            "4",
+            "5",
+            "x + 1",
+            "خطأ"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي [x * 2 for x in [1, 2]]؟",
+          "o": [
+            "[1, 2]",
+            "[2, 4]",
+            "[1, 4]",
+            "[2, 2]"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي [x for x in range(6) if x > 3]؟",
+          "o": [
+            "[4, 5]",
+            "[0, 1, 2]",
+            "[3, 4, 5]",
+            "[4]"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي list(filter(lambda x: x > 2, [1, 3, 5]))؟",
+          "o": [
+            "[1, 3, 5]",
+            "[3, 5]",
+            "[1]",
+            "[5]"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يعني *args في تعريف الدالة؟",
+          "o": [
+            "عدد غير محدد من المعاملات كـ tuple",
+            "معامل ضروري",
+            "نجمة للطباعة",
+            "حذف المعاملات"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يعني **kwargs؟",
+          "o": [
+            "معاملات بأسماء كـ dict",
+            "عدد ثابت من القيم",
+            "قائمة مرتبة",
+            "خطأ"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي len([i for i in range(4)])؟",
+          "o": [
+            "3",
+            "4",
+            "5",
+            "0"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما الفرق بين map و filter؟",
+          "o": [
+            "map تحول كل عنصر، و filter تختار العناصر اللي تحقق شرط",
+            "لا فرق",
+            "filter تحول كل عنصر",
+            "map تحذف العناصر"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "title": "12. الملفات File I/O",
+      "explanation": "<h3>قراءة وكتابة الملفات</h3><p>نحفظ فاتورة الكشك في ملف نصي، ونقرأها.</p><table class=\"lx\"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir=\"ltr\">with open(\"فاتورة.txt\", \"w\", encoding=\"utf-8\") as f:</code></td><td>1. يفتح الملف للكتابة. w تمسح المحتوى القديم، وencoding يحفظ الحروف العربية صح.</td></tr><tr><td><code dir=\"ltr\">    f.write(\"تفاح 5\\n\")</code></td><td>2. يكتب السطر تفاح 5 في الملف، و\\n تنزل سطر جديد.</td></tr><tr><td><code dir=\"ltr\">with open(\"فاتورة.txt\", \"r\", encoding=\"utf-8\") as f:</code></td><td>3. يفتح الملف للقراءة، وأمر with يقفله تلقائياً بعد الانتهاء.</td></tr><tr><td><code dir=\"ltr\">    print(f.read())</code></td><td>4. يقرأ محتوى الملف كله ويطبعه.</td></tr></table><p><strong>الناتج:</strong> تفاح 5</p><div class=\"note\">⚠️ وضع a يضيف في آخر الملف دون مسح، أما w فيمسح القديم.</div>",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "ماذا يفعل الوضع \"r\"؟",
+          "o": [
+            "قراءة الملف",
+            "كتابة الملف",
+            "حذف الملف",
+            "إنشاء مجلد"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يفعل الوضع \"w\" لو الملف موجود؟",
+          "o": [
+            "يضيف في الآخر",
+            "يمسح المحتوى القديم ويكتب جديد",
+            "يقرأ الملف",
+            "يرفض الكتابة"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يفعل الوضع \"a\"؟",
+          "o": [
+            "يمسح الملف",
+            "يضيف في آخر الملف",
+            "يقرأ السطر الأول",
+            "يقفل الملف"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما فائدة with؟",
+          "o": [
+            "تقفل الملف تلقائياً بعد الانتهاء",
+            "تسرّع القراءة",
+            "تحول الملف لنص",
+            "تحذف الملف"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا ترجع f.read()؟",
+          "o": [
+            "قائمة بالأسطر",
+            "نص كامل الملف",
+            "رقم",
+            "bool"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما الخطأ المتوقع لو الملف غير موجود وفتحته بوضع r؟",
+          "o": [
+            "FileNotFoundError",
+            "ValueError",
+            "TypeError",
+            "لا يحدث شيء"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تفعل f.write()؟",
+          "o": [
+            "تقرأ الملف",
+            "تكتب نص في الملف",
+            "تحذف سطر",
+            "تغلق الملف"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "لماذا نكتب encoding=\"utf-8\" مع النصوص العربية؟",
+          "o": [
+            "عشان الحروف العربية تتحفظ وتتقرأ صح",
+            "عشان الملف يتضغط",
+            "عشان يسرّع الكتابة",
+            "ما فيش داعي له أبداً"
+          ],
+          "a": 0
+        }
+      ],
+      "altQuestions": [
+        {
+          "type": "mcq",
+          "q": "ماذا يفعل الوضع \"r\"؟",
+          "o": [
+            "قراءة الملف",
+            "كتابة الملف",
+            "حذف الملف",
+            "إنشاء مجلد"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يفعل الوضع \"w\" لو الملف موجود؟",
+          "o": [
+            "يضيف في الآخر",
+            "يمسح المحتوى القديم ويكتب جديد",
+            "يقرأ الملف",
+            "يرفض الكتابة"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يفعل الوضع \"a\"؟",
+          "o": [
+            "يمسح الملف",
+            "يضيف في آخر الملف",
+            "يقرأ السطر الأول",
+            "يقفل الملف"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما فائدة with؟",
+          "o": [
+            "تقفل الملف تلقائياً بعد الانتهاء",
+            "تسرّع القراءة",
+            "تحول الملف لنص",
+            "تحذف الملف"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا ترجع f.read()؟",
+          "o": [
+            "قائمة بالأسطر",
+            "نص كامل الملف",
+            "رقم",
+            "bool"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما الخطأ المتوقع لو الملف غير موجود وفتحته بوضع r؟",
+          "o": [
+            "FileNotFoundError",
+            "ValueError",
+            "TypeError",
+            "لا يحدث شيء"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تفعل f.write()؟",
+          "o": [
+            "تقرأ الملف",
+            "تكتب نص في الملف",
+            "تحذف سطر",
+            "تغلق الملف"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "لماذا نكتب encoding=\"utf-8\" مع النصوص العربية؟",
+          "o": [
+            "عشان الحروف العربية تتحفظ وتتقرأ صح",
+            "عشان الملف يتضغط",
+            "عشان يسرّع الكتابة",
+            "ما فيش داعي له أبداً"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "title": "13. الأخطاء Exceptions",
+      "explanation": "<h3>معالجة الأخطاء</h3><p>لو المستخدم كتب كلام بدل رقم، البرنامج ما يتوقفش.</p><table class=\"lx\"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir=\"ltr\">try:</code></td><td>1. يجرب الكود اللي جواه، وده عشان لو فيه خطأ يتعالج.</td></tr><tr><td><code dir=\"ltr\">    كمية = int(\"أربعة\")</code></td><td>2. الكلمة أربعة ما ينفعش تتحول لرقم، فيحدث خطأ ValueError.</td></tr><tr><td><code dir=\"ltr\">except ValueError:</code></td><td>3. يلقط خطأ من نوع ValueError بدل ما البرنامج يتوقف.</td></tr><tr><td><code dir=\"ltr\">    print(\"اكتب رقماً\")</code></td><td>4. يطبع الرسالة اكتب رقماً.</td></tr><tr><td><code dir=\"ltr\">finally:</code></td><td>5. الجزء ده ينفذ دائماً، سواء حصل خطأ أو لا.</td></tr><tr><td><code dir=\"ltr\">    print(\"انتهى الفحص\")</code></td><td>6. يطبع انتهى الفحص.</td></tr></table><p><strong>الناتج:</strong> اكتب رقماً، ثم انتهى الفحص</p><div class=\"tip\">💡 امسك نوع الخطأ المحدد، ولا تكتب except فارغاً لأنه يخفي كل الأخطاء.</div>",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "ما وظيفة try و except؟",
+          "o": [
+            "التعامل مع الخطأ من غير ما البرنامج يتوقف",
+            "تكرار الكود",
+            "تعريف دالة",
+            "حذف الملف"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما الخطأ اللي يحصل لو كتب المستخدم حروف في int؟",
+          "o": [
+            "ValueError",
+            "IndexError",
+            "SyntaxError",
+            "NameError"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما الكتلة اللي بتتنفذ دايماً سواء حصل خطأ أو لأ؟",
+          "o": [
+            "else",
+            "finally",
+            "except",
+            "raise"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تفعل raise؟",
+          "o": [
+            "ترفع خطأ بنفسك",
+            "تطبع النتيجة",
+            "تحذف الدالة",
+            "تكرر الكود"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يحدث لو قسمت على صفر؟",
+          "o": [
+            "ZeroDivisionError",
+            "النتيجة صفر",
+            "خطأ في الطباعة",
+            "لا يحدث شيء"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "متى تنفذ كتلة else في try؟",
+          "o": [
+            "لو حصل خطأ",
+            "لو ما حصلش خطأ",
+            "دائماً",
+            "أبداً"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما الخطأ في استخدام except بدون تحديد نوع الخطأ؟",
+          "o": [
+            "لا يوجد خطأ",
+            "يخفي أخطاء غير متوقعة ويصعّب الإصلاح",
+            "يسرّع البرنامج",
+            "يحذف الدوال"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يعني SyntaxError؟",
+          "o": [
+            "الكود مكتوب بشكل غلط",
+            "المتغير مش موجود",
+            "الملف مش موجود",
+            "الشبكة مقطوعة"
+          ],
+          "a": 0
+        }
+      ],
+      "altQuestions": [
+        {
+          "type": "mcq",
+          "q": "ما وظيفة try و except؟",
+          "o": [
+            "التعامل مع الخطأ من غير ما البرنامج يتوقف",
+            "تكرار الكود",
+            "تعريف دالة",
+            "حذف الملف"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما الخطأ اللي يحصل لو كتب المستخدم حروف في int؟",
+          "o": [
+            "ValueError",
+            "IndexError",
+            "SyntaxError",
+            "NameError"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما الكتلة اللي بتتنفذ دايماً سواء حصل خطأ أو لأ؟",
+          "o": [
+            "else",
+            "finally",
+            "except",
+            "raise"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تفعل raise؟",
+          "o": [
+            "ترفع خطأ بنفسك",
+            "تطبع النتيجة",
+            "تحذف الدالة",
+            "تكرر الكود"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يحدث لو قسمت على صفر؟",
+          "o": [
+            "ZeroDivisionError",
+            "النتيجة صفر",
+            "خطأ في الطباعة",
+            "لا يحدث شيء"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "متى تنفذ كتلة else في try؟",
+          "o": [
+            "لو حصل خطأ",
+            "لو ما حصلش خطأ",
+            "دائماً",
+            "أبداً"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ما الخطأ في استخدام except بدون تحديد نوع الخطأ؟",
+          "o": [
+            "لا يوجد خطأ",
+            "يخفي أخطاء غير متوقعة ويصعّب الإصلاح",
+            "يسرّع البرنامج",
+            "يحذف الدوال"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يعني SyntaxError؟",
+          "o": [
+            "الكود مكتوب بشكل غلط",
+            "المتغير مش موجود",
+            "الملف مش موجود",
+            "الشبكة مقطوعة"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "title": "14. الوحدات والمكتبات",
+      "explanation": "<h3>استيراد المكتبات</h3><p>المكتبات الجاهزة تعطينا دوال نحتاجها دون أن نكتبها.</p><table class=\"lx\"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir=\"ltr\">import math</code></td><td>1. يحمّل مكتبة math الرياضية كاملة.</td></tr><tr><td><code dir=\"ltr\">print(math.sqrt(16))</code></td><td>2. يحسب الجذر التربيعي لـ 16، ويطبع 4.0.</td></tr><tr><td><code dir=\"ltr\">from math import pi</code></td><td>3. يستورد قيمة pi فقط من المكتبة.</td></tr><tr><td><code dir=\"ltr\">print(round(pi, 2))</code></td><td>4. يقرّب pi لرقمين عشريين ويطبع 3.14.</td></tr></table><p><strong>الناتج:</strong> 4.0، ثم 3.14</p><h4>تثبيت مكتبة خارجية</h4><table class=\"lx\"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir=\"ltr\">pip install requests</code></td><td>يُنفَّذ في الترمينال، ويحمّل مكتبة من الإنترنت لتستخدمها في مشروعك.</td></tr></table><div class=\"note\">⚠️ لا تسمي ملفك باسم مكتبة معروفة مثل math.py، عشان ما يحصلش تعارض.</div>",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "كيف تستورد مكتبة math؟",
+          "o": [
+            "include math",
+            "import math",
+            "using math",
+            "require math"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي math.sqrt(9)؟",
+          "o": [
+            "3",
+            "3.0",
+            "9",
+            "81"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني from random import randint؟",
+          "o": [
+            "تستورد دالة واحدة من المكتبة مباشرة",
+            "تحذف المكتبة",
+            "تكتب مكتبة جديدة",
+            "تشغل الكود عشوائياً"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما الأداة اللي تثبت المكتبات الخارجية؟",
+          "o": [
+            "pip",
+            "npm",
+            "git",
+            "make"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تفعل datetime؟",
+          "o": [
+            "تتعامل مع التاريخ والوقت",
+            "تشغّل الملفات",
+            "ترسم الرسوم",
+            "تتصل بالإنترنت"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "لو عندك ملف utils.py، كيف تستورد منه؟",
+          "o": [
+            "import utils",
+            "from utils import اسم_الدالة",
+            "include utils",
+            "load utils"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني الكلمة as في import؟",
+          "o": [
+            "تعطي المكتبة اسم مستعار",
+            "تحذف المكتبة",
+            "تستورد نسخة قديمة",
+            "لا معنى لها"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما الخطأ المتوقع لو المكتبة مش متثبتة؟",
+          "o": [
+            "ModuleNotFoundError",
+            "SyntaxError",
+            "TypeError",
+            "لا يحدث شيء"
+          ],
+          "a": 0
+        }
+      ],
+      "altQuestions": [
+        {
+          "type": "mcq",
+          "q": "كيف تستورد مكتبة math؟",
+          "o": [
+            "include math",
+            "import math",
+            "using math",
+            "require math"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعطي math.sqrt(9)؟",
+          "o": [
+            "3",
+            "3.0",
+            "9",
+            "81"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني from random import randint؟",
+          "o": [
+            "تستورد دالة واحدة من المكتبة مباشرة",
+            "تحذف المكتبة",
+            "تكتب مكتبة جديدة",
+            "تشغل الكود عشوائياً"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما الأداة اللي تثبت المكتبات الخارجية؟",
+          "o": [
+            "pip",
+            "npm",
+            "git",
+            "make"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تفعل datetime؟",
+          "o": [
+            "تتعامل مع التاريخ والوقت",
+            "تشغّل الملفات",
+            "ترسم الرسوم",
+            "تتصل بالإنترنت"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "لو عندك ملف utils.py، كيف تستورد منه؟",
+          "o": [
+            "import utils",
+            "from utils import اسم_الدالة",
+            "include utils",
+            "load utils"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني الكلمة as في import؟",
+          "o": [
+            "تعطي المكتبة اسم مستعار",
+            "تحذف المكتبة",
+            "تستورد نسخة قديمة",
+            "لا معنى لها"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما الخطأ المتوقع لو المكتبة مش متثبتة؟",
+          "o": [
+            "ModuleNotFoundError",
+            "SyntaxError",
+            "TypeError",
+            "لا يحدث شيء"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "title": "15. البرمجة الكائنية OOP",
+      "explanation": "<h3>الكلاسات والكائنات</h3><p>الكلاس قالب، والكائن نسخة منه ليها بياناتها.</p><table class=\"lx\"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir=\"ltr\">class منتج:</code></td><td>1. يعرّف قالب اسمه منتج، يصف أي منتج.</td></tr><tr><td><code dir=\"ltr\">    def __init__(self, اسم, سعر):</code></td><td>2. دالة خاصة تتنفذ عند إنشاء كل كائن، وself يشير للكائن نفسه.</td></tr><tr><td><code dir=\"ltr\">        self.اسم = اسم</code></td><td>3. يحفظ الاسم داخل الكائن.</td></tr><tr><td><code dir=\"ltr\">        self.سعر = سعر</code></td><td>4. يحفظ السعر داخل الكائن.</td></tr><tr><td><code dir=\"ltr\">    def وصف(self):</code></td><td>5. دالة داخل الكلاس تعمل على الكائن.</td></tr><tr><td><code dir=\"ltr\">        return f\"{self.اسم} بسعر {self.سعر} جنيه\"</code></td><td>6. ترجع نصاً فيه الاسم والسعر.</td></tr><tr><td><code dir=\"ltr\">تفاح = منتج(\"تفاح\", 5)</code></td><td>7. ينشئ كائناً من الكلاس، باسم تفاح وسعر 5.</td></tr><tr><td><code dir=\"ltr\">print(تفاح.وصف())</code></td><td>8. يستدعي دالة وصف على الكائن، فتطبع: تفاح بسعر 5 جنيه.</td></tr></table><p><strong>الناتج:</strong> تفاح بسعر 5 جنيه</p><div class=\"tip\">💡 كل كائن له بياناته الخاصة، فلو عملت منتج ثاني سعره مختلف، الكائنان ما يتأثروش ببعض.</div>",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "ما الكلاس؟",
+          "o": [
+            "قالب بنعمل منه كائنات",
+            "دالة داخل دالة",
+            "نوع ملف",
+            "قاعدة بيانات"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما وظيفة __init__؟",
+          "o": [
+            "تهيئة الكائن عند إنشائه",
+            "حذف الكائن",
+            "طباعة الكائن",
+            "إنهاء البرنامج"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يمثل self؟",
+          "o": [
+            "الكائن الحالي نفسه",
+            "دالة عامة",
+            "متغير عالمي",
+            "اسم الكلاس"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني الوراثة؟",
+          "o": [
+            "كلاس جديد يرث خصائص وأفعال كلاس قديم",
+            "حذف الكلاس القديم",
+            "نسخ الملف",
+            "تشغيل كلاسين مع بعض"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "كيف تنشئ كائن من كلاس سيارة؟",
+          "o": [
+            "سيارة = new سيارة()",
+            "س1 = سيارة(\"x\", 2020)",
+            "class سيارة()",
+            "سيارة.create()"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني الفكرة object؟",
+          "o": [
+            "نسخة من الكلاس ليها بياناتها",
+            "ملف نصي",
+            "دالة عامة",
+            "رقم عشوائي"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما الفائدة من تقسيم الكود لكلاسات؟",
+          "o": [
+            "تنظيم الكود وتسهيل إعادة الاستخدام",
+            "زيادة الأخطاء",
+            "إبطاء البرنامج",
+            "تقليل الحروف"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "أي كلام صحيح عن الوراثة؟",
+          "o": [
+            "الابن يرث من الأب ويقدر يزوّد عليه",
+            "الأب يرث من الابن",
+            "لا يمكن الوراثة في Python",
+            "كل الكلاسات ترث من بعض تلقائياً وبدون سبب"
+          ],
+          "a": 0
+        }
+      ],
+      "altQuestions": [
+        {
+          "type": "mcq",
+          "q": "ما الكلاس؟",
+          "o": [
+            "قالب بنعمل منه كائنات",
+            "دالة داخل دالة",
+            "نوع ملف",
+            "قاعدة بيانات"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما وظيفة __init__؟",
+          "o": [
+            "تهيئة الكائن عند إنشائه",
+            "حذف الكائن",
+            "طباعة الكائن",
+            "إنهاء البرنامج"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا يمثل self؟",
+          "o": [
+            "الكائن الحالي نفسه",
+            "دالة عامة",
+            "متغير عالمي",
+            "اسم الكلاس"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني الوراثة؟",
+          "o": [
+            "كلاس جديد يرث خصائص وأفعال كلاس قديم",
+            "حذف الكلاس القديم",
+            "نسخ الملف",
+            "تشغيل كلاسين مع بعض"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "كيف تنشئ كائن من كلاس سيارة؟",
+          "o": [
+            "سيارة = new سيارة()",
+            "س1 = سيارة(\"x\", 2020)",
+            "class سيارة()",
+            "سيارة.create()"
+          ],
+          "a": 1
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني الفكرة object؟",
+          "o": [
+            "نسخة من الكلاس ليها بياناتها",
+            "ملف نصي",
+            "دالة عامة",
+            "رقم عشوائي"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما الفائدة من تقسيم الكود لكلاسات؟",
+          "o": [
+            "تنظيم الكود وتسهيل إعادة الاستخدام",
+            "زيادة الأخطاء",
+            "إبطاء البرنامج",
+            "تقليل الحروف"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "أي كلام صحيح عن الوراثة؟",
+          "o": [
+            "الابن يرث من الأب ويقدر يزوّد عليه",
+            "الأب يرث من الابن",
+            "لا يمكن الوراثة في Python",
+            "كل الكلاسات ترث من بعض تلقائياً وبدون سبب"
+          ],
+          "a": 0
+        }
+      ]
+    },
+    {
+      "title": "16. مشروع متكامل وأفضل الممارسات",
+      "explanation": "<h3>مشروع: فاتورة كشك الأمل</h3><p>نجمع كل اللي اتعلمناه في مشروع صغير: منتجات، ودالة لحساب الإجمالي، وحفظ الفاتورة في ملف.</p><table class=\"lx\"><tr><th>الكود</th><th>اللي بيحصل خطوة بخطوة</th></tr><tr><td><code dir=\"ltr\">منتجات = [(\"تفاح\", 5, 4), (\"خبز\", 3, 2)]</code></td><td>1. قائمة فيها كل منتج بالاسم والسعر والكمية.</td></tr><tr><td><code dir=\"ltr\">def إجمالي_الفاتورة(قائمة):</code></td><td>2. دالة تستقبل القائمة وتحسب الإجمالي.</td></tr><tr><td><code dir=\"ltr\">    مجموع = 0</code></td><td>3. يبدأ المجموع من صفر.</td></tr><tr><td><code dir=\"ltr\">    for اسم, سعر, كمية in قائمة:</code></td><td>4. يمر على كل منتج ويقرأ اسمه وسعره وكميته.</td></tr><tr><td><code dir=\"ltr\">        مجموع += سعر * كمية</code></td><td>5. يضيف سعر المنتج مضروباً في كميته. تفاح 5×4=20، وخبز 3×2=6.</td></tr><tr><td><code dir=\"ltr\">    return مجموع</code></td><td>6. يرجع الإجمالي الكلي.</td></tr><tr><td><code dir=\"ltr\">الإجمالي = إجمالي_الفاتورة(منتجات)</code></td><td>7. يستدعي الدالة، فتُرجع 26 ويتخزن في الإجمالي.</td></tr><tr><td><code dir=\"ltr\">with open(\"فاتورة.txt\", \"w\", encoding=\"utf-8\") as f:</code></td><td>8. يفتح ملف الفاتورة للكتابة.</td></tr><tr><td><code dir=\"ltr\">    f.write(f\"الإجمالي: {الإجمالي} جنيه\")</code></td><td>9. يكتب الإجمالي داخل الملف.</td></tr><tr><td><code dir=\"ltr\">print(f\"تم حفظ الفاتورة. الإجمالي {الإجمالي} جنيه\")</code></td><td>10. يطبع رسالة تأكيد بالإجمالي.</td></tr></table><p><strong>الناتج:</strong> تم حفظ الفاتورة. الإجمالي 26 جنيه</p><div class=\"note\">⚠️ المشروع ده يطبق الدوال والقوائم والحلقات والملفات مع بعض، فحاول تفهم كل سطر قبل ما تنتقل للي بعده.</div>",
+      "questions": [
+        {
+          "type": "mcq",
+          "q": "ما الفائدة من حفظ المهام في ملف؟",
+          "o": [
+            "تفضل موجودة بعد إغلاق البرنامج",
+            "تسرّع البرنامج",
+            "تحذف المهام",
+            "تغيّر الاسم"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني json.dump؟",
+          "o": [
+            "تحويل البيانات لملف JSON",
+            "قراءة الكود",
+            "إنشاء دالة",
+            "إغلاق البرنامج"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ليه نستخدم try حول قراءة الملف؟",
+          "o": [
+            "عشان الملف ممكن يكون مش موجود",
+            "عشان نسرّع القراءة",
+            "عشان نحذف الملف",
+            "عشان نكتب الاسم"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما أفضل تسمية للدالة؟",
+          "o": [
+            "f1",
+            "x",
+            "احفظ_المهام",
+            "a_b"
+          ],
+          "a": 2
+        },
+        {
+          "type": "mcq",
+          "q": "ما مبدأ 'كل دالة تعمل حاجة واحدة'؟",
+          "o": [
+            "تقسيم الكود لأجزاء واضحة ومسؤولية واحدة",
+            "كتابة كل الكود في دالة واحدة",
+            "تكرار الدالة",
+            "حذف التعليقات"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ليه نتجنب الأرقام السحرية؟",
+          "o": [
+            "عشان الكود يكون أوضح وأسهل في التعديل",
+            "عشان الأرقام بتبطّئ البرنامج",
+            "عشان مش مسموح",
+            "عشان هي دايماً غلط"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما الفائدة من اختبار الكود بمدخلات مختلفة؟",
+          "o": [
+            "اكتشاف الأخطاء قبل ما الناس تستخدمه",
+            "تغيير اسم المتغير",
+            "زيادة حجم الملف",
+            "حذف المكتبات"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما الطريقة الأفضل لتتعلم البرمجة فعلاً؟",
+          "o": [
+            "تحفظ الكود بدون فهم",
+            "تبني مشاريع صغيرة وتطورها",
+            "تشاهد بس",
+            "تنسخ كل الكود"
+          ],
+          "a": 1
+        }
+      ],
+      "altQuestions": [
+        {
+          "type": "mcq",
+          "q": "ما الفائدة من حفظ المهام في ملف؟",
+          "o": [
+            "تفضل موجودة بعد إغلاق البرنامج",
+            "تسرّع البرنامج",
+            "تحذف المهام",
+            "تغيّر الاسم"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ماذا تعني json.dump؟",
+          "o": [
+            "تحويل البيانات لملف JSON",
+            "قراءة الكود",
+            "إنشاء دالة",
+            "إغلاق البرنامج"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ليه نستخدم try حول قراءة الملف؟",
+          "o": [
+            "عشان الملف ممكن يكون مش موجود",
+            "عشان نسرّع القراءة",
+            "عشان نحذف الملف",
+            "عشان نكتب الاسم"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما أفضل تسمية للدالة؟",
+          "o": [
+            "f1",
+            "x",
+            "احفظ_المهام",
+            "a_b"
+          ],
+          "a": 2
+        },
+        {
+          "type": "mcq",
+          "q": "ما مبدأ 'كل دالة تعمل حاجة واحدة'؟",
+          "o": [
+            "تقسيم الكود لأجزاء واضحة ومسؤولية واحدة",
+            "كتابة كل الكود في دالة واحدة",
+            "تكرار الدالة",
+            "حذف التعليقات"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ليه نتجنب الأرقام السحرية؟",
+          "o": [
+            "عشان الكود يكون أوضح وأسهل في التعديل",
+            "عشان الأرقام بتبطّئ البرنامج",
+            "عشان مش مسموح",
+            "عشان هي دايماً غلط"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما الفائدة من اختبار الكود بمدخلات مختلفة؟",
+          "o": [
+            "اكتشاف الأخطاء قبل ما الناس تستخدمه",
+            "تغيير اسم المتغير",
+            "زيادة حجم الملف",
+            "حذف المكتبات"
+          ],
+          "a": 0
+        },
+        {
+          "type": "mcq",
+          "q": "ما الطريقة الأفضل لتتعلم البرمجة فعلاً؟",
+          "o": [
+            "تحفظ الكود بدون فهم",
+            "تبني مشاريع صغيرة وتطورها",
+            "تشاهد بس",
+            "تنسخ كل الكود"
+          ],
+          "a": 1
+        }
+      ]
+    }
+  ]
+};

@@ -1,0 +1,10 @@
+# أكاديمية الكود
+
+> منصة تعلّم عربية مجانية وتفاعلية: Python وJavaScript وHTML وCSS ومسار SEO تقني، بشرح خطوة بخطوة وأمثلة وأسئلة تطبيقية.
+
+## المسارات
+- [Python](https://YOUR-SITE-ADDRESS/): من الصفر لأول تطبيق، مع مشروع فاتورة عملي.
+- [JavaScript](https://YOUR-SITE-ADDRESS/): المتغيرات والشروط والدوال والتعامل مع الصفحة.
+- [HTML](https://YOUR-SITE-ADDRESS/): هيكل الصفحة والنصوص والروابط والنماذج.
+- [CSS](https://YOUR-SITE-ADDRESS/): التنسيق والتخطيط والتجاوب.
+- [SEO تقني](https://YOUR-SITE-ADDRESS/): أساسيات تحسين الظهور في محركات البحث.
